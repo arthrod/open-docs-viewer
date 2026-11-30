@@ -1,385 +1,385 @@
 {
- "measuredAt": "2026-11-23",
- "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores",
+ "measuredAt": "2026-11-30",
+ "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores",
  "document": "showcase.docx (47,871 B) with a never-seen ?n= per run",
  "engines": {
   "apryse": {
-   "renderedMs": 3882,
+   "renderedMs": 4844,
    "runs": [
-    8581,
-    3882,
-    2699
+    19243,
+    3523,
+    4844
    ],
-   "bytes": 7388197,
-   "requests": 163,
-   "heapBytes": 17898760,
+   "bytes": 7387921,
+   "requests": 164,
+   "heapBytes": 18079964,
    "heapNotCollected": 0,
-   "rendererRss": 670236672,
+   "rendererRss": 673431552,
    "how": "data-od-rendered",
    "incomplete": null,
    "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
   "betteroffice": {
-   "renderedMs": 3568,
+   "renderedMs": 3128,
    "runs": [
-    3568,
-    null,
-    null
+    7176,
+    3128,
+    2765
    ],
-   "bytes": 12780754,
+   "bytes": 12814217,
    "requests": 250,
-   "heapBytes": 8706592,
+   "heapBytes": 8902852,
    "heapNotCollected": 0,
-   "rendererRss": 673153024,
+   "rendererRss": 670613504,
    "how": "data-od-rendered",
    "incomplete": null,
-   "failed": "not rendered within 240s",
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
   "canvas-editor": {
-   "renderedMs": 1536,
+   "renderedMs": 1884,
    "runs": [
-    2788,
-    1532,
-    1536
+    2946,
+    1796,
+    1884
    ],
-   "bytes": 661517,
+   "bytes": 661536,
    "requests": 29,
-   "heapBytes": 5706724,
+   "heapBytes": 5902100,
    "heapNotCollected": 0,
-   "rendererRss": 431980544,
+   "rendererRss": 415563776,
    "how": "data-od-rendered",
    "incomplete": null,
    "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
   "docen": {
-   "renderedMs": 1888,
+   "renderedMs": 2805,
    "runs": [
-    2065,
-    1888,
-    1474
+    2805,
+    1799,
+    2914
    ],
-   "bytes": 1503041,
+   "bytes": 1501972,
    "requests": 329,
-   "heapBytes": 19121684,
+   "heapBytes": 19296384,
    "heapNotCollected": 0,
-   "rendererRss": 473628672,
+   "rendererRss": 481017856,
    "how": "data-od-rendered",
    "incomplete": null,
    "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
   "docs-plus": {
-   "renderedMs": 1159,
+   "renderedMs": 1669,
    "runs": [
-    1958,
-    1159,
-    1092
+    1713,
+    1312,
+    1669
    ],
-   "bytes": 950910,
+   "bytes": 951888,
    "requests": 27,
-   "heapBytes": 10032576,
+   "heapBytes": 10091860,
    "heapNotCollected": 0,
-   "rendererRss": 442191872,
+   "rendererRss": 410877952,
    "how": "data-od-rendered",
    "incomplete": null,
    "failed": null,
-   "measuredAt": "2026-11-22",
-   "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 18.8, on 64 cores"
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
   "docxodus": {
-   "renderedMs": 1695,
+   "renderedMs": 2865,
    "runs": [
-    1695,
-    1614,
-    2397
+    3308,
+    2423,
+    null
    ],
-   "bytes": 7490700,
+   "bytes": 6851926,
    "requests": 61,
-   "heapBytes": 7521908,
+   "heapBytes": 7787666,
    "heapNotCollected": 0,
-   "rendererRss": 597590016,
+   "rendererRss": 603824128,
    "how": "data-od-rendered",
    "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "failed": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docxodus?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-docs-fixtures%2Fresolve%2Fmain%2Fshowcase.docx%3Fn%3D76c25681846\nCall log:\n  - navigating to \"https://viewers.benchmarks.law/v/docxodus?src=",
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
   "eigenpal": {
-   "renderedMs": 2031,
+   "renderedMs": 3096,
    "runs": [
-    2933,
-    2031,
-    1764
+    3315,
+    2877,
+    null
    ],
-   "bytes": 5276075,
+   "bytes": 5251416,
    "requests": 206,
-   "heapBytes": 22340176,
+   "heapBytes": 22586702,
    "heapNotCollected": 0,
-   "rendererRss": 492830720,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "fidus-writer": {
-   "renderedMs": 1259,
-   "runs": [
-    1607,
-    865,
-    1259
-   ],
-   "bytes": 922541,
-   "requests": 32,
-   "heapBytes": 5206700,
-   "heapNotCollected": 0,
-   "rendererRss": 427905024,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-22",
-   "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 18.8, on 64 cores"
-  },
-  "folio": {
-   "renderedMs": 1403,
-   "runs": [
-    1403,
-    1169,
-    1769
-   ],
-   "bytes": 2248684,
-   "requests": 82,
-   "heapBytes": 15512128,
-   "heapNotCollected": 0,
-   "rendererRss": 460570624,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "genoffice": {
-   "renderedMs": 1936,
-   "runs": [
-    4191,
-    1704,
-    1936
-   ],
-   "bytes": 5802570,
-   "requests": 37,
-   "heapBytes": 17709148,
-   "heapNotCollected": 0,
-   "rendererRss": 532705280,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-22",
-   "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 18.8, on 64 cores"
-  },
-  "google-viewer": {
-   "renderedMs": 20952,
-   "runs": [
-    21472,
-    20952,
-    2656
-   ],
-   "bytes": 1180101,
-   "requests": 32,
-   "heapBytes": 869504,
-   "heapNotCollected": 0,
-   "rendererRss": 481443840,
-   "how": "frame load event (cross-origin: the page cannot see when the vendor finished rendering)",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "nutrient": {
-   "renderedMs": 6910,
-   "runs": [
-    10694,
-    5964,
-    6910
-   ],
-   "bytes": 25582569,
-   "requests": 103,
-   "heapBytes": 18980920,
-   "heapNotCollected": 0,
-   "rendererRss": 783941632,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "office-open": {
-   "renderedMs": 1492,
-   "runs": [
-    1553,
-    1492,
-    1432
-   ],
-   "bytes": 418386,
-   "requests": 26,
-   "heapBytes": 6256948,
-   "heapNotCollected": 0,
-   "rendererRss": 559575040,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-22",
-   "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 18.8, on 64 cores"
-  },
-  "onlyoffice": {
-   "renderedMs": 4309,
-   "runs": [
-    4321,
-    4309,
-    3881
-   ],
-   "bytes": 19215073,
-   "requests": 81,
-   "heapBytes": 46605480,
-   "heapNotCollected": 0,
-   "rendererRss": 679411712,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "opendoc": {
-   "renderedMs": 3664,
-   "runs": [
-    3671,
-    3658,
-    null
-   ],
-   "bytes": 21422611,
-   "requests": 379,
-   "heapBytes": 12169456,
-   "heapNotCollected": 0,
-   "rendererRss": 699817984,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/opendoc?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-docs-fixtures%2Fresolve%2Fmain%2Fshowcase.docx%3Fn%3D602c51832336\nCall log:\n  - navigating to \"https://viewers.benchmarks.law/v/opendoc?src=h",
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "plate": {
-   "renderedMs": 2083,
-   "runs": [
-    3643,
-    2083,
-    2047
-   ],
-   "bytes": 1191178,
-   "requests": 436,
-   "heapBytes": 10397164,
-   "heapNotCollected": 0,
-   "rendererRss": 383811584,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "react-docx": {
-   "renderedMs": 1894,
-   "runs": [
-    null,
-    1894,
-    null
-   ],
-   "bytes": 7271861,
-   "requests": 38,
-   "heapBytes": 10866908,
-   "heapNotCollected": 0,
-   "rendererRss": 620167168,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/react-docx?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-docs-fixtures%2Fresolve%2Fmain%2Fshowcase.docx%3Fn%3De4e430077016\nCall log:\n  - navigating to \"https://viewers.benchmarks.law/v/react-docx",
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "superdoc": {
-   "renderedMs": 3119,
-   "runs": [
-    4755,
-    2949,
-    3119
-   ],
-   "bytes": 8166496,
-   "requests": 26,
-   "heapBytes": 12307928,
-   "heapNotCollected": 0,
-   "rendererRss": 657195008,
-   "how": "data-od-rendered",
-   "incomplete": null,
-   "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "univer": {
-   "renderedMs": 1848,
-   "runs": [
-    null,
-    1848,
-    null
-   ],
-   "bytes": 2425432,
-   "requests": 374,
-   "heapBytes": 25245848,
-   "heapNotCollected": 0,
-   "rendererRss": 452018176,
+   "rendererRss": 488923136,
    "how": "data-od-rendered",
    "incomplete": null,
    "failed": "not rendered within 240s",
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   },
-  "word-online": {
-   "renderedMs": 1094,
+  "fidus-writer": {
+   "renderedMs": 1576,
    "runs": [
-    1365,
-    823,
-    null
+    1777,
+    1576,
+    1477
    ],
-   "bytes": 1566558,
-   "requests": 62,
-   "heapBytes": 837924,
+   "bytes": 923041,
+   "requests": 32,
+   "heapBytes": 5221672,
    "heapNotCollected": 0,
-   "rendererRss": 726007808,
-   "how": "frame load event (cross-origin: the page cannot see when the vendor finished rendering)",
-   "incomplete": null,
-   "failed": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/word-online?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-docs-fixtures%2Fresolve%2Fmain%2Fshowcase.docx%3Fn%3D13e3c2fa4992\nCall log:\n  - navigating to \"https://viewers.benchmarks.law/v/word-onli",
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
-  },
-  "wordcraft": {
-   "renderedMs": 2186,
-   "runs": [
-    2354,
-    2186,
-    2148
-   ],
-   "bytes": 23042517,
-   "requests": 23,
-   "heapBytes": 3069832,
-   "heapNotCollected": 0,
-   "rendererRss": 834043904,
+   "rendererRss": 360841216,
    "how": "data-od-rendered",
    "incomplete": null,
    "failed": null,
-   "measuredAt": "2026-11-23",
-   "environment": "Google Chrome 157.0.8103.79 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.1, highest 12.3, on 3 cores"
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "folio": {
+   "renderedMs": 1928,
+   "runs": [
+    1928,
+    1640,
+    2418
+   ],
+   "bytes": 2249242,
+   "requests": 82,
+   "heapBytes": 15759400,
+   "heapNotCollected": 0,
+   "rendererRss": 466321408,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "genoffice": {
+   "renderedMs": 2447,
+   "runs": [
+    3281,
+    2330,
+    2447
+   ],
+   "bytes": 5598376,
+   "requests": 36,
+   "heapBytes": 17772188,
+   "heapNotCollected": 0,
+   "rendererRss": 516456448,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "google-viewer": {
+   "renderedMs": 21156,
+   "runs": [
+    21409,
+    1388,
+    21156
+   ],
+   "bytes": 1179036,
+   "requests": 32,
+   "heapBytes": 1063316,
+   "heapNotCollected": 0,
+   "rendererRss": 485490688,
+   "how": "frame load event (cross-origin: the page cannot see when the vendor finished rendering)",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "nutrient": {
+   "renderedMs": 7628,
+   "runs": [
+    11549,
+    7359,
+    7628
+   ],
+   "bytes": 25583205,
+   "requests": 103,
+   "heapBytes": 19166460,
+   "heapNotCollected": 0,
+   "rendererRss": 795459584,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "office-open": {
+   "renderedMs": 2366,
+   "runs": [
+    4156,
+    1615,
+    2366
+   ],
+   "bytes": 418789,
+   "requests": 26,
+   "heapBytes": 6662620,
+   "heapNotCollected": 0,
+   "rendererRss": 800227328,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "onlyoffice": {
+   "renderedMs": 4418,
+   "runs": [
+    10783,
+    4418,
+    3876
+   ],
+   "bytes": 19269920,
+   "requests": 81,
+   "heapBytes": 46797544,
+   "heapNotCollected": 0,
+   "rendererRss": 688881664,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "opendoc": {
+   "renderedMs": 4888,
+   "runs": [
+    null,
+    5772,
+    4005
+   ],
+   "bytes": 20059251,
+   "requests": 379,
+   "heapBytes": 12385390,
+   "heapNotCollected": 0,
+   "rendererRss": 730472448,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": "not rendered within 240s",
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "plate": {
+   "renderedMs": 3267,
+   "runs": [
+    3489,
+    null,
+    3046
+   ],
+   "bytes": 1190559,
+   "requests": 436,
+   "heapBytes": 10593822,
+   "heapNotCollected": 0,
+   "rendererRss": 391634944,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": "Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/plate?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-docs-fixtures%2Fresolve%2Fmain%2Fshowcase.docx%3Fn%3Ddc8911c2415b\nCall log:\n  - navigating to \"https://viewers.benchmarks.law/v/plate?src=https",
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "react-docx": {
+   "renderedMs": 2364,
+   "runs": [
+    4710,
+    2364,
+    2127
+   ],
+   "bytes": 7289806,
+   "requests": 38,
+   "heapBytes": 11053088,
+   "heapNotCollected": 0,
+   "rendererRss": 622313472,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "superdoc": {
+   "renderedMs": 4415,
+   "runs": [
+    5801,
+    4415,
+    3771
+   ],
+   "bytes": 8166651,
+   "requests": 26,
+   "heapBytes": 12572272,
+   "heapNotCollected": 0,
+   "rendererRss": 661340160,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "univer": {
+   "renderedMs": 2860,
+   "runs": [
+    2860,
+    2333,
+    2875
+   ],
+   "bytes": 2426777,
+   "requests": 374,
+   "heapBytes": 25408000,
+   "heapNotCollected": 0,
+   "rendererRss": 441827328,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "word-online": {
+   "renderedMs": 884,
+   "runs": [
+    956,
+    884,
+    810
+   ],
+   "bytes": 1642748,
+   "requests": 66,
+   "heapBytes": 1024848,
+   "heapNotCollected": 0,
+   "rendererRss": 806813696,
+   "how": "frame load event (cross-origin: the page cannot see when the vendor finished rendering)",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
+  },
+  "wordcraft": {
+   "renderedMs": 3010,
+   "runs": [
+    3010,
+    2395,
+    3136
+   ],
+   "bytes": 23042865,
+   "requests": 23,
+   "heapBytes": 3265060,
+   "heapNotCollected": 0,
+   "rendererRss": 831750144,
+   "how": "data-od-rendered",
+   "incomplete": null,
+   "failed": null,
+   "measuredAt": "2026-11-30",
+   "environment": "Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores"
   }
  }
 }
