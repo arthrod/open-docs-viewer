@@ -280,8 +280,8 @@ Measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwri
 | office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 216 ms | 177 ms, 216 ms, 219 ms | 248 ms | 1016 KB | 341 MB | 175 | 4 KB |
 | Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 197 ms | 197 ms, 197 ms, 275 ms | 240 ms | 1022 KB | 343 MB | 182 | 11 KB |
 | docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 265 ms | 247 ms, 310 ms, 265 ms | 300 ms | 1023 KB | 344 MB | 228 | 11 KB |
-| Microsoft Word viewer (measured 2026-11-30: Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores) (rendered on Microsoft's servers; `/v/` frame load) | 884 ms | 956 ms, 884 ms, 810 ms | n/a | n/a | 769 MB | n/a | 1.6 MB |
-| Google Docs viewer (measured 2026-11-30: Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores) (rendered on Google's servers; `/v/` frame load) | 21.2 s | 21.4 s, 1.39 s, 21.2 s | n/a | n/a | 463 MB | n/a | 1.1 MB |
+| Microsoft Word viewer (measured 2026-12-07: Google Chrome 158.0.8127.89 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.0, highest 63.0, on 3 cores) (rendered on Microsoft's servers; `/v/` frame load) | 2.54 s | 2.00 s, 2.60 s, 2.54 s | n/a | n/a | 761 MB | n/a | 1.5 MB |
+| Google Docs viewer (measured 2026-12-07: Google Chrome 158.0.8127.89 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.0, highest 63.0, on 3 cores) (rendered on Google's servers; `/v/` frame load) | 2.45 s | 22.2 s, 2.25 s, 2.45 s | n/a | n/a | 461 MB | n/a | 1.1 MB |
 
 **Redline (`redline.docx`)**
 
@@ -560,31 +560,31 @@ The runs of each of those medians are in its cell and in `results/*.json`, but t
 **Browser pages (`/v/`), rich sample** ([`results/browser.json`](results/browser.json))
 
 <!-- browser:start -->
-Measured 2026-11-30: Google Chrome 158.0.8127.37 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.4, highest 52.1, on 3 cores. Document: showcase.docx (47,871 B) with a never-seen ?n= per run.
+Measured 2026-12-07: Google Chrome 158.0.8127.89 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 6.0, highest 63.0, on 3 cores. Document: showcase.docx (47,871 B) with a never-seen ?n= per run.
 
 | Engine | Cold render (`/v/`) | Each run | Downloaded | Requests | JS heap | Renderer memory |
 | --- | ---: | --- | ---: | ---: | ---: | ---: |
-| canvas-editor | 1.88 s | 2.95 s, 1.80 s, 1.88 s | 646 KB | 29 | 5.6 MB | 396 MB |
-| Docxodus | 2.87 s | 3.31 s, 2.42 s, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docxodus?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 6.5 MB | 61 | 7.4 MB | 576 MB |
-| SuperDoc | 4.42 s | 5.80 s, 4.42 s, 3.77 s | 7.8 MB | 26 | 12 MB | 631 MB |
-| Plate | 3.27 s | 3.49 s, failed, 3.05 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/plate?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 1.1 MB | 436 | 10 MB | 373 MB |
-| docen | 2.81 s | 2.81 s, 1.80 s, 2.91 s | 1.4 MB | 329 | 18 MB | 459 MB |
-| docx-editor.dev | 3.10 s | 3.31 s, 2.88 s, failed (failed: not rendered within 240s) | 5.0 MB | 206 | 22 MB | 466 MB |
-| folio | 1.93 s | 1.93 s, 1.64 s, 2.42 s | 2.1 MB | 82 | 15 MB | 445 MB |
-| WordCraft | 3.01 s | 3.01 s, 2.40 s, 3.14 s | 22 MB | 23 | 3.1 MB | 793 MB |
-| Microsoft Word viewer | 884 ms (frame load) | 956 ms, 884 ms, 810 ms | 1.6 MB | 66 | n/a | 769 MB |
-| Google Docs viewer | 21.2 s (frame load) | 21.4 s, 1.39 s, 21.2 s | 1.1 MB | 32 | n/a | 463 MB |
-| Apryse WebViewer | 4.84 s | 19.2 s, 3.52 s, 4.84 s | 7.0 MB | 164 | 17 MB | 642 MB |
-| Nutrient Web SDK | 7.63 s | 11.5 s, 7.36 s, 7.63 s | 24 MB | 103 | 18 MB | 759 MB |
-| react-docx | 2.36 s | 4.71 s, 2.36 s, 2.13 s | 7.0 MB | 38 | 11 MB | 593 MB |
-| Univer | 2.86 s | 2.86 s, 2.33 s, 2.88 s | 2.3 MB | 374 | 24 MB | 421 MB |
-| OpenDoc | 4.89 s | failed, 5.77 s, 4.00 s (failed: not rendered within 240s) | 19 MB | 379 | 12 MB | 697 MB |
-| BetterOffice | 3.13 s | 7.18 s, 3.13 s, 2.77 s | 12 MB | 250 | 8.5 MB | 640 MB |
-| OnlyOffice (CryptPad build) | 4.42 s | 10.8 s, 4.42 s, 3.88 s | 18 MB | 81 | 45 MB | 657 MB |
-| GenOffice | 2.45 s | 3.28 s, 2.33 s, 2.45 s | 5.3 MB | 36 | 17 MB | 493 MB |
-| office-open | 2.37 s | 4.16 s, 1.61 s, 2.37 s | 409 KB | 26 | 6.4 MB | 763 MB |
-| Fidus Writer | 1.58 s | 1.78 s, 1.58 s, 1.48 s | 901 KB | 32 | 5.0 MB | 344 MB |
-| docs.plus | 1.67 s | 1.71 s, 1.31 s, 1.67 s | 930 KB | 27 | 9.6 MB | 392 MB |
+| canvas-editor | 2.86 s | 3.38 s, 2.86 s, 2.48 s | 646 KB | 29 | 5.6 MB | 426 MB |
+| Docxodus | 3.66 s | 3.66 s, 4.34 s, 3.32 s | 6.5 MB | 61 | 7.4 MB | 573 MB |
+| SuperDoc | 5.30 s | 6.25 s, 5.30 s, 4.17 s | 7.8 MB | 26 | 12 MB | 632 MB |
+| Plate | 3.73 s | 4.46 s, 3.73 s, 3.67 s | 1.1 MB | 440 | 10 MB | 373 MB |
+| docen | 3.30 s | 4.84 s, 3.30 s, 2.98 s | 1.4 MB | 329 | 18 MB | 459 MB |
+| docx-editor.dev | 3.75 s | 4.27 s, failed, 3.23 s (failed: not rendered within 240s) | 5.0 MB | 207 | 22 MB | 469 MB |
+| folio | 2.43 s | 2.43 s, 2.63 s, 2.28 s | 2.1 MB | 82 | 15 MB | 444 MB |
+| WordCraft | 3.86 s | 4.32 s, 3.86 s, 3.73 s | 22 MB | 23 | 3.1 MB | 811 MB |
+| Microsoft Word viewer | 2.54 s (frame load) | 2.00 s, 2.60 s, 2.54 s | 1.5 MB | 65 | n/a | 761 MB |
+| Google Docs viewer | 2.45 s (frame load) | 22.2 s, 2.25 s, 2.45 s | 1.1 MB | 32 | n/a | 461 MB |
+| Apryse WebViewer | 6.60 s | 17.7 s, 6.60 s, 5.16 s | 7.0 MB | 163 | 17 MB | 644 MB |
+| Nutrient Web SDK | 11.2 s | 18.4 s, 11.2 s, 8.78 s | 24 MB | 103 | 18 MB | 724 MB |
+| react-docx | 4.86 s | 4.86 s, failed, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/react-docx?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fope) | 6.9 MB | 38 | 11 MB | 595 MB |
+| Univer | 3.00 s | 3.00 s, failed, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/univer?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-do) | 2.3 MB | 377 | 24 MB | 435 MB |
+| OpenDoc | 5.99 s | 6.54 s, failed, 5.43 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/opendoc?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-d) | 19 MB | 379 | 12 MB | 719 MB |
+| BetterOffice | 5.03 s | 6.92 s, 5.03 s, 4.15 s | 12 MB | 250 | 8.5 MB | 624 MB |
+| OnlyOffice (CryptPad build) | 13.3 s | 13.3 s, failed, failed (failed: OnlyOffice: Fonts are not loaded.<br>Please contact your Document Server administrator.) | 18 MB | 81 | 45 MB | 661 MB |
+| GenOffice | **failed**: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/genoffice?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen | failed, failed, failed | | | | |
+| office-open | 4.01 s | failed, 4.17 s, 3.85 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/office-open?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fop) | 409 KB | 26 | 6.3 MB | 485 MB |
+| Fidus Writer | 2.87 s | 3.99 s, 2.48 s, 2.87 s | 902 KB | 32 | 5.0 MB | 345 MB |
+| docs.plus | 3.16 s | 3.16 s, 2.99 s, 3.39 s | 930 KB | 27 | 9.6 MB | 392 MB |
 <!-- browser:end -->
 
 **Server routes (`/r/`) with plain HTTP, rich sample** ([`results/server.json`](results/server.json))
