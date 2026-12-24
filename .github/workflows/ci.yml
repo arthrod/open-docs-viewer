@@ -24,13 +24,27 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
-      - name: Type-check the server
-        run: deno check --allow-import main.http.ts
+      - name: Type-check the server renders
+        run: deno check --allow-import render-server.ts
       # The WordCraft tests fetch the wasm module (GitHub, pinned commit) and the sample documents (Hugging Face).
       - name: Tests (type-checked) with coverage
         run: deno test -A --coverage=cov server/
       - name: Coverage
         run: deno coverage cov
+
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Type-check the Worker
+        run: pnpm run typecheck
 
   python:
     runs-on: ubuntu-latest

@@ -69,7 +69,7 @@ let bo: {
 } | undefined;
 
 async function load() {
-  // By address, and not as literals: the type-check of this Val does not download the engine's sixty files.
+  // By address, and not as literals: the type-check does not download the engine's sixty files.
   const at = (path: string) => import(DOCX + path);
   const [yrs, editor, layout, render, fonts, wasmEdit, wasm] = await Promise.all([
     at("yrs/index.mjs"),

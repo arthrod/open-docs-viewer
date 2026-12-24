@@ -3,8 +3,8 @@ name: Re-measure
 # Re-runs the cold browser benchmark (scripts/measure.py) in real Google
 # Chrome, headed, on a macOS runner (the machine the other tables are measured
 # on: .github/workflows/measure.yml) and commits results/browser.json; the
-# landing page reads the committed file from GitHub within 5 minutes. No Val
-# Town token needed. The schedule only runs from the default branch.
+# landing page reads the committed file from GitHub within 5 minutes. No
+# token needed. The schedule only runs from the default branch.
 on:
   workflow_dispatch:
     inputs:
@@ -20,7 +20,7 @@ on:
 permissions:
   contents: write
 
-# The same group as measure.yml: two jobs asking the same Val at once would time each other.
+# The same group as measure.yml: two jobs asking the same server at once would time each other.
 concurrency:
   group: measure
   cancel-in-progress: false

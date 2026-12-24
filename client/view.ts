@@ -7,7 +7,7 @@
  * #od-remeasure and dataset odRendered / odRemeasured / odError stable.
  *
  * It hands the adapter a ViewerContext (open-docs lib/kit.ts): the document,
- * fetched once from this val's /api/doc, and its public URL. The adapter
+ * fetched once from this site's /api/doc, and its public URL. The adapter
  * mounts read-only on it; when mount() didn't take the document, it is
  * loaded with load(). Then `data-od-rendered` on <html> marks the moment the
  * page is showing it (scripts/measure.py reads it).

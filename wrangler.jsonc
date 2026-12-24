@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "open-docs-viewer",
+	"main": "./worker.ts",
+	"compatibility_date": "2026-12-24",
+	"compatibility_flags": ["nodejs_compat"],
+	"build": { "command": "node scripts/build.ts" },
+	"assets": { "directory": "./dist" },
+	// The editors site: page markup and the engine files passed through from it.
+	"services": [{ "binding": "OPEN_DOCS", "service": "open-docs" }],
+	// The server renders. max_instances is RENDERER_COUNT in worker.ts.
+	"containers": [
+		{ "class_name": "Renderers", "image": "./Dockerfile", "instance_type": "standard-2", "max_instances": 3 },
+	],
+	"durable_objects": { "bindings": [{ "name": "RENDERERS", "class_name": "Renderers" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Renderers"] }],
+	// Per client address. namespace_id is account-wide.
+	"ratelimits": [
+		{ "name": "RENDER_RATE_LIMITER", "namespace_id": "4201", "simple": { "limit": 30, "period": 60 } },
+	],
+	"upload_source_maps": true,
+	"observability": { "enabled": true, "head_sampling_rate": 1 },
+	"workers_dev": true,
+	"preview_urls": true,
+}

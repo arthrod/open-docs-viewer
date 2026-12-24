@@ -9,8 +9,8 @@
  * What it does not close: the check and the connection are two lookups, so a
  * DNS server that answers this resolver with a public address and the fetch
  * with a private one still gets through (DNS rebinding). Only a check at
- * connect time closes that, and a Val has no hook there; Val Town's egress is
- * the boundary for that case.
+ * connect time closes that, and fetch has no hook there. Neither the Worker nor its
+ * Container is on a private network of ours, so there is nothing to reach.
  */
 
 /** IPv4 text as a 32-bit number, or null when it is not a dotted quad. */
@@ -71,7 +71,7 @@ export function privateIp(ip: string): boolean {
 /** Every address a name has. */
 export type Lookup = (host: string) => Promise<string[]>;
 
-/** A and AAAA records from a public resolver's JSON API over HTTPS (a Val cannot open a DNS socket). */
+/** A and AAAA records from a public resolver's JSON API over HTTPS (the Worker cannot open a DNS socket). */
 const doh = (api: string): Lookup => async (host) => {
   const ask = async (type: "A" | "AAAA") => {
     const res = await fetch(`${api}?name=${encodeURIComponent(host)}&type=${type}`, {

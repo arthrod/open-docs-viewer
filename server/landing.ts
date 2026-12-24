@@ -61,7 +61,7 @@ export function noServerList(engines: Engine[]): string {
   if (!rows.length) return "";
   const kind = { "needs-a-browser": "needs a browser", "needs-native": "needs native code", "not-built": "possible, not built" } as const;
   return `<h3 class="smp-h" id="no-server">No server route, and why</h3>
-  <p class="fine">A server route runs the engine inside this Val: Deno, with WebAssembly and JavaScript, and no DOM, no canvas, no native binaries and no subprocesses.
+  <p class="fine">A server route runs the engine in a Deno program, with WebAssembly and JavaScript, and no DOM, no canvas, no native binaries and no subprocesses.
   Each engine below has only the browser page; Microsoft's and Google's viewers always render on their own servers.</p>
   <div class="table-wrap"><table class="tbl"><thead><tr><th>Engine</th><th>Why there is no server route</th></tr></thead><tbody>
 ${rows.map((e) => {
@@ -341,8 +341,9 @@ ${stats}
 
 <section class="odv-section">
   <div class="sec-label"><span class="sq"></span><span>/ Server render</span></div>
-  <p class="fine">${COUNT[SERVER_RENDER_SLUGS.size].replace(/^./, (c) => c.toUpperCase())} engines also run <strong>on the Val</strong>: the Deno server fetches the document, the engine lays it out and paints it, and the
+  <p class="fine">${COUNT[SERVER_RENDER_SLUGS.size].replace(/^./, (c) => c.toUpperCase())} engines also run <strong>on the server</strong>: the Deno server fetches the document, the engine lays it out and paints it, and the
 browser receives finished pages. No engine code runs in your browser. Measured with plain HTTP: ${esc(SERVER_MEASURED_AT)}.
+These times were taken on Val Town, where this site ran until December 2026, and have not been measured again since it moved to Cloudflare.
 <strong>First</strong>: the first request to each engine after a deploy (engine download plus compile counted as init; only the first row also paid the isolate boot). It is one request per engine, not a median, and moves from one deploy to the next.
 <strong>Warm</strong>: median of the requests after it. SuperDoc's row is not its paginated view, which needs a browser: it is the engine's headless HTML projection, with no page breaks, colours or pictures. The engines with no server route, and why, are <a href="#no-server">listed below</a>.</p>
   <div class="table-wrap"><table class="tbl"><thead><tr><th>Engine</th><th class="n">First</th><th class="n hide-sm">init · render</th><th class="n">Warm</th><th class="n hide-sm">render</th><th class="n">Sent</th><th>How</th></tr></thead><tbody>
@@ -381,7 +382,7 @@ ${lighthouseSection(engines)}
 
 ${samplesSection(engines)}
 
-<footer class="odv-foot">Source: <a href="https://www.val.town/x/arthrod/open-docs-viewer">val.town/x/arthrod/open-docs-viewer</a> · engines from <a href="https://github.com/arthrod/open-docs">github.com/arthrod/open-docs</a> · fixture: <a href="https://huggingface.co/datasets/arthrod/open-docs-fixtures">huggingface.co/datasets/arthrod/open-docs-fixtures</a></footer>
+<footer class="odv-foot">Source: <a href="https://github.com/arthrod/open-docs-viewer">github.com/arthrod/open-docs-viewer</a> · engines from <a href="https://github.com/arthrod/open-docs">github.com/arthrod/open-docs</a> · fixture: <a href="https://huggingface.co/datasets/arthrod/open-docs-fixtures">huggingface.co/datasets/arthrod/open-docs-fixtures</a></footer>
 </div>
 <footer class="site-foot"><div class="wrap" style="padding:0">open-docs viewer · method page for comparing .docx renderers</div></footer>
 </div></body></html>`;
