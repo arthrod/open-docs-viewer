@@ -687,7 +687,7 @@ pnpm run registry   # after an engine changes in open-docs: refresh server/regis
 
 [`worker.ts`](worker.ts) is a Cloudflare Worker that serves the pages. [`render-server.ts`](render-server.ts) is a
 Deno program in a Cloudflare Container ([`Dockerfile`](Dockerfile)) that serves `/r/*`: at most three run, a document
-always goes to the same one, and each sleeps after five minutes without a request, so the first render after that
+always goes to the same one for the same engine, and each sleeps after five minutes without a request, so the first render after that
 also waits for a container to start.
 
 Engines' browser code is not copied: shells come from the open-docs Worker and adapters load from

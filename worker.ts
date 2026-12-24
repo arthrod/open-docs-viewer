@@ -40,10 +40,11 @@ export class Renderers extends Container {
 /** How many of them may run; `max_instances` in wrangler.jsonc is the same number. */
 const RENDERER_COUNT = 3;
 
-/** The container for a document: always the same one, because it holds the document's layout for the page images. */
-export function rendererFor(src: string): string {
+/** The container for an engine and a document: always the same one, because it holds that layout for the page images. */
+export function rendererFor(engine: string, src: string): string {
+  const key = `${engine} ${src}`;
   let hash = 0;
-  for (let i = 0; i < src.length; i++) hash = (hash * 31 + src.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
   return `renderers-${hash % RENDERER_COUNT}`;
 }
 
@@ -81,7 +82,7 @@ app.get("/r/*", async (c) => {
     const { success } = await c.env.RENDER_RATE_LIMITER.limit({ key: c.req.header("cf-connecting-ip") ?? "unknown" });
     if (!success) return c.text("too many renders from your address: try again in a minute", 429, { "retry-after": "60", "cache-control": "no-store" });
   }
-  return getContainer(c.env.RENDERERS, rendererFor(src.href)).fetch(new Request(c.req.url));
+  return getContainer(c.env.RENDERERS, rendererFor(c.req.path.split("/")[2], src.href)).fetch(new Request(c.req.url));
 });
 
 app.get("/results.json", async (c) => c.json(await currentResults()));
