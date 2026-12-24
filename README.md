@@ -682,6 +682,7 @@ How each is measured:
 pnpm install
 pnpm dev            # the Worker and its container (Docker must be running)
 pnpm run deploy     # type-check, build the image, deploy
+deno cache --allow-import --frozen=false render-server.ts server/*.ts   # after changing an engine's version: updates deno.lock
 pnpm run registry   # after an engine changes in open-docs: refresh server/registry.json
 ```
 

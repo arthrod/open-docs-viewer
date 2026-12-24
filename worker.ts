@@ -60,6 +60,7 @@ app.get("/api/doc", async (c) => {
       "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       // Measured cold: never served from a cache here.
       "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
     },
   });
 });

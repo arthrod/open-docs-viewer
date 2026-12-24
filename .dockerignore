@@ -1,5 +1,6 @@
 *
 !deno.json
+!deno.lock
 !render-server.ts
 !server
 !results

@@ -28,7 +28,7 @@ jobs:
         run: deno check --allow-import render-server.ts
       # The WordCraft tests fetch the wasm module (GitHub, pinned commit) and the sample documents (Hugging Face).
       - name: Tests (type-checked) with coverage
-        run: deno test -A --coverage=cov server/
+        run: deno test --frozen -A --coverage=cov server/
       - name: Coverage
         run: deno coverage cov
 
@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@v5
         with:
           node-version: 24
