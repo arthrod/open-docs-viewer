@@ -9,7 +9,7 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const ARENA = "https://arena.benchmarks.law";
-const SOURCE = "https://www.val.town/x/arthrod/open-docs-viewer";
+const SOURCE = "https://github.com/arthrod/open-docs-viewer";
 
 /** Engines with GET /r/:slug server-rendered output. */
 export const SERVER_RENDER_SLUGS = new Set([

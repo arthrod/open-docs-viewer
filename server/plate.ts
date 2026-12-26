@@ -24,10 +24,10 @@ import * as M from "npm:@platejs/media@53.1.4";
 import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
 import { parseHTML } from "npm:linkedom@0.18.12";
 // Shared with the open-docs browser adapter (tested there), pinned to one version.
-import { imageNode, type Picture, pictureLayout } from "https://esm.town/v/arthrod/open-docs@471-main/editors/plate/pictures.ts";
-import { safeUrl } from "https://esm.town/v/arthrod/open-docs@471-main/editors/plate/safe-url.ts";
+import { imageNode, type Picture, pictureLayout } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/pictures.ts";
+import { safeUrl } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/safe-url.ts";
 // Tracked changes as underline / strikethrough before mammoth sees them, as the editor adapter does.
-import { revisionsAsFormatting } from "https://esm.town/v/arthrod/open-docs@851-main/lib/revisions.ts";
+import { revisionsAsFormatting } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/lib/revisions.ts";
 export { safeUrl };
 
 // deno-lint-ignore no-explicit-any
@@ -53,7 +53,7 @@ const childLists = (li: Any) => Array.from(li.children as Any[]).filter(isList);
 /**
  * mammoth builds its promise class with `x.__proto__ = ...`, when it loads
  * and on every call. Deno's Object.prototype.__proto__ ignores writes (its
- * --unsafe-proto flag restores them; Val Town takes no flags), so mammoth's
+ * --unsafe-proto flag restores them; this server passes none), so mammoth's
  * API throws "ExternalPromise.resolve is not a function". This puts back the
  * standard accessor, as the flag would, for this isolate, before mammoth is
  * first imported. Nothing else on this server writes __proto__.

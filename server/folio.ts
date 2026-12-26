@@ -5,8 +5,8 @@
  * HTML backend writes the pages as absolutely positioned markup.
  *
  * Fonts: @stll/folio-fonts ships the metric-compatible faces folio measures
- * with (Carlito for Calibri, Tinos for Times New Roman, ...). Val Town has no
- * filesystem, so this module fetches them from jsDelivr once per isolate. The
+ * with (Carlito for Calibri, Tinos for Times New Roman, ...). This
+ * module fetches them from jsDelivr once per process. The
  * browser gets @font-face rules pointing at the same CDN files, so it paints
  * with exactly the binaries the server measured with.
  */

@@ -16,7 +16,7 @@
  * Arial/Times/Courier, Caladea for Cambria).
  *
  * docen's real painter is LeaferJS on a canvas; on a server it needs a native
- * canvas (@leafer-ui/node), which Val Town cannot load. So the pages here are
+ * canvas (@leafer-ui/node), which this server does not load. So the pages here are
  * painted by this file from docen's laid-out geometry: every text item at the
  * x and baseline docen computed, with `textLength` pinning its width to the
  * width docen measured. What docen positions is what you see; what this

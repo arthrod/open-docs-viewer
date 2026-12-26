@@ -12,12 +12,12 @@
   "apryse": {
     "status": "needs-native",
     "cell": "no server route: Apryse renders on a server with a native SDK",
-    "why": "WebViewer is Apryse's browser product. Its server rendering is a native SDK and a Docker service (WebViewer Server); a Val runs neither native binaries nor subprocesses."
+    "why": "WebViewer is Apryse's browser product. Its server rendering is a native SDK and a Docker service (WebViewer Server); the renderers here are JavaScript and WebAssembly only."
   },
   "nutrient": {
     "status": "needs-native",
     "cell": "no server route: Nutrient renders on a server with a Docker service",
-    "why": "The Web SDK converts the .docx in the browser with a .NET engine in WebAssembly that it fetches from its own workers. Nutrient's server rendering is Document Engine, a Docker service; a Val runs neither native binaries nor subprocesses."
+    "why": "The Web SDK converts the .docx in the browser with a .NET engine in WebAssembly that it fetches from its own workers. Nutrient's server rendering is Document Engine, a Docker service; the renderers here are JavaScript and WebAssembly only."
   },
   "react-docx": {
     "status": "needs-a-browser",
@@ -32,7 +32,7 @@
   "onlyoffice": {
     "status": "needs-a-browser",
     "cell": "no server route: its converter is built without the renderer, and drawing needs the editor in a browser",
-    "why": "CryptPad compiles x2t to WebAssembly with OnlyOffice's `doctrenderer` replaced by an empty stub, so it converts between formats but cannot lay out or draw: x2t sends PDF and HTML output through that renderer. Pages are drawn by the editor's JavaScript (sdkjs) on a browser canvas. OnlyOffice's own server rendering is the native Document Server or Document Builder, which a Val cannot run."
+    "why": "CryptPad compiles x2t to WebAssembly with OnlyOffice's `doctrenderer` replaced by an empty stub, so it converts between formats but cannot lay out or draw: x2t sends PDF and HTML output through that renderer. Pages are drawn by the editor's JavaScript (sdkjs) on a browser canvas. OnlyOffice's own server rendering is the native Document Server or Document Builder, which is not JavaScript or WebAssembly."
   },
   "genoffice": {
     "status": "needs-a-browser",
