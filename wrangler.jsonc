@@ -23,9 +23,9 @@
 		{ "binding": "RENDER_EIGENPAL", "service": "open-docs-viewer-eigenpal" },
 		{ "binding": "RENDER_PLATE", "service": "open-docs-viewer-plate" },
 	],
-	// Not used any more (worker.ts, Renderers).
+	// Not used any more (worker.ts, Renderers): the image as it last ran, not rebuilt.
 	"containers": [
-		{ "class_name": "Renderers", "image": "./Dockerfile", "instance_type": "standard-2", "max_instances": 3 },
+		{ "class_name": "Renderers", "image": "registry.cloudflare.com/5651b2fe85f9bbb0fc1b8f4ad2cb4e64/open-docs-viewer-renderers@sha256:c8390b2bdb1c6297050fe9bc69d235e368eaacb903c49650a9c54323bc7a407e", "instance_type": "standard-2", "max_instances": 3 },
 	],
 	"durable_objects": { "bindings": [{ "name": "RENDERERS", "class_name": "Renderers" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Renderers"] }],

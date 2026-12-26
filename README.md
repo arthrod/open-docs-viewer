@@ -698,8 +698,8 @@ running), and patches the few places in HarfBuzz and Docxodus's .NET runtime tha
 package's code exactly once, or the build stops: expect that when changing those two versions. An engine's version is
 named in its `server/*.ts` file and in `package.json`, and the build checks that they agree.
 
-The Cloudflare Container that ran the renders before ([`Dockerfile`](Dockerfile), `Renderers` in `worker.ts`) is no longer
-asked for anything; it is kept only as the way back, and it is why `pnpm run deploy` still needs Docker.
+The Cloudflare Container that ran the renders before (`Renderers` in `worker.ts`) is no longer asked for anything. It
+is kept, at the image it last ran, only as the way back.
 
 Engines' browser code is not copied: shells come from the open-docs Worker and adapters load from
 `editors.benchmarks.law`.
