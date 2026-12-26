@@ -7,7 +7,7 @@ import NO_SERVER_JSON from "./no-server.json" with { type: "json" };
 import editors from "./registry.json" with { type: "json" };
 
 /** Where the browser loads each engine's adapter from. */
-export const OPEN_DOCS = "https://open-docs.cicero-im.workers.dev";
+export const OPEN_DOCS = "https://editors.benchmarks.law";
 
 export interface Maker {
   name: string;
