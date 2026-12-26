@@ -139,7 +139,7 @@ count of the measuring script is expected to be non-zero.
 
 ## Server rendering
 
-| `/r/…` | Engine | How it runs on Deno | Output |
+| `/r/…` | Engine | How it runs | Output |
 | --- | --- | --- | --- |
 | `docxodus` | Docxodus | `docxodus/core` `convertDocxToHtml` in Paginated mode, with headers, footers and notes (.NET in wasm); Docxodus's own `paginateHtml` then flows it into pages **in the browser** (see below) | pages |
 | `folio` | folio | `@stll/folio-core` headless layout → display list → its HTML backend; fonts from `@stll/folio-fonts` | positioned pages |
@@ -156,7 +156,7 @@ count of the measuring script is expected to be non-zero.
 
 ### No server route, and why
 
-A server route runs the engine in a Deno program, with WebAssembly and JavaScript, and no DOM, no canvas, no
+A server route runs the engine in a Cloudflare Worker, with WebAssembly and JavaScript, and no DOM, no canvas, no
 native binaries and no subprocesses. Seven engines have only the browser page (eight rows below: cite-check is an
 application on canvas-editor). For each of them a route would mean
 faking a browser or running native code. OpenDoc and BetterOffice were on this list as "possible, not built"
@@ -214,7 +214,7 @@ only http/https/mailto/`#` links, and a failed engine load is retried on the nex
 A public hostname that resolves to a private address (`127.0.0.1.nip.io`) is refused: a public resolver is asked first
 (`server/net.ts`). A document that cannot be fetched or opened is answered with HTTP 422 and one line of reason, never a stack trace.
 Not covered: DNS rebinding between that check and the connection (fetch has no connect-time IP check), and
-CPU/memory limits per render (a hostile .docx, e.g. a zip bomb, can exhaust the isolate; there is no worker isolation).
+CPU/memory limits per render beyond the Worker's own (a hostile .docx, e.g. a zip bomb, can stop that engine's Worker; the other engines' are separate).
 
 **One render at a time.** A server process that runs out of memory ends, and takes every request it was answering
 with it. Two guards (2026-11-16):
@@ -224,15 +224,17 @@ with it. Two guards (2026-11-16):
   Before the queue, 24 simultaneous `curl` requests for the 500-page sample got five `"socket hang up"` answers
   and five folio pages cut off at 4 MB of 30 (seen once, by hand; that output was not kept). After it, 32
   simultaneous requests all got whole pages (`results/raw/2026-11-16-burst-32-after-queue.txt`). What the queue
-  bounds is the renders of one process: up to three containers run, and the document is fetched (up to
+  bounds is the renders of one isolate: Cloudflare runs as many as it needs, and the document is fetched (up to
   25 MB each) before a request asks for its turn, so simultaneous fetches are not bounded by it.
   Page images (WordCraft, OpenDoc, BetterOffice) draw from a layout that is already kept without a turn; a layout that is not kept is
   made in a turn, one per document however many of its pages are asked for together.
-- docx-editor.dev's route refuses a document whose `word/document.xml` is over 1 MB as the zip's directory
-  declares it (`server/docx-size.ts`), with HTTP 422: its exporter ends the process on the 500-page sample
-  (1.8 MB). Only 20 KB (renders) and 1.8 MB (ends the process) were tried, so the limit is a guard between the
-  two, not a measured capacity. It is a guard for honest documents: a crafted zip can declare less than it holds
-  (see "Not covered" above).
+- Each engine's Worker has 128 MB. Measured there on 2026-12-25 with documents of plain paragraphs
+  (open-docs' `scripts/make_lorem.py`): docx-editor.dev and BetterOffice render 100 pages and run out of memory at
+  200; SuperDoc renders 300 and runs out at 500; the other nine render 500. Those three refuse a document whose
+  `word/document.xml` is larger than what rendered (0.4, 0.4 and 1.1 MB, `server/docx-size.ts`), with HTTP 422.
+  Pictures are not counted, so a document under the limit can still run out: the render is asked for once more, then
+  answered with `503` and a sentence (`renderers.ts`). The browser views have no such limit. One layout is kept per
+  isolate for the page images: with three, long documents opened one after another ran out of memory.
 
 Two Deno workarounds, each scoped to one engine and commented in place:
 `server/plate.ts` restores the `__proto__` setter mammoth needs (what `--unsafe-proto` does);
@@ -680,16 +682,24 @@ How each is measured:
 
 ```sh
 pnpm install
-pnpm dev            # the Worker and its container (Docker must be running)
-pnpm run deploy     # type-check, build the image, deploy
+pnpm dev            # the site, without its server renders
+deno run -A render-server.ts   # the server renders, all twelve, on port 8080
+pnpm run deploy:renderers      # build and deploy the twelve renderers' Workers
+pnpm run deploy     # type-check and deploy the site (after the renderers, the first time)
 deno cache --allow-import --frozen=false render-server.ts server/*.ts   # after changing an engine's version: updates deno.lock
 pnpm run registry   # after an engine changes in open-docs: refresh server/registry.json
 ```
 
-[`worker.ts`](worker.ts) is a Cloudflare Worker that serves the pages. [`render-server.ts`](render-server.ts) is a
-Deno program in a Cloudflare Container ([`Dockerfile`](Dockerfile)) that serves `/r/*`: at most three run, a document
-always goes to the same one for the same engine, and each sleeps after five minutes without a request, so the first render after that
-also waits for a container to start.
+[`worker.ts`](worker.ts) is a Cloudflare Worker that serves the pages. Each engine's server render is a Worker of its
+own, `open-docs-viewer-<engine>`, with no public address: `worker.ts` calls it through a service binding.
+[`scripts/build-renderers.ts`](scripts/build-renderers.ts) makes them from the same `server/*.ts` files the Deno tests
+run: it bundles the packages, ships their WebAssembly as modules compiled at deploy (a Worker may not compile it while
+running), and patches the few places in HarfBuzz and Docxodus's .NET runtime that would. Each patch must match its
+package's code exactly once, or the build stops: expect that when changing those two versions. An engine's version is
+named in its `server/*.ts` file and in `package.json`, and the build checks that they agree.
+
+The Cloudflare Container that ran the renders before (`Renderers` in `worker.ts`) is no longer asked for anything. It
+is kept, at the image it last ran, only as the way back.
 
 Engines' browser code is not copied: shells come from the open-docs Worker and adapters load from
 `editors.benchmarks.law`.

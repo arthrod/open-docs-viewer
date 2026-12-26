@@ -45,23 +45,20 @@ export function partSize(zip: Uint8Array, name: string): number | null {
 /**
  * The largest `word/document.xml` (unpacked bytes) each server renderer is given.
  *
- * docx-editor.dev: its exporter ends the isolate on the 500-page sample (1.8 MB
- * of document XML), and an isolate that ends takes every other request it was
- * answering with it: a page load beside it got HTTP 500 (2026-11-16). Only two
- * sizes were tried, 20 KB (renders) and 1.8 MB (ends the isolate); the limit sits
- * between them and is a guard, not a measured capacity.
- *
- * BetterOffice: its layout is made whole before any page is drawn, and its wasm memory grows
- * with the document and is not given back: about 0.5 GB for the 500-page sample (1.8 MB of
- * document XML, measured 2026-11-21). The limit is a little over twice that sample; nothing
- * larger was tried. A page count cannot be the test: it is known only after the layout.
+ * Each engine runs in a Worker of its own, which has 128 MB. Measured there on 2026-12-25 with
+ * documents of plain paragraphs (scripts/make_lorem.py in open-docs), by pages and by the size of
+ * the document XML: docx-editor.dev and BetterOffice render 100 pages (0.37 MB) and run out of
+ * memory at 200 (0.73 MB); SuperDoc renders 300 (1.10 MB) and runs out at 500 (1.83 MB). The other
+ * nine render the 500 pages. Pictures are not counted, so a document under its limit can still
+ * run out: worker.ts answers for that.
  */
-export const RENDER_LIMIT: Record<string, number> = { eigenpal: 1_000_000, betteroffice: 4_000_000 };
+export const RENDER_LIMIT: Record<string, number> = { eigenpal: 400_000, betteroffice: 400_000, superdoc: 1_100_000 };
 
-/** What the limit guards against, as far as it was seen: only docx-editor.dev was seen to end the process. */
+/** What the limit guards against. */
 const WHY: Record<string, string> = {
-  eigenpal: "larger ones end the server process",
-  betteroffice: "its memory grows with the document and is not given back, and larger ones were not tried",
+  eigenpal: "larger ones need more memory than the server has",
+  betteroffice: "larger ones need more memory than the server has",
+  superdoc: "larger ones need more memory than the server has",
 };
 
 /** Why `engine` will not be given this document, or null when it will. */

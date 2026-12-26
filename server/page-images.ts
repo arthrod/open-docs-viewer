@@ -45,6 +45,7 @@ export interface PageImageEngine {
 /** Pages above the fold load with the page; the rest wait until they are near the viewport. */
 const EAGER_PAGES = 2;
 
+import { bundled } from "./bundled.ts";
 import { TookTooLong } from "./queue.ts";
 
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -62,7 +63,7 @@ type Turn = <T>(job: () => Promise<T>) => Promise<T>;
 type Queued = { promise: Promise<Laid>; made?: Promise<Laid>; sharers: number };
 
 export function pageImages(engine: PageImageEngine) {
-  const keep = engine.keep ?? 3;
+  const keeps = () => bundled.layouts ?? engine.keep ?? 3;
   /** By document id (16 hex digits of its SHA-256), most recently used last. */
   const laid = new Map<string, Promise<Laid>>();
   /** Document fetches in flight, by document id: pages asked for together share one. */
@@ -117,7 +118,7 @@ export function pageImages(engine: PageImageEngine) {
     if (anew && kept !== undefined) evict(kept);
     if (hit === undefined) {
       // Room is made before the new layout, not after: the engine never holds more than `keep` (unless a page is being drawn from one).
-      const room = [...laid].slice(0, Math.max(0, laid.size - (keep - 1)));
+      const room = [...laid].slice(0, Math.max(0, laid.size - (keeps() - 1)));
       for (const [old] of room) laid.delete(old);
       hit = (async () => {
         const t0 = performance.now();
