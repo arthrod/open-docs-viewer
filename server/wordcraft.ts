@@ -22,6 +22,7 @@
  * repo at a pinned commit and checked against its pinned SHA-256 before it is
  * instantiated. The glue (wc_render.js) is that build's wasm-bindgen output.
  */
+import { bundled } from "./bundled.ts";
 import init, { Doc } from "./wc_render.js";
 
 const COMMIT = "dec24e9e9c2c36d625144b5fed1695b1e599b947";
@@ -46,6 +47,7 @@ const sha256 = async (b: Uint8Array) => hex(await crypto.subtle.digest("SHA-256"
 let ready: Promise<void> | undefined;
 function load() {
   ready ??= (async () => {
+    if (bundled.wordcraft) return void (await init({ module_or_path: bundled.wordcraft }));
     const res = await fetch(WASM_GZ, { signal: AbortSignal.timeout(30_000) }); // a download that hangs would hold every request for this module
     if (!res.ok) throw new Error(`WordCraft wasm: HTTP ${res.status}`);
     const gz = await res.arrayBuffer();
@@ -93,9 +95,18 @@ function layOut(id: string, bytes: Uint8Array, anew = false): Promise<Laid> {
   laid.delete(id); // set again below, which also makes it the most recently used
   if (anew && kept) evict(kept); // laid out anew: the one it replaces is released
   if (!hit) {
+    // Room is made before the new layout, not after: two long documents at once are more than a Worker's memory.
+    const room: Promise<Laid>[] = [];
+    for (const [old, p] of laid) {
+      if (laid.size < (bundled.layouts ?? MAX_KEPT_LAYOUTS)) break;
+      laid.delete(old);
+      evict(p);
+      room.push(p);
+    }
     hit = (async () => {
       const t0 = performance.now();
       await load();
+      await Promise.allSettled(room);
       const t1 = performance.now();
       const doc = new Doc(bytes);
       return { doc, sizes: doc.page_sizes(), initMs: Math.round(t1 - t0), layoutMs: Math.round(performance.now() - t1), users: 0, evicted: false };
@@ -103,11 +114,6 @@ function layOut(id: string, bytes: Uint8Array, anew = false): Promise<Laid> {
     hit.catch(() => laid.get(id) === hit && laid.delete(id));
   }
   laid.set(id, hit);
-  for (const [old, p] of laid) {
-    if (laid.size <= MAX_KEPT_LAYOUTS) break;
-    laid.delete(old);
-    evict(p);
-  }
   return hit;
 }
 

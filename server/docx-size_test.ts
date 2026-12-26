@@ -48,14 +48,12 @@ Deno.test("an engine with a limit refuses a document past it, with the sizes; ot
   assertEquals(tooLarge("eigenpal", new Uint8Array(5), limits), null); // not a zip: the engine's own error says so
 });
 
-Deno.test("the refusal says only what was seen for that engine: an ended process for docx-editor.dev, a memory guard for BetterOffice", async () => {
-  const { tooLarge } = await import("./docx-size.ts");
+Deno.test("the refusal says why, for every engine with a limit", async () => {
+  const { tooLarge, RENDER_LIMIT } = await import("./docx-size.ts");
   const big = zipOf("word/document.xml", new Uint8Array(3000));
-  const limits = { eigenpal: 1000, betteroffice: 1000 };
-  assertEquals(tooLarge("eigenpal", big, limits)?.includes("larger ones end the server process"), true);
-  const bo = tooLarge("betteroffice", big, limits) ?? "";
-  assertEquals(bo.includes("end the server process"), false, bo);
-  assertEquals(bo.includes("its memory grows with the document"), true, bo);
+  for (const engine of Object.keys(RENDER_LIMIT)) {
+    assertEquals(tooLarge(engine, big, { [engine]: 1000 })?.includes("more memory than the server has"), true, engine);
+  }
 });
 
 /** A zip of stored (uncompressed) entries, each declaring `declared` bytes whatever its real length. */
@@ -94,14 +92,17 @@ Deno.test("two parts of that name, or the name written another way: the largest 
 });
 
 Deno.test("the refusal never says the size equals the limit", () => {
-  const msg = tooLarge("eigenpal", zipDeclaring([{ name: "word/document.xml", declared: 1_000_001 }]))!;
-  assertEquals(msg.includes("unpack to just over 1.0 MB"), true, msg);
-  assertEquals(tooLarge("eigenpal", zipDeclaring([{ name: "word/document.xml", declared: 1_000_000 }])), null);
+  const msg = tooLarge("eigenpal", zipDeclaring([{ name: "word/document.xml", declared: 400_001 }]))!;
+  assertEquals(msg.includes("unpack to just over 0.4 MB"), true, msg);
+  assertEquals(tooLarge("eigenpal", zipDeclaring([{ name: "word/document.xml", declared: 400_000 }])), null);
 });
 
-Deno.test("BetterOffice's server render takes the 500-page sample's size and refuses a document past twice it", async () => {
-  const { tooLarge, RENDER_LIMIT } = await import("./docx-size.ts");
-  assertEquals(tooLarge("betteroffice", zipDeclaring([{ name: "word/document.xml", declared: 1_827_939 }])), null);
-  assertEquals(RENDER_LIMIT.betteroffice > 2 * 1_827_939, true);
-  assertEquals(tooLarge("betteroffice", zipDeclaring([{ name: "word/document.xml", declared: 4_000_001 }]))?.includes("too large"), true);
+Deno.test("the limits sit between the sizes that rendered in a Worker and those that ran out of memory", async () => {
+  const { tooLarge } = await import("./docx-size.ts");
+  const at = (engine: string, declared: number) => tooLarge(engine, zipDeclaring([{ name: "word/document.xml", declared }])) === null;
+  // 100, 200, 300 and 500 pages.
+  assertEquals([366_669, 731_638].map((n) => at("eigenpal", n)), [true, false]);
+  assertEquals([366_669, 731_638].map((n) => at("betteroffice", n)), [true, false]);
+  assertEquals([1_097_455, 1_827_939].map((n) => at("superdoc", n)), [true, false]);
+  assertEquals(at("folio", 1_827_939), true);
 });

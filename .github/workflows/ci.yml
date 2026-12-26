@@ -45,6 +45,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Type-check the Worker
         run: pnpm run typecheck
+      # Stops when a patched package no longer matches its patch.
+      - name: Build the renderers
+        run: pnpm run build:renderers
 
   python:
     runs-on: ubuntu-latest
