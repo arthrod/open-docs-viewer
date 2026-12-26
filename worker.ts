@@ -21,6 +21,7 @@
  */
 import { Container, getContainer } from "@cloudflare/containers";
 import { Hono } from "hono";
+import { askAgain } from "./container-retry.ts";
 import { absolutize } from "./server/absolutize.ts";
 import { ENGINES, OPEN_DOCS } from "./server/engines.ts";
 import { DEFAULT_SRC, fetchDocx } from "./server/fetch-docx.ts";
@@ -83,7 +84,8 @@ app.get("/r/*", async (c) => {
     const { success } = await c.env.RENDER_RATE_LIMITER.limit({ key: c.req.header("cf-connecting-ip") ?? "unknown" });
     if (!success) return c.text("too many renders from your address: try again in a minute", 429, { "retry-after": "60", "cache-control": "no-store" });
   }
-  return getContainer(c.env.RENDERERS, rendererFor(c.req.path.split("/")[2], src.href)).fetch(new Request(c.req.url));
+  const renderer = getContainer(c.env.RENDERERS, rendererFor(c.req.path.split("/")[2], src.href));
+  return askAgain(() => renderer.fetch(new Request(c.req.url)));
 });
 
 app.get("/results.json", async (c) => c.json(await currentResults()));
