@@ -45,6 +45,7 @@ export interface PageImageEngine {
 /** Pages above the fold load with the page; the rest wait until they are near the viewport. */
 const EAGER_PAGES = 2;
 
+import { SVG_CSP } from "./page-headers.ts";
 import { bundled } from "./bundled.ts";
 import { TookTooLong } from "./queue.ts";
 
@@ -263,8 +264,7 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
       "cache-control": "public, max-age=3600",
       "x-content-type-options": "nosniff",
     };
-    // An SVG opened by its own address is a document: nothing in it may run or load, whatever the .docx held.
-    if (engine.contentType === "image/svg+xml") headers["content-security-policy"] = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+    if (engine.contentType === "image/svg+xml") headers["content-security-policy"] = SVG_CSP;
     return new Response(image as Uint8Array<ArrayBuffer>, { headers });
   }
 

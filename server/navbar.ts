@@ -110,14 +110,21 @@ export function renderToggle(slug: string, src: URL, where: "browser" | "server"
  * (the page's CSP allows no script and no stylesheet of ours). It goes before
  * the document's closing body tag, in whatever case the engine wrote it, and
  * is left off a printed page, where it would cover the last lines.
+ * `inAdvance` is the date of a render made in advance: the page says so, and links to a live one.
  */
-export function serverToggle(html: string, slug: string, src: URL): string {
+export function serverToggle(html: string, slug: string, src: URL, inAdvance?: string): string {
   const seg =
     "display:inline-flex;align-items:center;height:30px;padding:0 10px;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;";
+  const here = `/${encodeURIComponent(slug)}?src=${encodeURIComponent(src.href)}`;
+  const server = (title: string, label: string) => `<span aria-current="page" title="${title}" style="${seg}background:#0a0a0a;color:#fff">${label}</span>`;
   const bar = `<style>@media print{nav[data-odv-toggle]{display:none!important}}</style>` +
     `<nav data-odv-toggle aria-label="Where the document is rendered" style="position:fixed;right:12px;bottom:12px;z-index:2147483647;display:inline-flex;border:1px solid #0a0a0a;background:#fff;box-shadow:4px 4px 0 #ffd400">` +
-    `<a href="/v/${encodeURIComponent(slug)}?src=${encodeURIComponent(src.href)}" title="Rendered in your browser by the engine" style="${seg}color:#0a0a0a">Browser</a>` +
-    `<span aria-current="page" title="Rendered on this server; the browser gets finished pages" style="${seg}background:#0a0a0a;color:#fff">Server</span></nav>`;
+    `<a href="/v${here}" title="Rendered in your browser by the engine" style="${seg}color:#0a0a0a">Browser</a>` +
+    (inAdvance
+      ? server(`This sample was rendered in advance, on ${inAdvance}, by the same engine and code as a live server render`, "Server · rendered in advance") +
+        `<a href="/r${here}&amp;live=1" rel="nofollow" title="Run the engine on the server now" style="${seg}color:#0a0a0a">Render live</a>`
+      : server("Rendered on this server; the browser gets finished pages", "Server")) +
+    `</nav>`;
   // The last closing body tag, found in one pass: a lookahead for "no later one" re-reads the rest
   // of the page at every candidate, which took seconds on a 29 MB page that names the tag often.
   let at = -1;

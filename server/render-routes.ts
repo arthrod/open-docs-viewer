@@ -5,6 +5,7 @@
 import { Hono } from "npm:hono@4";
 import { ENGINES } from "./engines.ts";
 import { serverToggle } from "./navbar.ts";
+import { type PageFacts, pageHeaders } from "./page-headers.ts";
 import { publicUrl } from "./net.ts";
 import { DEFAULT_SRC, fetchDocx } from "./fetch-docx.ts";
 import { renderFailure } from "./failure.ts";
@@ -16,17 +17,8 @@ import { tooLarge } from "./docx-size.ts";
  * browser gets finished HTML, like Word's and Google's viewers. Each renderer
  * reports its own init (one-time, per isolate) and render time.
  */
-export type Rendered = {
-  html: string;
-  initMs: number;
-  renderMs: number;
-  pages?: number;
-  unpainted?: string[];
-  /** CSP script sources the page needs (Docxodus's paginator); default: none may run. */
-  scriptSrc?: string;
-  /** Where page breaks are computed, when not here. */
-  paginatedIn?: "browser";
-};
+export type Rendered = PageFacts & { html: string; initMs: number; renderMs: number };
+const FROZEN_CLOCK = globalThis.navigator?.userAgent === "Cloudflare-Workers";
 /** `src` is where the document came from: WordCraft's page puts it in its image URLs. */
 export type Renderer = (bytes: Uint8Array, src: URL) => Promise<Rendered>;
 
@@ -96,24 +88,9 @@ app.get("/r/:engine", async (c) => {
   }
   const { html, initMs, renderMs, pages, unpainted, scriptSrc, paginatedIn } = rendered;
   // queue: the wait for this isolate to finish the renders asked before this one.
-  const timing = `fetch;dur=${fetchMs}, queue;dur=${queueMs}, init;dur=${initMs}, render;dur=${renderMs}`;
-  const headers: Record<string, string> = {
-    "content-type": "text/html; charset=utf-8",
-    "server-timing": timing,
-    "cache-control": "no-store",
-    // The pages are markup built from an untrusted document: no script from
-    // it may run (a javascript: link in the .docx included). Only Docxodus's
-    // page loads scripts, and only this site's own (its paginator). Fonts and
-    // styles come from jsDelivr; images are inline, or page images from this site (WordCraft, OpenDoc, BetterOffice)
-    // ('self', so they also load when this is served over plain http on localhost).
-    "content-security-policy":
-      `default-src 'none'; script-src ${scriptSrc ?? "'none'"}; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data: https:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`,
-    "x-content-type-options": "nosniff",
-  };
-  if (pages !== undefined) headers["x-pages"] = String(pages);
-  if (paginatedIn) headers["x-paginated-in"] = paginatedIn;
-  // What a renderer laid out but this server does not paint yet.
-  if (unpainted?.length) headers["x-unpainted"] = unpainted.join(", ");
+  // In a Worker the clock stands still while code runs, so init and render would read 0: left out there.
+  const timing = `fetch;dur=${fetchMs}, queue;dur=${queueMs}` + (FROZEN_CLOCK ? "" : `, init;dur=${initMs}, render;dur=${renderMs}`);
+  const headers = { ...pageHeaders({ pages, unpainted, scriptSrc, paginatedIn }), "server-timing": timing, "cache-control": "no-store" };
   return new Response(serverToggle(html, engine, src), { headers });
 });
 

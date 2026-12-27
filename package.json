@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit",
     "deploy": "pnpm run typecheck && wrangler deploy",
     "build:renderers": "node scripts/build-renderers.ts",
+    "prerender": "deno run -A scripts/prerender.ts",
+    "publish:prerendered": "node scripts/publish-prerendered.ts",
     "deploy:renderers": "pnpm run build:renderers && for d in dist-renderers/*/; do wrangler deploy -c \"$d/wrangler.json\" || exit 1; done"
   },
   "dependencies": {

@@ -20,7 +20,8 @@ browser page, each for a reason [given below](#no-server-route-and-why).
 | --- | --- |
 | `GET /` | the engines, the measurements, a URL form |
 | `GET /v/<engine>?src=<url>` | the engine runs in the browser, in its own read-only mode where it has one (Microsoft's and Google's viewers: a frame onto their server render) |
-| `GET /r/<engine>?src=<url>` | **server-rendered**: the engine runs here; timings in `Server-Timing` (`fetch`, `init`, `render`), page count in `x-pages`, anything laid out but not painted in `x-unpainted` |
+| `GET /r/<engine>?src=<url>` | **server-rendered**: the engine runs here, or for the three samples [ran in advance](#samples-rendered-in-advance) (`&live=1` runs it now); time to fetch the document and to wait for a turn in `Server-Timing` (`fetch`, `queue`), page count in `x-pages`, anything laid out but not painted in `x-unpainted` |
+| `GET /p/<build>/...` | one page image of a render made in advance |
 | `GET /api/doc?src=<url>` | this server fetches the document (https only, no private hosts, every redirect re-checked, ≤ 25 MB read in chunks, 20 s deadline, must be a zip); refusals are 4xx with the reason as text |
 | `GET /results.json` | the browser-side measurements |
 
@@ -215,6 +216,23 @@ A public hostname that resolves to a private address (`127.0.0.1.nip.io`) is ref
 (`server/net.ts`). A document that cannot be fetched or opened is answered with HTTP 422 and one line of reason, never a stack trace.
 Not covered: DNS rebinding between that check and the connection (fetch has no connect-time IP check), and
 CPU/memory limits per render beyond the Worker's own (a hostile .docx, e.g. a zip bomb, can stop that engine's Worker; the other engines' are separate).
+
+### Samples rendered in advance
+
+The three samples do not change, so their server renders are made once, on a computer without a Worker's 128 MB
+limit, and served from R2 (`server/in-advance.ts`). All twelve engines are there for all three, the 500 pages
+included, which docx-editor.dev, BetterOffice and SuperDoc cannot render live. The page says "rendered in advance"
+and links to the live render. The code is the live routes' own; only the images' addresses and that label differ.
+
+- Rendered live instead: any other document, `&live=1`, and every measurement here (they add a never-seen `?n=`, or
+  `live=1` for PageSpeed), so the published figures are of live renders.
+- `results/prerendered.json` records when and where the set was made, with each engine's start-up and render time.
+  The live `Server-Timing` has neither: a Worker's clock stands still while code runs, so both would read 0.
+- The archive is a public dataset:
+  [`arthrod/open-docs-renders`](https://huggingface.co/datasets/arthrod/open-docs-renders).
+- After a change to an engine or a sample: `pnpm run prerender`, `pnpm run publish:prerendered`, then deploy. A test
+  fails while the set is older than `deno.lock` or the samples; a change to our own code in `server/` is not
+  noticed, so run it after those too.
 
 **One render at a time.** A server process that runs out of memory ends, and takes every request it was answering
 with it. Two guards (2026-11-16):
@@ -685,6 +703,7 @@ pnpm install
 pnpm dev            # the site, without its server renders
 deno run -A render-server.ts   # the server renders, all twelve, on port 8080
 pnpm run deploy:renderers      # build and deploy the twelve renderers' Workers
+pnpm run prerender             # render the samples in advance (needs Deno), then publish:prerendered
 pnpm run deploy     # type-check and deploy the site (after the renderers, the first time)
 deno cache --allow-import --frozen=false render-server.ts server/*.ts   # after changing an engine's version: updates deno.lock
 pnpm run registry   # after an engine changes in open-docs: refresh server/registry.json

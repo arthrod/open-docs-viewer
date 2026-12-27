@@ -1,0 +1,292 @@
+{
+ "build": "e320e6c739de",
+ "renderedAt": "2026-12-27",
+ "environment": "Deno 2.9.10 in Docker (Linux arm64) on an Apple silicon Mac; one render at a time, median of 3",
+ "lock": "1a3888e8d3c84017fe8f91fa658df3f4d5c4e4ce705f0c2b4e00e7d80bbfa0a9",
+ "docs": {
+  "showcase": {
+   "sha256": "10477024211901e4b8350e20471dd9fbd4c7c8c15b05b137bbf40299fc93ed5e",
+   "engines": {
+    "docxodus": {
+     "initMs": 115,
+     "renderMs": 153,
+     "bytes": 63189,
+     "scriptSrc": "'self' https://cdn.jsdelivr.net/gh/arthrod/open-docs-viewer@e94b27d479e1547371b4ddf091e72a789b44035f/client/dx-paginate.js",
+     "paginatedIn": "browser"
+    },
+    "folio": {
+     "initMs": 631,
+     "renderMs": 79,
+     "bytes": 209264,
+     "pages": 3
+    },
+    "wordcraft": {
+     "initMs": 749,
+     "renderMs": 11,
+     "bytes": 2787,
+     "pages": 3,
+     "scriptSrc": "'self'"
+    },
+    "opendoc": {
+     "initMs": 889,
+     "renderMs": 12,
+     "bytes": 2763,
+     "pages": 3,
+     "scriptSrc": "'self'"
+    },
+    "betteroffice": {
+     "initMs": 611,
+     "renderMs": 49,
+     "bytes": 2487,
+     "pages": 3,
+     "scriptSrc": "'self'"
+    },
+    "docen": {
+     "initMs": 394,
+     "renderMs": 24,
+     "bytes": 44265,
+     "pages": 4,
+     "unpainted": [
+      "headers and footers"
+     ]
+    },
+    "office-open": {
+     "initMs": 60,
+     "renderMs": 24,
+     "bytes": 9586,
+     "unpainted": [
+      "layout and pages (the library has no renderer: this is an outline of its parse)"
+     ]
+    },
+    "fidus-writer": {
+     "initMs": 106,
+     "renderMs": 21,
+     "bytes": 28767,
+     "unpainted": [
+      "pages (Fidus Writer paginates only for print)"
+     ]
+    },
+    "docs-plus": {
+     "initMs": 24,
+     "renderMs": 24,
+     "bytes": 17319,
+     "unpainted": [
+      "pages (docs.plus does not paginate)",
+      "3 import warnings from its own importer"
+     ]
+    },
+    "superdoc": {
+     "initMs": 210,
+     "renderMs": 168,
+     "bytes": 7337,
+     "unpainted": [
+      "pagination (browser only)",
+      "17 text downgraded",
+      "1 image placeholder",
+      "1 pageBreak placeholder"
+     ]
+    },
+    "eigenpal": {
+     "initMs": 70,
+     "renderMs": 300,
+     "bytes": 243789,
+     "pages": 3
+    },
+    "plate": {
+     "initMs": 115,
+     "renderMs": 108,
+     "bytes": 33460
+    }
+   },
+   "failed": {}
+  },
+  "redline": {
+   "sha256": "4199ae14e85de26af50f1482f44d5262ebaa46ab173bae17400bcc4a8d107f33",
+   "engines": {
+    "docxodus": {
+     "initMs": 96,
+     "renderMs": 196,
+     "bytes": 75489,
+     "scriptSrc": "'self' https://cdn.jsdelivr.net/gh/arthrod/open-docs-viewer@e94b27d479e1547371b4ddf091e72a789b44035f/client/dx-paginate.js",
+     "paginatedIn": "browser"
+    },
+    "folio": {
+     "initMs": 395,
+     "renderMs": 65,
+     "bytes": 257708,
+     "pages": 3
+    },
+    "wordcraft": {
+     "initMs": 391,
+     "renderMs": 11,
+     "bytes": 2776,
+     "pages": 3,
+     "scriptSrc": "'self'"
+    },
+    "opendoc": {
+     "initMs": 485,
+     "renderMs": 16,
+     "bytes": 2752,
+     "pages": 3,
+     "scriptSrc": "'self'"
+    },
+    "betteroffice": {
+     "initMs": 395,
+     "renderMs": 62,
+     "bytes": 2482,
+     "pages": 3,
+     "scriptSrc": "'self'"
+    },
+    "docen": {
+     "initMs": 362,
+     "renderMs": 16,
+     "bytes": 58124,
+     "pages": 4,
+     "unpainted": [
+      "headers and footers"
+     ]
+    },
+    "office-open": {
+     "initMs": 35,
+     "renderMs": 32,
+     "bytes": 9596,
+     "unpainted": [
+      "layout and pages (the library has no renderer: this is an outline of its parse)"
+     ]
+    },
+    "fidus-writer": {
+     "initMs": 63,
+     "renderMs": 27,
+     "bytes": 29277,
+     "unpainted": [
+      "pages (Fidus Writer paginates only for print)"
+     ]
+    },
+    "docs-plus": {
+     "initMs": 16,
+     "renderMs": 25,
+     "bytes": 17598,
+     "unpainted": [
+      "pages (docs.plus does not paginate)",
+      "3 import warnings from its own importer"
+     ]
+    },
+    "superdoc": {
+     "initMs": 212,
+     "renderMs": 189,
+     "bytes": 19396,
+     "unpainted": [
+      "pagination (browser only)",
+      "21 text downgraded",
+      "1 image placeholder",
+      "1 pageBreak placeholder"
+     ]
+    },
+    "eigenpal": {
+     "initMs": 38,
+     "renderMs": 328,
+     "bytes": 335377,
+     "pages": 3
+    },
+    "plate": {
+     "initMs": 75,
+     "renderMs": 114,
+     "bytes": 39546
+    }
+   },
+   "failed": {}
+  },
+  "lorem-500": {
+   "sha256": "a99ef93cb10c1b9b6bf02fe73b8d65fa66230fa5e78947bfb3aea295b26387b3",
+   "engines": {
+    "docxodus": {
+     "initMs": 73,
+     "renderMs": 1100,
+     "bytes": 2232513,
+     "scriptSrc": "'self' https://cdn.jsdelivr.net/gh/arthrod/open-docs-viewer@e94b27d479e1547371b4ddf091e72a789b44035f/client/dx-paginate.js",
+     "paginatedIn": "browser"
+    },
+    "folio": {
+     "initMs": 359,
+     "renderMs": 915,
+     "bytes": 30027753,
+     "pages": 500
+    },
+    "wordcraft": {
+     "initMs": 405,
+     "renderMs": 299,
+     "bytes": 143516,
+     "pages": 550,
+     "scriptSrc": "'self'"
+    },
+    "opendoc": {
+     "initMs": 496,
+     "renderMs": 578,
+     "bytes": 127610,
+     "pages": 500,
+     "scriptSrc": "'self'"
+    },
+    "betteroffice": {
+     "initMs": 390,
+     "renderMs": 1561,
+     "bytes": 76341,
+     "pages": 500,
+     "scriptSrc": "'self'"
+    },
+    "docen": {
+     "initMs": 381,
+     "renderMs": 130,
+     "bytes": 5005438,
+     "pages": 623,
+     "unpainted": [
+      "headers and footers"
+     ]
+    },
+    "office-open": {
+     "initMs": 38,
+     "renderMs": 51,
+     "bytes": 1684938,
+     "unpainted": [
+      "layout and pages (the library has no renderer: this is an outline of its parse)"
+     ]
+    },
+    "fidus-writer": {
+     "initMs": 63,
+     "renderMs": 73,
+     "bytes": 1643012,
+     "unpainted": [
+      "pages (Fidus Writer paginates only for print)"
+     ]
+    },
+    "docs-plus": {
+     "initMs": 17,
+     "renderMs": 115,
+     "bytes": 1637934,
+     "unpainted": [
+      "pages (docs.plus does not paginate)"
+     ]
+    },
+    "superdoc": {
+     "initMs": 208,
+     "renderMs": 2867,
+     "bytes": 1644250,
+     "unpainted": [
+      "pagination (browser only)"
+     ]
+    },
+    "eigenpal": {
+     "initMs": 36,
+     "renderMs": 6343,
+     "bytes": 105827171,
+     "pages": 500
+    },
+    "plate": {
+     "initMs": 51,
+     "renderMs": 330,
+     "bytes": 2057301
+    }
+   },
+   "failed": {}
+  }
+ }
+}
