@@ -98,7 +98,7 @@ for (const [id, d] of Object.entries(docs)) {
   for (const e of Object.keys(d.engines)) {
     all.update(await Deno.readFile(`${WORK}/${id}.${e}.html`));
     if (!PAGE_RENDERERS[e]) continue;
-    const names = [...Deno.readDirSync(`${WORK}/${id}/${e}`)].map((f) => f.name).sort();
+    const names = [...Deno.readDirSync(`${WORK}/${id}/${e}`)].map((f) => f.name).sort((a, b) => (a < b ? -1 : 1));
     for (const n of names) all.update(n).update(await Deno.readFile(`${WORK}/${id}/${e}/${n}`));
   }
 }

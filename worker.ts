@@ -81,7 +81,7 @@ async function kept(c: Context<{ Bindings: Env }>, key: string, make: () => Prom
     const headers = new Headers(copy.headers);
     headers.set("cache-control", "public, max-age=31536000, immutable");
     await caches.default.put(address, new Response(copy.body, { headers }));
-  })().catch((e) => console.error("cache.put", key, e)));
+  })().catch((e) => console.error("cache.put", JSON.stringify(key), e)));
   return res;
 }
 
@@ -120,7 +120,7 @@ app.get("/r/*", async (c) => {
   const ready = preparedFor(new URL(c.req.url));
   if (ready) {
     const page = await kept(c, `/prepared/${PREPARED.build}/${ready.sample}/${ready.engine}`, () => preparedPage(c.env.RENDERS, ready)).catch((e) => {
-      console.error("prepared page", c.req.path, e);
+      console.error("prepared page", JSON.stringify(c.req.path), e);
       return null; // rendered live instead
     });
     if (page) {
