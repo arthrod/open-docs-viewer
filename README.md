@@ -246,10 +246,9 @@ with it. Two guards (2026-11-16):
   Before the queue, 24 simultaneous `curl` requests for the 500-page sample got five `"socket hang up"` answers
   and five folio pages cut off at 4 MB of 30 (seen once, by hand; that output was not kept). After it, 32
   simultaneous requests all got whole pages (`results/raw/2026-11-16-burst-32-after-queue.txt`). What the queue
-  bounds is the renders of one isolate: Cloudflare runs as many as it needs, and the document is fetched (up to
-  25 MB each) before a request asks for its turn. The two document slots also cover these downloads.
-  Page images (WordCraft, OpenDoc, BetterOffice) draw from a layout that is already kept without a turn; a layout that is not kept is
-  made in a turn, one per document however many of its pages are asked for together.
+  bounds is the work of one isolate: Cloudflare runs as many as it needs. Each turn waits for a document slot before starting the download
+  (up to 25 MB) and render. Page images (WordCraft, OpenDoc, BetterOffice) draw from a kept
+  layout without a turn. On a cache miss, requests for the same document share one download and layout turn.
 - Each engine's Worker has 128 MB. Measured there on 2026-12-25 with documents of plain paragraphs
   (open-docs' `scripts/make_lorem.py`): docx-editor.dev and BetterOffice render 100 pages and run out of memory at
   200; SuperDoc renders 300 and runs out at 500; the other nine render 500. Those three refuse a document whose

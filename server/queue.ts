@@ -18,7 +18,7 @@ export class Busy extends Error {
 
 /** Thrown when a render held its turn longer than the queue allows. */
 export class TookTooLong extends Error {
-  constructor(public limitMs: number, public running?: Promise<unknown>) {
+  constructor(public limitMs: number) {
     super(`the render did not finish within ${Math.round(limitMs / 1000)} s`);
   }
 }
@@ -34,7 +34,7 @@ export class TookTooLong extends Error {
  * the rest would be refused) until the isolate restarted. The job itself is
  * not stopped (nothing can stop it); it only stops holding the others.
  */
-export function turns(limit: number, turnMs = 120_000) {
+export function turns(limit: number, turnMs = 120_000, admit?: () => Promise<() => void>) {
   let last: Promise<unknown> = Promise.resolve();
   let pending = 0; // the one running, and those waiting behind it
   return async function run<T>(job: () => Promise<T>): Promise<{ value: T; waitedMs: number }> {
@@ -46,10 +46,12 @@ export function turns(limit: number, turnMs = 120_000) {
     pending++;
     try {
       await before;
+      // Admit before starting the deadline: a refused document must never begin downloading later.
+      const leave = await admit?.();
       const waitedMs = Math.round(performance.now() - asked);
       let timer: ReturnType<typeof setTimeout> | undefined;
-      const running = Promise.resolve().then(job);
-      const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new TookTooLong(turnMs, running)), turnMs)));
+      const running = Promise.resolve().then(job).finally(() => leave?.());
+      const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new TookTooLong(turnMs)), turnMs)));
       try {
         return { value: await Promise.race([running, late]), waitedMs };
       } finally {
@@ -64,7 +66,7 @@ export function turns(limit: number, turnMs = 120_000) {
 
 /**
  * Room for `n` documents at once, from before one is downloaded until its render ends: a download is up to 25 MB
- * and the queue above bounds only the renders. `take()` resolves with the function that gives the room back; with
+ * and even a timed-out render counts until it settles. `take()` resolves with the function that gives the room back; with
  * `limit` already waiting, or after `waitMs` without a place, it rejects with `Busy`.
  */
 export function room(n: number, limit: number, waitMs = 120_000) {

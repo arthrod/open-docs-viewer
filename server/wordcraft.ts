@@ -136,15 +136,11 @@ export const layoutStats = () => ({ kept: laid.size, released });
 export async function forgetLayouts() {
   const all = [...laid.values()];
   laid.clear();
-  fetching.clear();
   laying.clear();
   all.forEach(evict);
   await Promise.allSettled(all);
   released = 0;
 }
-
-/** Document fetches in flight, by document id: pages asked for together share one. */
-const fetching = new Map<string, Promise<Uint8Array | Response>>();
 
 /** Text for a double-quoted HTML attribute. */
 const attr = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -175,8 +171,9 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
   return { html, pages: count, initMs, renderMs: layoutMs, scriptSrc: "'self'" };
 }
 
-/** Layouts waiting for, or holding, their turn of the render queue for the page route, by document id. */
-const laying = new Map<string, { sharers: number; layout: Promise<Laid> }>();
+/** Shared download and layout turns. Pin the result for every request before the next turn can evict it. */
+type QueuedLayout = { sharers: number; result: Promise<{ layout: Laid; fetchMs: number } | Response> };
+const laying = new Map<string, QueuedLayout>();
 
 /** A refusal in plain text, never cached. */
 const refuse = (status: number, msg: string) => new Response(msg, { status, headers: { "cache-control": "no-store" } });
@@ -208,43 +205,39 @@ export async function wordcraftPage(
   let held = false;
   let fetchMs = 0;
   if (!hit) {
-    // The eager pages and the first lazy ones arrive together: one fetch (up to 25 MB) serves them all.
-    let pending = fetching.get(id);
-    if (!pending) {
-      pending = getBytes().finally(() => fetching.delete(id));
-      fetching.set(id, pending);
-    }
-    const bytes = await pending;
-    if (bytes instanceof Response) return bytes.bodyUsed ? refuse(bytes.status, "fetching the document failed") : bytes.clone();
-    fetchMs = Math.round(performance.now() - t0);
-    if ((await sha256(bytes)).slice(0, 16) !== id) {
-      return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
-    }
     let queued = laying.get(id);
     if (!queued) {
-      // layOut is called when the turn comes, not before: a layout waiting for its turn is not
-      // in `laid`, so a render that holds the turn never waits on one queued behind itself.
-      // Every request waiting for it is counted as using it before the turn ends: the next turn may evict it.
-      const q = queued = { sharers: 0, layout: undefined as unknown as Promise<Laid> };
-      q.layout = turn(async () => {
-        const l = await layOut(id, bytes);
-        laying.delete(id); // later requests find it in `laid`
-        l.users += q.sharers;
-        return l;
-      }).catch((e) => {
-        if (laying.get(id) === q) laying.delete(id);
-        q.sharers = 0; // they have been answered: a layout that still comes, after its turn ran out, is held by nobody
-        throw e;
+      const pending: QueuedLayout = { sharers: 0, result: undefined as unknown as QueuedLayout["result"] };
+      pending.result = turn(async () => {
+        const started = performance.now();
+        const bytes = await getBytes();
+        if (bytes instanceof Response) return bytes;
+        const fetchMs = Math.round(performance.now() - started);
+        if ((await sha256(bytes)).slice(0, 16) !== id) {
+          return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
+        }
+        const layout = await layOut(id, bytes);
+        layout.users += pending.sharers;
+        return { layout, fetchMs };
+      }).catch((err) => {
+        // The callers have been answered; a layout that settles late must not pin those callers.
+        pending.sharers = 0;
+        throw err;
+      }).finally(() => {
+        if (laying.get(id) === pending) laying.delete(id);
       });
-      laying.set(id, q);
+      laying.set(id, pending);
+      queued = pending;
     }
     queued.sharers++;
+    const result = await queued.result;
+    if (result instanceof Response) return result.clone();
+    fetchMs = result.fetchMs;
     held = true;
-    hit = queued.layout;
+    hit = Promise.resolve(result.layout);
   } else hit = layOut(id, new Uint8Array()); // already laid out: only moves it to most recently used
-  const t1 = performance.now();
   const n = Number(q.n);
-  let t2 = t1;
+  let t2 = t0;
   const png = await using(hit, ({ doc, sizes }) => {
     t2 = performance.now();
     // Pixels per point: 96/72 is one pixel per CSS pixel.
@@ -254,7 +247,7 @@ export async function wordcraftPage(
   return new Response(png as Uint8Array<ArrayBuffer>, {
     headers: {
       "content-type": "image/png",
-      "server-timing": `fetch;dur=${fetchMs}, layout;dur=${Math.round(t2 - t1)}, render;dur=${Math.round(performance.now() - t2)}`,
+      "server-timing": `fetch;dur=${fetchMs}, layout;dur=${Math.max(0, Math.round(t2 - t0) - fetchMs)}, render;dur=${Math.round(performance.now() - t2)}`,
       // The URL names the document by its hash, so the image does not change under it; an hour, so a new engine build shows up.
       "cache-control": "public, max-age=3600",
       "x-content-type-options": "nosniff",
