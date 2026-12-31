@@ -21,7 +21,7 @@ import * as CB from "npm:@platejs/code-block@53.0.0";
 import * as T from "npm:@platejs/table@53.0.9";
 import * as L from "npm:@platejs/list@53.3.13";
 import * as M from "npm:@platejs/media@53.1.4";
-import { strFromU8, unzipSync } from "npm:fflate@0.8.2";
+import { strFromU8, unzipSync } from "npm:fflate@0.8.3";
 import { parseHTML } from "npm:linkedom@0.18.12";
 // Shared with the open-docs browser adapter (tested there), pinned to one version.
 import { imageNode, type Picture, pictureLayout } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/pictures.ts";
