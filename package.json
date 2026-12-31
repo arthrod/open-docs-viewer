@@ -16,7 +16,6 @@
     "deploy:renderers": "pnpm run build:renderers && for d in dist-renderers/*/; do wrangler deploy -c \"$d/wrangler.json\" || exit 1; done"
   },
   "dependencies": {
-    "@cloudflare/containers": "0.3.7",
     "hono": "^4.13.28"
   },
   "devDependencies": {

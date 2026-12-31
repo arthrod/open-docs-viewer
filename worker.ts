@@ -22,7 +22,6 @@
  * Worker (a service binding), and the browser loads each adapter straight from
  * editors.benchmarks.law (served with CORS). /client/* is static (scripts/build.ts).
  */
-import { Container } from "@cloudflare/containers";
 import { type Context, Hono } from "hono";
 import { askRenderer, type Renderer } from "./renderers.ts";
 import { absolutize } from "./server/absolutize.ts";
@@ -35,15 +34,6 @@ import { publicUrl } from "./server/net.ts";
 import { passedThrough, passThroughHeaders, passThroughUrl, VENDOR_ROOT } from "./server/pass-through.ts";
 import { viewPage } from "./server/render.ts";
 import { currentResults } from "./server/results.ts";
-
-/**
- * Not used any more: the renders moved to Workers of their own (scripts/build-renderers.ts). Kept, with
- * its entries in wrangler.jsonc, so that going back is one deploy; it costs nothing while it sleeps.
- */
-export class Renderers extends Container {
-  override defaultPort = 8080;
-  override sleepAfter = "5m";
-}
 
 /** The Worker each engine's server render runs in. */
 const renderers = (env: Env): Record<string, Renderer> => ({
