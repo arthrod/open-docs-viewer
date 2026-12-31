@@ -1,14 +1,15 @@
 /**
  * The routes of a server render, for whichever engines it is given: all twelve in the Deno program
- * (render-server.ts, the tests), one in each renderer's Worker (renderers/).
+ * (render-server.ts, the tests), one in each renderer's Worker (scripts/build-renderers.ts).
  */
 import { Hono } from "npm:hono@4";
 import { ENGINES } from "./engines.ts";
 import { serverToggle } from "./navbar.ts";
+import { type PageFacts, pageHeaders, pageQueryProblem } from "./page-headers.ts";
 import { publicUrl } from "./net.ts";
 import { DEFAULT_SRC, fetchDocx } from "./fetch-docx.ts";
 import { renderFailure } from "./failure.ts";
-import { Busy, TookTooLong, turns } from "./queue.ts";
+import { Busy, room, TookTooLong, turns } from "./queue.ts";
 import { tooLarge } from "./docx-size.ts";
 
 /**
@@ -16,17 +17,8 @@ import { tooLarge } from "./docx-size.ts";
  * browser gets finished HTML, like Word's and Google's viewers. Each renderer
  * reports its own init (one-time, per isolate) and render time.
  */
-export type Rendered = {
-  html: string;
-  initMs: number;
-  renderMs: number;
-  pages?: number;
-  unpainted?: string[];
-  /** CSP script sources the page needs (Docxodus's paginator); default: none may run. */
-  scriptSrc?: string;
-  /** Where page breaks are computed, when not here. */
-  paginatedIn?: "browser";
-};
+export type Rendered = PageFacts & { html: string; initMs: number; renderMs: number };
+const FROZEN_CLOCK = globalThis.navigator?.userAgent === "Cloudflare-Workers";
 /** `src` is where the document came from: WordCraft's page puts it in its image URLs. */
 export type Renderer = (bytes: Uint8Array, src: URL) => Promise<Rendered>;
 
@@ -54,11 +46,11 @@ export function lazy(load: () => Promise<Renderer>): Renderer {
 export type PageQuery = { doc?: string; n?: string; s?: string };
 export type PageRenderer = (q: PageQuery, getBytes: () => Promise<Uint8Array | Response>, turn: <T>(job: () => Promise<T>) => Promise<T>) => Promise<Response>;
 
-export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}) {
-const app = new Hono();
+export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}, { turnMs, roomWaitMs }: { turnMs?: number; roomWaitMs?: number } = {}) {
+const app = new Hono<{ Bindings: { RENDER_RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } } }>();
 
 // One download and render turn at a time in this isolate, and at most six waiting (server/queue.ts).
-const renderTurn = turns(6);
+const renderTurn = turns(6, turnMs, room(2, 6, roomWaitMs));
 /** The answer to a render that got no turn, or held one too long: 503, to be tried again; never cached. */
 const busyAnswer = (err: unknown): Response | null =>
   err instanceof Busy
@@ -100,24 +92,9 @@ app.get("/r/:engine", async (c) => {
   }
   const { html, initMs, renderMs, pages, unpainted, scriptSrc, paginatedIn } = rendered;
   // queue: the wait for this isolate to finish the renders asked before this one.
-  const timing = `fetch;dur=${fetchMs}, queue;dur=${queueMs}, init;dur=${initMs}, render;dur=${renderMs}`;
-  const headers: Record<string, string> = {
-    "content-type": "text/html; charset=utf-8",
-    "server-timing": timing,
-    "cache-control": "no-store",
-    // The pages are markup built from an untrusted document: no script from
-    // it may run (a javascript: link in the .docx included). Only Docxodus's
-    // page loads scripts, and only this site's own (its paginator). Fonts and
-    // styles come from jsDelivr; images are inline, or page images from this site (WordCraft, OpenDoc, BetterOffice)
-    // ('self', so they also load when this is served over plain http on localhost).
-    "content-security-policy":
-      `default-src 'none'; script-src ${scriptSrc ?? "'none'"}; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net data:; img-src 'self' data: https:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'`,
-    "x-content-type-options": "nosniff",
-  };
-  if (pages !== undefined) headers["x-pages"] = String(pages);
-  if (paginatedIn) headers["x-paginated-in"] = paginatedIn;
-  // What a renderer laid out but this server does not paint yet.
-  if (unpainted?.length) headers["x-unpainted"] = unpainted.join(", ");
+  // In a Worker the clock stands still while code runs, so init and render would read 0: left out there.
+  const timing = `fetch;dur=${fetchMs}, queue;dur=${queueMs}` + (FROZEN_CLOCK ? "" : `, init;dur=${initMs}, render;dur=${renderMs}`);
+  const headers = { ...pageHeaders({ pages, unpainted, scriptSrc, paginatedIn }), "server-timing": timing, "cache-control": "no-store" };
   return new Response(serverToggle(html, engine, src), { headers });
 });
 
@@ -132,16 +109,24 @@ app.get("/r/:engine/page", async (c) => {
   if (!Object.hasOwn(pageRenderers, engine)) return c.text("no page images for that engine", 404);
   const src = publicUrl(c.req.query("src"));
   if (!src) return c.text("src must be a public https URL", 400);
+  const q = { doc: c.req.query("doc"), n: c.req.query("n"), s: c.req.query("s") };
+  const wrong = pageQueryProblem(q); // before the engine is loaded for it
+  if (wrong) return c.text(wrong, 400, { "cache-control": "no-store" });
   try {
     const page = await pageRenderers[engine]();
-    // The same refusal as the page itself: a page image's address must not be a way round the size guard.
+    // Called only when this isolate has to lay the document out: that is a render, and counts as one. The same refusal
+    // as the page itself, too: a page image's address must not be a way round the size guard.
     const guarded = async () => {
+      const limiter = c.env?.RENDER_RATE_LIMITER;
+      if (limiter && !(await limiter.limit({ key: c.req.header("x-visitor") ?? "unknown" })).success) {
+        return new Response("too many renders from your address: try again in a minute", { status: 429, headers: { "retry-after": "60", "cache-control": "no-store" } });
+      }
       const got = await fetchDocx(src);
       if (got instanceof Response) return got;
       const refused = tooLarge(engine, got);
       return refused ? new Response(refused, { status: 422, headers: { "cache-control": "no-store" } }) : got;
     };
-    return await page({ doc: c.req.query("doc"), n: c.req.query("n"), s: c.req.query("s") }, guarded, (job) => renderTurn(job).then((t) => t.value));
+    return await page(q, guarded, (job) => renderTurn(job).then((t) => t.value));
   } catch (err) {
     const busy = busyAnswer(err);
     if (busy) return busy;

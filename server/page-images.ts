@@ -45,6 +45,8 @@ export interface PageImageEngine {
 /** Pages above the fold load with the page; the rest wait until they are near the viewport. */
 const EAGER_PAGES = 2;
 
+import { pageQueryProblem } from "./page-headers.ts";
+import { SVG_CSP } from "./page-headers.ts";
 import { bundled } from "./bundled.ts";
 import { TookTooLong } from "./queue.ts";
 
@@ -196,11 +198,11 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
    * Drawing a page from a kept layout takes no turn.
    */
   async function page(q: Query, getBytes: () => Promise<Uint8Array | Response>, turn: Turn = (job) => job()): Promise<Response> {
-    if (!q.doc || !/^[0-9a-f]{16}$/.test(q.doc)) return refuse(400, "doc must be 16 hex digits");
-    if (!q.n || !/^[1-9]\d{0,5}$/.test(q.n)) return refuse(400, "n must be a page number, from 1");
+    const wrong = pageQueryProblem(q);
+    if (wrong) return refuse(400, wrong);
     if (!engine.densities.includes(q.s ?? "")) return refuse(400, `s must be ${engine.densities.length > 1 ? "one of " : ""}${engine.densities.join(", ")}`);
     const t0 = performance.now();
-    const id = q.doc;
+    const id = q.doc!;
     let hit = laid.get(id);
     let key: () => Promise<Laid> | undefined;
     let fetchMs = 0;
@@ -267,8 +269,7 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
       "cache-control": "public, max-age=3600",
       "x-content-type-options": "nosniff",
     };
-    // An SVG opened by its own address is a document: nothing in it may run or load, whatever the .docx held.
-    if (engine.contentType === "image/svg+xml") headers["content-security-policy"] = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+    if (engine.contentType === "image/svg+xml") headers["content-security-policy"] = SVG_CSP;
     return new Response(image as Uint8Array<ArrayBuffer>, { headers });
   }
 

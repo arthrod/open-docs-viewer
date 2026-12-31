@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@cloudflare/containers':
-        specifier: 0.3.7
-        version: 0.3.7
       hono:
         specifier: ^4.13.28
         version: 4.13.28
@@ -206,9 +203,6 @@ packages:
 
   '@chenglou/pretext@0.0.8':
     resolution: {integrity: sha512-yqm2GMxnPI7VHcHwe84P8ZF0JK/2d2DMKPqMN+s95jQhwDMYYXKVFVJUMEaVWckQStdsjdLav/0Vu+d9YbtGxA==}
-
-  '@cloudflare/containers@0.3.7':
-    resolution: {integrity: sha512-DM9dm3FnIBSyiSJ1FLavKwl/lk3oAmTaynCzZQ9pZR0ncRPquSxkxd8Nu2MFILxmDDsPkxKsSNEh9mHHMty4Fw==}
 
   '@cloudflare/kv-asset-handler@0.5.1':
     resolution: {integrity: sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww==}
@@ -2287,8 +2281,6 @@ snapshots:
   '@casualoffice/opendoc-viewer@0.1.0-alpha.1': {}
 
   '@chenglou/pretext@0.0.8': {}
-
-  '@cloudflare/containers@0.3.7': {}
 
   '@cloudflare/kv-asset-handler@0.5.1': {}
 

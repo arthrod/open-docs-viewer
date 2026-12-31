@@ -179,3 +179,10 @@ def test_the_vendor_frames_under_the_server_cost_table_say_when_and_where_they_w
 def test_nutrient_is_named_as_the_registry_and_the_landing_name_it():
     # The open-docs registry, and so every page of the site, says "Nutrient Web SDK" (outside review, 2026-11-23).
     assert rt.NAMES["nutrient"] == "Nutrient Web SDK"
+
+
+def test_routes_that_cannot_time_their_code_have_no_columns_for_it():
+    row = {"firstMs": 900, "firstInitMs": None, "firstRenderMs": None, "firstCold": None, "warmMs": 450, "warmRenderMs": None, "bytes": 1000, "warmRuns": [450]}
+    table = rt.server_block({"measuredAt": "2026-12-30", "environment": "curl", "engines": {"folio": row}})
+    assert "init" not in table and "not a first request" not in table
+    assert "| 0.90 s | 0.45 s |" in table or "| 900 ms | 450 ms |" in table

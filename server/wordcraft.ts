@@ -22,6 +22,7 @@
  * repo at a pinned commit and checked against its pinned SHA-256 before it is
  * instantiated. The glue (wc_render.js) is that build's wasm-bindgen output.
  */
+import { pageQueryProblem } from "./page-headers.ts";
 import { bundled } from "./bundled.ts";
 import init, { Doc } from "./wc_render.js";
 
@@ -117,10 +118,10 @@ function layOut(id: string, bytes: Uint8Array, anew = false): Promise<Laid> {
   return hit;
 }
 
-/** Run `fn` on a layout that cannot be freed under it. */
-async function using<T>(p: Promise<Laid>, fn: (l: Laid) => T | Promise<T>): Promise<T> {
+/** Run `fn` on a layout that cannot be freed under it. `held`: whoever made `p` already counted this use. */
+async function using<T>(p: Promise<Laid>, fn: (l: Laid) => T | Promise<T>, held = false): Promise<T> {
   const l = await p;
-  l.users++;
+  if (!held) l.users++;
   try {
     return await fn(l); // awaited: were `fn` ever asynchronous, the layout stays held until it ends
   } finally {
@@ -170,8 +171,9 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
   return { html, pages: count, initMs, renderMs: layoutMs, scriptSrc: "'self'" };
 }
 
-/** Shared download and layout turns for the page route, by document id. */
-const laying = new Map<string, Promise<{ layout: Laid; fetchMs: number } | Response>>();
+/** Shared download and layout turns. Pin the result for every request before the next turn can evict it. */
+type QueuedLayout = { sharers: number; result: Promise<{ layout: Laid; fetchMs: number } | Response> };
+const laying = new Map<string, QueuedLayout>();
 
 /** A refusal in plain text, never cached. */
 const refuse = (status: number, msg: string) => new Response(msg, { status, headers: { "cache-control": "no-store" } });
@@ -194,18 +196,19 @@ export async function wordcraftPage(
   getBytes: () => Promise<Uint8Array | Response>,
   turn: <T>(job: () => Promise<T>) => Promise<T> = (job) => job(),
 ): Promise<Response> {
-  if (!q.doc || !/^[0-9a-f]{16}$/.test(q.doc)) return refuse(400, "doc must be 16 hex digits");
-  if (!q.n || !/^[1-9]\d{0,5}$/.test(q.n)) return refuse(400, "n must be a page number, from 1");
+  const wrong = pageQueryProblem(q);
+  if (wrong) return refuse(400, wrong);
   if (!DENSITIES.includes(q.s as typeof DENSITIES[number])) return refuse(400, `s must be one of ${DENSITIES.join(", ")}`);
   const t0 = performance.now();
-  const id = q.doc;
+  const id = q.doc!;
   let hit = laid.get(id);
+  let held = false;
   let fetchMs = 0;
   if (!hit) {
     let queued = laying.get(id);
     if (!queued) {
-      // The eager and first lazy pages share one download and layout turn.
-      queued = turn(async () => {
+      const pending: QueuedLayout = { sharers: 0, result: undefined as unknown as QueuedLayout["result"] };
+      pending.result = turn(async () => {
         const started = performance.now();
         const bytes = await getBytes();
         if (bytes instanceof Response) return bytes;
@@ -213,13 +216,24 @@ export async function wordcraftPage(
         if ((await sha256(bytes)).slice(0, 16) !== id) {
           return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
         }
-        return { layout: await layOut(id, bytes), fetchMs };
-      }).finally(() => laying.delete(id));
-      laying.set(id, queued);
+        const layout = await layOut(id, bytes);
+        layout.users += pending.sharers;
+        return { layout, fetchMs };
+      }).catch((err) => {
+        // The callers have been answered; a layout that settles late must not pin those callers.
+        pending.sharers = 0;
+        throw err;
+      }).finally(() => {
+        if (laying.get(id) === pending) laying.delete(id);
+      });
+      laying.set(id, pending);
+      queued = pending;
     }
-    const result = await queued;
+    queued.sharers++;
+    const result = await queued.result;
     if (result instanceof Response) return result.clone();
     fetchMs = result.fetchMs;
+    held = true;
     hit = Promise.resolve(result.layout);
   } else hit = layOut(id, new Uint8Array()); // already laid out: only moves it to most recently used
   const n = Number(q.n);
@@ -228,7 +242,7 @@ export async function wordcraftPage(
     t2 = performance.now();
     // Pixels per point: 96/72 is one pixel per CSS pixel.
     return n > sizes.length / 2 ? sizes.length / 2 : doc.render_page(n - 1, Number(q.s) * CSS_PX_PER_POINT);
-  });
+  }, held);
   if (typeof png === "number") return refuse(404, `the document has ${png} pages`);
   return new Response(png as Uint8Array<ArrayBuffer>, {
     headers: {

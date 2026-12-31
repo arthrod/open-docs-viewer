@@ -1,0 +1,385 @@
+{
+ "measuredAt": "2026-12-31",
+ "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores",
+ "document": "redline.docx (80,450 B): 23 tracked changes, 6 comments",
+ "raw": [
+  {
+   "engine": "docxodus",
+   "code": 200,
+   "bytes": 74957,
+   "totalMs": 1537,
+   "load1": 5.41,
+   "cores": 3,
+   "fetch": 78.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docxodus",
+   "code": 200,
+   "bytes": 74957,
+   "totalMs": 4725,
+   "load1": 3.83,
+   "cores": 3,
+   "fetch": 1592.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docxodus",
+   "code": 200,
+   "bytes": 74957,
+   "totalMs": 1974,
+   "load1": 2.63,
+   "cores": 3,
+   "fetch": 76.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "folio",
+   "code": 200,
+   "bytes": 257380,
+   "totalMs": 1278,
+   "load1": 5.05,
+   "cores": 3,
+   "fetch": 116.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "folio",
+   "code": 200,
+   "bytes": 257380,
+   "totalMs": 2530,
+   "load1": 3.6,
+   "cores": 3,
+   "fetch": 173.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "folio",
+   "code": 200,
+   "bytes": 257380,
+   "totalMs": 1126,
+   "load1": 2.74,
+   "cores": 3,
+   "fetch": 66.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "eigenpal",
+   "code": 200,
+   "bytes": 335046,
+   "totalMs": 2604,
+   "load1": 5.05,
+   "cores": 3,
+   "fetch": 103.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "eigenpal",
+   "code": 200,
+   "bytes": 335045,
+   "totalMs": 4907,
+   "load1": 3.6,
+   "cores": 3,
+   "fetch": 162.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "eigenpal",
+   "code": 200,
+   "bytes": 335046,
+   "totalMs": 2603,
+   "load1": 2.74,
+   "cores": 3,
+   "fetch": 92.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "plate",
+   "code": 200,
+   "bytes": 39218,
+   "totalMs": 886,
+   "load1": 4.97,
+   "cores": 3,
+   "fetch": 151.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "plate",
+   "code": 200,
+   "bytes": 39218,
+   "totalMs": 964,
+   "load1": 3.39,
+   "cores": 3,
+   "fetch": 87.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "plate",
+   "code": 200,
+   "bytes": 39218,
+   "totalMs": 675,
+   "load1": 2.6,
+   "cores": 3,
+   "fetch": 75.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docen",
+   "code": 200,
+   "bytes": 57796,
+   "totalMs": 1965,
+   "load1": 4.97,
+   "cores": 3,
+   "fetch": 92.0,
+   "queue": 0.0,
+   "pages": 4
+  },
+  {
+   "engine": "docen",
+   "code": 200,
+   "bytes": 57795,
+   "totalMs": 1652,
+   "load1": 3.2,
+   "cores": 3,
+   "fetch": 95.0,
+   "queue": 0.0,
+   "pages": 4
+  },
+  {
+   "engine": "docen",
+   "code": 200,
+   "bytes": 57796,
+   "totalMs": 1473,
+   "load1": 2.6,
+   "cores": 3,
+   "fetch": 124.0,
+   "queue": 0.0,
+   "pages": 4
+  },
+  {
+   "engine": "wordcraft",
+   "code": 200,
+   "bytes": 3713,
+   "totalMs": 651,
+   "load1": 4.65,
+   "cores": 3,
+   "fetch": 86.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "wordcraft",
+   "code": 200,
+   "bytes": 3713,
+   "totalMs": 514,
+   "load1": 3.2,
+   "cores": 3,
+   "fetch": 78.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "wordcraft",
+   "code": 200,
+   "bytes": 3713,
+   "totalMs": 870,
+   "load1": 2.55,
+   "cores": 3,
+   "fetch": 112.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "superdoc",
+   "code": 200,
+   "bytes": 19065,
+   "totalMs": 2153,
+   "load1": 4.65,
+   "cores": 3,
+   "fetch": 96.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "superdoc",
+   "code": 200,
+   "bytes": 19065,
+   "totalMs": 1263,
+   "load1": 3.1,
+   "cores": 3,
+   "fetch": 80.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "superdoc",
+   "code": 200,
+   "bytes": 19065,
+   "totalMs": 2148,
+   "load1": 2.55,
+   "cores": 3,
+   "fetch": 85.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "opendoc",
+   "code": 200,
+   "bytes": 3691,
+   "totalMs": 1035,
+   "load1": 4.44,
+   "cores": 3,
+   "fetch": 179.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "opendoc",
+   "code": 200,
+   "bytes": 3691,
+   "totalMs": 441,
+   "load1": 3.1,
+   "cores": 3,
+   "fetch": 88.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "opendoc",
+   "code": 200,
+   "bytes": 3691,
+   "totalMs": 462,
+   "load1": 2.42,
+   "cores": 3,
+   "fetch": 76.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "betteroffice",
+   "code": 200,
+   "bytes": 2570,
+   "totalMs": 1564,
+   "load1": 4.44,
+   "cores": 3,
+   "fetch": 95.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "betteroffice",
+   "code": 200,
+   "bytes": 2570,
+   "totalMs": 1070,
+   "load1": 2.86,
+   "cores": 3,
+   "fetch": 84.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "betteroffice",
+   "code": 200,
+   "bytes": 2570,
+   "totalMs": 1144,
+   "load1": 2.42,
+   "cores": 3,
+   "fetch": 88.0,
+   "queue": 0.0,
+   "pages": 3
+  },
+  {
+   "engine": "office-open",
+   "code": 200,
+   "bytes": 9262,
+   "totalMs": 787,
+   "load1": 4.16,
+   "cores": 3,
+   "fetch": 125.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "office-open",
+   "code": 200,
+   "bytes": 9262,
+   "totalMs": 425,
+   "load1": 2.86,
+   "cores": 3,
+   "fetch": 69.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "office-open",
+   "code": 200,
+   "bytes": 9261,
+   "totalMs": 565,
+   "load1": 2.23,
+   "cores": 3,
+   "fetch": 81.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "fidus-writer",
+   "code": 200,
+   "bytes": 28940,
+   "totalMs": 1004,
+   "load1": 4.16,
+   "cores": 3,
+   "fetch": 133.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "fidus-writer",
+   "code": 200,
+   "bytes": 28941,
+   "totalMs": 498,
+   "load1": 2.63,
+   "cores": 3,
+   "fetch": 84.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "fidus-writer",
+   "code": 200,
+   "bytes": 28939,
+   "totalMs": 573,
+   "load1": 2.23,
+   "cores": 3,
+   "fetch": 104.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docs-plus",
+   "code": 200,
+   "bytes": 17266,
+   "totalMs": 578,
+   "load1": 3.83,
+   "cores": 3,
+   "fetch": 85.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docs-plus",
+   "code": 200,
+   "bytes": 17266,
+   "totalMs": 776,
+   "load1": 2.63,
+   "cores": 3,
+   "fetch": 103.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docs-plus",
+   "code": 200,
+   "bytes": 17266,
+   "totalMs": 565,
+   "load1": 2.37,
+   "cores": 3,
+   "fetch": 104.0,
+   "queue": 0.0
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import {
   type Results,
   SERVER_FILE_HEAD,
   SERVER_MEASURED_AT,
+  SERVER_TIMED,
   SERVER_RESULTS,
   landingStatItems,
   statStripHtml,
@@ -245,7 +246,7 @@ export function samplesSection(
         ? `<span class="ro">${SERVER_RENDER_SLUGS.has(e.slug) ? "not measured on this file yet" : esc(noServerCell(e.slug))}</span>${inBrowser}`
         : v.code !== 200
         ? `<span class="odv-fail">failed</span><div class="ro">${esc(v.error ?? `HTTP ${v.code}`)}</div>${inBrowser}`
-        : `<a href="/r/${e.slug}?src=${src}"><b>${ms(v.totalMs)}</b></a><div class="ro">render ${ms(v.renderMs)} · ${mb(v.bytes)} sent${v.pages ? ` · ${v.pages} pages` : ""}</div>${
+        : `<a href="/r/${e.slug}?src=${src}"><b>${ms(v.totalMs)}</b></a><div class="ro">${v.renderMs == null ? "" : `render ${ms(v.renderMs)} · `}${mb(v.bytes)} sent${v.pages ? ` · ${v.pages} pages` : ""}</div>${
           IMAGES_ON_DEMAND.has(e.slug) ? `<div class="ro">without its page images: each is rendered and sent when its page nears the viewport</div>` : ""
         }${
           // The median stands on the runs that answered; the one that did not is said, not dropped.
@@ -324,7 +325,7 @@ ${landingNavBar()}
   <h1>Every .docx renderer, the same document, the same harness.</h1>
   <p class="lede">${engines.length} engines, each on a page that takes one input: a public .docx URL; ${engines.length - engines.filter((e) => e.editable).length} of them in a <strong>view-only</strong> mode, and ${engines.filter((e) => e.editable).length} (${engines.filter((e) => e.editable).map((e) => esc(e.name)).join(", ")}) still editable, because they have none. Microsoft's and Google's
   viewers fetch it and render on their own servers (nothing of theirs renders in your browser: the page here is a frame); for the ${open.length} open-source engines and Apryse and Nutrient,
-  this val's Deno server fetches it and the browser renders it, in the engine's own read-only mode where it has one. Every page is
+  this site's server fetches it and the browser renders it, in the engine's own read-only mode where it has one. Every page is
   measured cold by the same script. The editable versions live at <a href="https://editors.benchmarks.law">open-docs</a>.</p>
   <form class="odv-form" action="/go" method="get" onsubmit="event.preventDefault(); const f=new FormData(this); location.href='/v/'+f.get('engine')+'?src='+encodeURIComponent(f.get('src'));">
     <div class="fld"><label for="odv-src">Public .docx URL</label><input id="odv-src" name="src" type="url" required value="${esc(defaultSrc)}" /></div>
@@ -334,27 +335,27 @@ ${landingNavBar()}
   <p class="odv-samples"><span>Samples</span>${
     SAMPLES.map((s) => `<button type="button" class="btn btn-ghost" data-src="${esc(sampleUrl(s))}" title="${esc(s.note)}" onclick="document.getElementById('odv-src').value=this.dataset.src">${esc(s.label)}</button>`).join("")
   }</p>
-  <p class="fine">The URL goes to the engine you pick: to Microsoft or Google for theirs, to this val's server otherwise. Use only documents you are happy to publish.</p>
+  <p class="fine">The URL goes to the engine you pick: to Microsoft or Google for theirs, to this site's server otherwise. Use only documents you are happy to publish.</p>
 </header>
 
 ${stats}
 
 <section class="odv-section">
   <div class="sec-label"><span class="sq"></span><span>/ Server render</span></div>
-  <p class="fine">${COUNT[SERVER_RENDER_SLUGS.size].replace(/^./, (c) => c.toUpperCase())} engines also run <strong>on the server</strong>: the Deno server fetches the document, the engine lays it out and paints it, and the
+  <p class="fine">${COUNT[SERVER_RENDER_SLUGS.size].replace(/^./, (c) => c.toUpperCase())} engines also run <strong>on the server</strong>: this site fetches the document, the engine lays it out and paints it, and the
 browser receives finished pages. No engine code runs in your browser. Measured with plain HTTP: ${esc(SERVER_MEASURED_AT)}.
-These times were taken on Val Town, where this site ran until December 2026, and have not been measured again since it moved to Cloudflare.
-<strong>First</strong>: the first request to each engine after a deploy (engine download plus compile counted as init; only the first row also paid the isolate boot). It is one request per engine, not a median, and moves from one deploy to the next.
+Every one was rendered live; the samples above are otherwise answered from renders made in advance, which is faster.
+<strong>First</strong>: the first request to each engine after a deploy, with the engine's start in it. It is one request per engine, not a median, and moves from one deploy to the next.
 <strong>Warm</strong>: median of the requests after it. SuperDoc's row is not its paginated view, which needs a browser: it is the engine's headless HTML projection, with no page breaks, colours or pictures. The engines with no server route, and why, are <a href="#no-server">listed below</a>.</p>
-  <div class="table-wrap"><table class="tbl"><thead><tr><th>Engine</th><th class="n">First</th><th class="n hide-sm">init · render</th><th class="n">Warm</th><th class="n hide-sm">render</th><th class="n">Sent</th><th>How</th></tr></thead><tbody>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th>Engine</th><th class="n">First</th>${SERVER_TIMED ? '<th class="n hide-sm">init · render</th>' : ""}<th class="n">Warm</th>${SERVER_TIMED ? '<th class="n hide-sm">render</th>' : ""}<th class="n">Sent</th><th>How</th></tr></thead><tbody>
 ${SERVER_RESULTS.map((r) => `<tr><td><a href="/r/${r.slug}?src=${encodeURIComponent(defaultSrc)}">${esc(r.name)}</a><div class="ro">${
     r.output === "images" ? "page images" : r.output === "pages" ? "positioned pages" : r.output === "browser-paginated" ? "pages; breaks computed in the browser" : "flowing HTML"
   }</div></td>
 <td class="n"><b>${ms(r.firstMs)}</b>${r.firstCold === false && r.firstMs != null ? `<div class="ro">already loaded: not a first request</div>` : ""}${
     r.error ? `<div class="ro"><span class="odv-fail">a request failed</span>: ${esc(r.error.slice(0, 140))}</div>` : ""
-  }${when(r, SERVER_FILE_HEAD)}</td><td class="n hide-sm">${ms(r.firstInitMs)} · ${ms(r.firstRenderMs)}</td><td class="n"><b>${ms(r.warmMs)}</b>${
+  }${when(r, SERVER_FILE_HEAD)}</td>${SERVER_TIMED ? `<td class="n hide-sm">${ms(r.firstInitMs)} · ${ms(r.firstRenderMs)}</td>` : ""}<td class="n"><b>${ms(r.warmMs)}</b>${
     r.warmColdRuns ? `<div class="ro">${r.warmColdRuns} of ${(r.warmRuns ?? []).length} reached a process that had not loaded the engine: not in the median</div>` : ""
-  }</td><td class="n hide-sm">${ms(r.warmRenderMs)}</td>
+  }</td>${SERVER_TIMED ? `<td class="n hide-sm">${ms(r.warmRenderMs)}</td>` : ""}
 <td class="n">${mb(r.bytes)}</td><td class="ro">${esc(r.how)}</td></tr>`).join("")}
 </tbody></table></div>
   ${serverClientTable(engines, results, defaultSrc)}

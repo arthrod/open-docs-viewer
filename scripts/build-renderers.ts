@@ -117,7 +117,8 @@ function workers(engine: string, dir: string): Plugin {
       .map((file) => [file, 0]),
   );
   const loadedTarget = (file: string) => {
-    if (targets.has(file)) targets.set(file, targets.get(file)! + 1);
+    const count = targets.get(file);
+    if (count !== undefined) targets.set(file, count + 1);
   };
   /** Put a file beside the bundle, and name it as the bundle imports it. */
   const emit = (name: string, bytes: Uint8Array) => {
@@ -251,7 +252,7 @@ await Promise.all(Object.entries(ENGINES).filter(([slug]) => !asked.length || as
   const entry = `import { lazy, renderApp } from "./server/render-routes.ts";
 const engine = () => import("engine");
 const app = renderApp({ ${JSON.stringify(slug)}: lazy(async () => (await engine()).render) }, ${e.page ? `{ ${JSON.stringify(slug)}: async () => (await engine()).page }` : "{}"});
-export default { fetch: (request) => app.fetch(request) };`;
+export default { fetch: (request, env) => app.fetch(request, env) };`;
   const engine = `import { bundled } from "./server/bundled.ts";
 bundled.layouts = 1;
 ${e.prelude ?? ""}
@@ -281,6 +282,8 @@ export { ${fn} as render${e.page ? `, ${e.page} as page` : ""} } from "./server/
     // A visitor names the document's address: it is fetched as anyone on the internet would, never past a site's front door.
     compatibility_flags: ["nodejs_compat", "global_fetch_strictly_public"],
     limits: { cpu_ms: 60000 },
+    // Rate-limit new page layouts against the same namespace as the viewer.
+    ...(e.page ? { ratelimits: [{ name: "RENDER_RATE_LIMITER", namespace_id: "4201", simple: { limit: 30, period: 60 } }] } : {}),
     // Reached only through the viewer's service bindings.
     workers_dev: process.env.RENDERERS_PUBLIC === "1",
     preview_urls: false,

@@ -6,13 +6,8 @@
  * export-browser package, which lays out in a frame). Deno has no layout
  * engine, so the split is: the server does the conversion (the .NET part,
  * the heavy one); the browser runs Docxodus's own paginateHtml once, from
- * this site's origin (client/dx-boot.js), to flow it into page boxes.
+ * this site's origin (client/dx-boot.js, client/dx-paginate.js: built by scripts/build-dx-paginate.sh), to flow it into page boxes.
  */
-/** Docxodus's paginator bundle (scripts/build-dx-paginate.sh), pinned and SRI-checked. */
-export const DX_PAGINATE_URL =
-  "https://cdn.jsdelivr.net/gh/arthrod/open-docs-viewer@e94b27d479e1547371b4ddf091e72a789b44035f/client/dx-paginate.js";
-const DX_PAGINATE_SRI = "sha384-cmn0uJ/FPb43+fQ/t0y+Nn5VfllCoYsrqqksCs9jxnjk9gDcDrXpkfwSG0r8HpFP";
-
 import { bundled } from "./bundled.ts";
 
 // deno-lint-ignore no-explicit-any
@@ -45,8 +40,8 @@ body.odv-srv{padding:24px 0}
 <meta name="viewport" content="width=device-width, initial-scale=1" /><title>Docxodus · server-converted, paginated here</title>
 <style>${srvCss}</style>
 <script type="application/json" id="dx-html">${data}</script>
-<link rel="modulepreload" href="${DX_PAGINATE_URL}" integrity="${DX_PAGINATE_SRI}" crossorigin="anonymous" />
+<link rel="modulepreload" href="/client/dx-paginate.js" />
 <script type="module" src="/client/dx-boot.js"></script>
 </head><body class="odv-srv"><div id="viewer"></div></body></html>`;
-  return { html, initMs: Math.round(t1 - t0), renderMs: Math.round(performance.now() - t1), scriptSrc: `'self' ${DX_PAGINATE_URL}`, paginatedIn: "browser" as const };
+  return { html, initMs: Math.round(t1 - t0), renderMs: Math.round(performance.now() - t1), scriptSrc: "'self'", paginatedIn: "browser" as const };
 }

@@ -623,7 +623,8 @@ def first_warm_entry(first: dict, warm: list[dict]) -> dict:
 
     `firstCold` is False when the first request found the engine already
     loaded (its init time is 0): then it was not a first request, and the
-    figure is a warm one that must not be read as a cold start.
+    figure is a warm one that must not be read as a cold start. It is None
+    when the route reports no init time (Cloudflare's Workers cannot): not known.
     `warmColdRuns` counts the warm requests left out of the warm medians.
     """
     ok = [x for x in warm if x["code"] == 200]
@@ -642,7 +643,7 @@ def first_warm_entry(first: dict, warm: list[dict]) -> dict:
         "firstMs": first["totalMs"] if good else None,
         "firstInitMs": round(first["init"]) if good and first.get("init") is not None else None,
         "firstRenderMs": round(first["render"]) if good and first.get("render") is not None else None,
-        "firstCold": bool(good and (first.get("init") or 0) >= COLD_INIT_MS),
+        "firstCold": None if good and first.get("init") is None else bool(good and first["init"] >= COLD_INIT_MS),
         "warmMs": med("totalMs"),
         "warmRenderMs": med("render"),
         "bytes": med("bytes", ok),
@@ -659,3 +660,9 @@ def chrome_note(raw: list[dict]) -> str:
     """The browser the runs were made in, with its version when the runs recorded it."""
     versions = sorted({str(r["chrome"]).replace("HeadlessChrome/", "headless ").replace("Chrome/", "") for r in raw if r.get("chrome")})
     return "Google Chrome " + " and ".join(versions) if versions else "Google Chrome"
+
+
+def live_address(base: str, page_path: str, query: str) -> str:
+    """The page to analyse. A server render is asked for live: the samples are otherwise answered from renders made in advance."""
+    asked = "&".join(q for q in (query, "live=1" if page_path.startswith("r/") else "") if q)
+    return f"{base}/{page_path}" + (f"?{asked}" if asked else "")

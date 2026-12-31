@@ -50,8 +50,8 @@ const RESULTS_TTL_MS = 5 * 60 * 1000;
 let cached: { at: number; results: Results } | undefined;
 let pending: Promise<Results> | undefined;
 
-/** The published results: GitHub's copy when it can be had and has the shape the page renders, else the bundled one. */
-export function currentResults(): Promise<Results> {
+/** The published results: GitHub's copy when it can be had and has the shape the page renders, else the bundled one. `keepAlive` holds a Worker open until a refresh ends. */
+export function currentResults(keepAlive?: (refresh: Promise<unknown>) => void): Promise<Results> {
   if (cached && Date.now() - cached.at < RESULTS_TTL_MS) return Promise.resolve(cached.results);
   // Requests that arrive together share one fetch, and none of them waits for it: the page is
   // answered with what is held (the last fetched file, or the bundled one, itself a real
@@ -59,6 +59,7 @@ export function currentResults(): Promise<Results> {
   // four seconds whenever GitHub was slow.
   pending ??= fetchResults().finally(() => (pending = undefined));
   pending.catch(() => {});
+  keepAlive?.(pending);
   return Promise.resolve(cached?.results ?? RESULTS);
 }
 
@@ -130,7 +131,7 @@ export interface ServerResult {
   firstInitMs: number | null;
   firstRenderMs: number | null;
   /** False when that request found the engine already loaded (init 0): it was not a first request. */
-  firstCold?: boolean;
+  firstCold?: boolean | null;
   /** Median of the warm requests. */
   warmMs: number | null;
   warmRenderMs: number | null;
@@ -237,4 +238,6 @@ export const serverResults = (file: ServerMeasurements = SERVER_FILE): ServerRes
 export const SERVER_RESULTS: ServerResult[] = serverResults();
 /** The heading of that file: a row measured on another day says so. */
 export const SERVER_FILE_HEAD = { measuredAt: SERVER_FILE.measuredAt };
+/** Whether any row says how its time divides: a Worker cannot time its own code, so rows measured on Cloudflare do not. */
+export const SERVER_TIMED = SERVER_RESULTS.some((r) => [r.firstInitMs, r.firstRenderMs, r.warmRenderMs].some((x) => x != null));
 export const SERVER_MEASURED_AT = [SERVER_FILE.measuredAt, SERVER_FILE.environment, SERVER_FILE.document].filter(Boolean).join(", ");

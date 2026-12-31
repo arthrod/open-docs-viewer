@@ -14,4 +14,10 @@ const plateHead = () =>
     throw e;
   });
 
-export const platePageHtml = async (bytes: Uint8Array) => plateHtml(bytes, absolutize(await plateHead()));
+export const platePageHtml = async (bytes: Uint8Array) => {
+  const t0 = performance.now();
+  const css = absolutize(await plateHead());
+  const headMs = Math.round(performance.now() - t0); // the first render's wait for that page is part of its start
+  const made = await plateHtml(bytes, css);
+  return { ...made, initMs: made.initMs + headMs };
+};

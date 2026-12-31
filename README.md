@@ -20,8 +20,11 @@ browser page, each for a reason [given below](#no-server-route-and-why).
 | --- | --- |
 | `GET /` | the engines, the measurements, a URL form |
 | `GET /v/<engine>?src=<url>` | the engine runs in the browser, in its own read-only mode where it has one (Microsoft's and Google's viewers: a frame onto their server render) |
-| `GET /r/<engine>?src=<url>` | **server-rendered**: the engine runs here; timings in `Server-Timing` (`fetch`, `init`, `render`), page count in `x-pages`, anything laid out but not painted in `x-unpainted` |
+| `GET /r/<engine>?src=<url>` | **server-rendered**: the engine runs here, or for the three samples [ran in advance](#samples-rendered-in-advance) (`&live=1` runs it now); time to fetch the document and to wait for a turn in `Server-Timing` (`fetch`, `queue`), page count in `x-pages`, anything laid out but not painted in `x-unpainted` |
+| `GET /p/<build>/...` | one page image of a render made in advance |
 | `GET /api/doc?src=<url>` | this server fetches the document (https only, no private hosts, every redirect re-checked, ≤ 25 MB read in chunks, 20 s deadline, must be a zip); refusals are 4xx with the reason as text |
+| `GET /r/<engine>/page?...` | one page image of WordCraft, OpenDoc (PNG) or BetterOffice (SVG); the address comes from that engine's `/r/` page |
+| `GET /eo1/vendor/<path>` | engine files that must come from this origin, passed through from the editors site |
 | `GET /results.json` | the browser-side measurements |
 
 `src` defaults to the rich sample on Hugging Face:
@@ -53,26 +56,26 @@ Measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwri
 | Engine | Cold render (`/v/`) | Each run | JS heap | Renderer memory | Downloaded | Server render (`/r/`) |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
 | canvas-editor | 1.02 s | failed, 1.02 s, failed (failed: not rendered within 240s) | 5.9 MB | 472 MB | 676 KB | no server route: it measures and paints on a browser canvas |
-| Docxodus | 2.14 s | 2.14 s, 2.13 s, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docxodus?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 7.6 MB | 535 MB | 7.2 MB | 604 ms (373 ms rendering), 73 KB |
-| SuperDoc | 4.59 s | 4.35 s, 4.84 s, 4.59 s | 13 MB | 627 MB | 7.8 MB | 892 ms (697 ms rendering), 18 KB |
-| Plate | 1.58 s | 1.52 s, 1.58 s, 1.64 s | 11 MB | 437 MB | 1.1 MB | 428 ms (195 ms rendering), 38 KB |
-| docen | 2.29 s | 2.78 s, 1.79 s, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docen?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 19 MB | 552 MB | 1.4 MB | 238 ms (41 ms rendering), 56 KB, 4 pages |
-| docx-editor.dev | 2.22 s | 2.17 s, 2.27 s, failed (failed: not rendered within 240s) | 22 MB | 496 MB | 5.0 MB | 828 ms (591 ms rendering), 327 KB, 3 pages |
-| folio | 2.20 s | 1.68 s, 2.20 s, 2.57 s | 16 MB | 456 MB | 2.2 MB | 446 ms (208 ms rendering), 251 KB, 3 pages |
-| WordCraft | 3.34 s | 3.27 s, 3.34 s, 3.41 s | 3.3 MB | 826 MB | 22 MB | 243 ms (31 ms laying out), 3 KB + a page image per page viewed, 3 pages |
+| Docxodus | 2.14 s | 2.14 s, 2.13 s, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docxodus?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 7.6 MB | 535 MB | 7.2 MB | 1.97 s, 73 KB |
+| SuperDoc | 4.59 s | 4.35 s, 4.84 s, 4.59 s | 13 MB | 627 MB | 7.8 MB | 2.15 s, 19 KB |
+| Plate | 1.58 s | 1.52 s, 1.58 s, 1.64 s | 11 MB | 437 MB | 1.1 MB | 886 ms, 38 KB |
+| docen | 2.29 s | 2.78 s, 1.79 s, failed (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docen?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 19 MB | 552 MB | 1.4 MB | 1.65 s, 56 KB, 4 pages |
+| docx-editor.dev | 2.22 s | 2.17 s, 2.27 s, failed (failed: not rendered within 240s) | 22 MB | 496 MB | 5.0 MB | 2.60 s, 327 KB, 3 pages |
+| folio | 2.20 s | 1.68 s, 2.20 s, 2.57 s | 16 MB | 456 MB | 2.2 MB | 1.28 s, 251 KB, 3 pages |
+| WordCraft | 3.34 s | 3.27 s, 3.34 s, 3.41 s | 3.3 MB | 826 MB | 22 MB | 651 ms, 4 KB + a page image per page viewed, 3 pages |
 | Microsoft Word viewer | 582 ms (frame load) | 547 ms, 582 ms, 620 ms | n/a | 963 MB | 1.6 MB | rendered on Microsoft's servers |
 | Google Docs viewer | 1.15 s (frame load) | 1.38 s, 1.09 s, 1.15 s | n/a | 585 MB | 1.1 MB | rendered on Google's servers |
 | Apryse WebViewer | 3.36 s | failed, 3.10 s, 3.63 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/apryse?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-do) | 17 MB | 657 MB | 7.0 MB | no server route: Apryse renders on a server with a native SDK |
 | Nutrient Web SDK | 7.12 s | 7.12 s, 6.65 s, 7.18 s | 18 MB | 589 MB | 24 MB | no server route: Nutrient renders on a server with a Docker service |
 | react-docx | 2.26 s | 3.02 s, 2.26 s, 2.05 s | 12 MB | 500 MB | 7.4 MB | no server route: it breaks pages by measuring text in the browser |
 | Univer | 1.77 s | 1.60 s, 1.77 s, 1.78 s | 24 MB | 488 MB | 2.3 MB | no server route: no .docx reader, and its layout measures text on a canvas |
-| OpenDoc | 3.10 s | 3.05 s, 3.10 s, 3.15 s | 12 MB | 698 MB | 20 MB | 204 ms (22 ms laying out), 3 KB + a page image per page viewed, 3 pages (timed from Darwin arm64, not from a Hugging Face Jobs cpu-xl machine as the other rows) |
-| BetterOffice | 2.68 s | 3.44 s, 2.68 s, 2.63 s | 11 MB | 652 MB | 12 MB | 275 ms (91 ms laying out), 2 KB + a page image per page viewed, 3 pages (timed from Darwin arm64, not from a Hugging Face Jobs cpu-xl machine as the other rows) |
+| OpenDoc | 3.10 s | 3.05 s, 3.10 s, 3.15 s | 12 MB | 698 MB | 20 MB | 462 ms, 4 KB + a page image per page viewed, 3 pages |
+| BetterOffice | 2.68 s | 3.44 s, 2.68 s, 2.63 s | 11 MB | 652 MB | 12 MB | 1.14 s, 3 KB + a page image per page viewed, 3 pages |
 | OnlyOffice (CryptPad build) | 3.50 s | 3.23 s, 3.74 s, 3.50 s | 45 MB | 699 MB | 18 MB | no server route: its converter is built without the renderer, and drawing needs the editor in a browser |
 | GenOffice (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 1.91 s | 1.88 s, 2.17 s, 1.91 s | 17 MB | 514 MB | 5.6 MB | no server route: it is a desktop application's window, drawn in a browser |
-| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 1.53 s | 1.41 s, 1.71 s, 1.53 s | 6.4 MB | 539 MB | 440 KB | 252 ms (73 ms rendering), 9 KB |
-| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 973 ms | 952 ms, 973 ms, 1.05 s | 5.1 MB | 408 MB | 933 KB | 334 ms (98 ms rendering), 28 KB |
-| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 1.10 s | 1.10 s, 1.10 s, 1.30 s | 9.6 MB | 422 MB | 960 KB | 292 ms (89 ms rendering), 17 KB |
+| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 1.53 s | 1.41 s, 1.71 s, 1.53 s | 6.4 MB | 539 MB | 440 KB | 565 ms, 9 KB |
+| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 973 ms | 952 ms, 973 ms, 1.05 s | 5.1 MB | 408 MB | 933 KB | 573 ms, 28 KB |
+| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.4, highest 19.0, on 64 cores) | 1.10 s | 1.10 s, 1.10 s, 1.30 s | 9.6 MB | 422 MB | 960 KB | 578 ms, 17 KB |
 
 **500 pages (`lorem-500.docx`)**
 
@@ -81,26 +84,26 @@ Measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwri
 | Engine | Cold render (`/v/`) | Each run | JS heap | Renderer memory | Downloaded | Server render (`/r/`) |
 | --- | ---: | --- | ---: | ---: | ---: | --- |
 | canvas-editor | 43.4 s | 30.7 s, 43.4 s, 47.5 s | 679 MB | 6248 MB | 1.0 MB | no server route: it measures and paints on a browser canvas |
-| Docxodus | 16.1 s | failed, 15.1 s, 17.0 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docxodus?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 8.3 MB | 1076 MB | 7.5 MB | 3.19 s (2.86 s rendering), 2.1 MB |
-| SuperDoc | 21.0 s | 21.0 s, 18.4 s, 24.8 s | 16 MB | 1007 MB | 8.2 MB | 6.12 s (5.59 s rendering), 1.6 MB |
-| Plate | 97.9 s | failed, 85.4 s, 110.5 s (failed: not rendered within 240s) | 64 MB | 594 MB | 1.5 MB | 963 ms (646 ms rendering), 2.0 MB |
-| docen | 9.13 s | failed, 8.34 s, 9.91 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docen?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 127 MB | 3809 MB | 1.8 MB | 971 ms (550 ms rendering), 4.8 MB, 623 pages |
-| docx-editor.dev | 6.65 s | failed, 6.73 s, 6.57 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/eigenpal?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 120 MB | 690 MB | 5.4 MB | **failed**: this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.0 MB): larger ones end the server process. O |
-| folio | 5.34 s | failed, 5.67 s, 5.00 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/folio?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 43 MB | 1007 MB | 2.5 MB | 3.80 s (3.03 s rendering), 29 MB, 500 pages |
-| WordCraft | 6.95 s | 6.29 s, 6.95 s, 7.68 s | 3.3 MB | 885 MB | 22 MB | 923 ms (671 ms laying out), 367 KB + a page image per page viewed, 550 pages |
+| Docxodus | 16.1 s | failed, 15.1 s, 17.0 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docxodus?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 8.3 MB | 1076 MB | 7.5 MB | 6.21 s, 2.1 MB |
+| SuperDoc | 21.0 s | 21.0 s, 18.4 s, 24.8 s | 16 MB | 1007 MB | 8.2 MB | **failed**: this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.1 MB): larger ones need more memory than the |
+| Plate | 97.9 s | failed, 85.4 s, 110.5 s (failed: not rendered within 240s) | 64 MB | 594 MB | 1.5 MB | 1.33 s, 2.0 MB |
+| docen | 9.13 s | failed, 8.34 s, 9.91 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/docen?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 127 MB | 3809 MB | 1.8 MB | 6.46 s, 4.8 MB, 623 pages |
+| docx-editor.dev | 6.65 s | failed, 6.73 s, 6.57 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/eigenpal?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-) | 120 MB | 690 MB | 5.4 MB | **failed**: this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the |
+| folio | 5.34 s | failed, 5.67 s, 5.00 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/folio?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2Fopen-doc) | 43 MB | 1007 MB | 2.5 MB | 10.4 s, 29 MB, 500 pages |
+| WordCraft | 6.95 s | 6.29 s, 6.95 s, 7.68 s | 3.3 MB | 885 MB | 22 MB | 2.09 s, 367 KB + a page image per page viewed, 550 pages |
 | Microsoft Word viewer | 1.65 s (frame load) | 1.42 s, 1.86 s, 1.65 s | n/a | 687 MB | 1.1 MB | rendered on Microsoft's servers |
 | Google Docs viewer | 4.83 s (frame load) | failed, 8.36 s, 1.30 s (failed: Error: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://viewers.benchmarks.law/v/google-viewer?src=https%3A%2F%2Fhuggingface.co%2Fdatasets%2Farthrod%2F) | n/a | 605 MB | 1.1 MB | rendered on Google's servers |
 | Apryse WebViewer | 5.47 s | 3.58 s, 5.47 s, 8.07 s | 23 MB | 971 MB | 7.4 MB | no server route: Apryse renders on a server with a native SDK |
 | Nutrient Web SDK | 20.7 s | 16.7 s, 20.7 s, 21.0 s | 19 MB | 666 MB | 25 MB | no server route: Nutrient renders on a server with a Docker service |
 | react-docx | 14.7 s | 11.2 s, 18.4 s, 14.7 s | 98 MB | 906 MB | 7.3 MB | no server route: it breaks pages by measuring text in the browser |
 | Univer | 27.5 s | 23.9 s, 33.6 s, 27.5 s | 879 MB | 2357 MB | 3.0 MB | no server route: no .docx reader, and its layout measures text on a canvas |
-| OpenDoc | 6.40 s | 4.87 s, 6.40 s, 6.60 s | 12 MB | 901 MB | 21 MB | 1.57 s (1.33 s laying out), 331 KB + a page image per page viewed, 500 pages (timed from Darwin arm64, not from a Hugging Face Jobs cpu-xl machine as the other rows) |
-| BetterOffice | 8.98 s | 8.25 s, 8.98 s, 9.92 s | 17 MB | 1235 MB | 11 MB | 3.97 s (3.68 s laying out), 143 KB + a page image per page viewed, 500 pages (timed from Darwin arm64, not from a Hugging Face Jobs cpu-xl machine as the other rows) |
+| OpenDoc | 6.40 s | 4.87 s, 6.40 s, 6.60 s | 12 MB | 901 MB | 21 MB | 3.21 s, 331 KB + a page image per page viewed, 500 pages |
+| BetterOffice | 8.98 s | 8.25 s, 8.98 s, 9.92 s | 17 MB | 1235 MB | 11 MB | **failed**: this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the |
 | OnlyOffice (CryptPad build) | 14.4 s | 13.5 s, 14.4 s, 15.9 s | 128 MB | 908 MB | 19 MB | no server route: its converter is built without the renderer, and drawing needs the editor in a browser |
 | GenOffice (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 2.42 s | failed, 2.58 s, 2.27 s (failed: not rendered within 240s) | 36 MB | 693 MB | 5.9 MB | no server route: it is a desktop application's window, drawn in a browser |
-| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 2.33 s | 3.56 s, 2.17 s, 2.33 s | 6.3 MB | 696 MB | 819 KB | 507 ms (155 ms rendering), 1.6 MB |
-| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 1.61 s | 1.98 s, 1.23 s, 1.61 s | 6.7 MB | 492 MB | 1.2 MB | 516 ms (236 ms rendering), 1.6 MB |
-| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 2.38 s | 2.84 s, 2.38 s, 1.96 s | 13 MB | 578 MB | 1.3 MB | 622 ms (333 ms rendering), 1.6 MB |
+| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 2.33 s | 3.56 s, 2.17 s, 2.33 s | 6.3 MB | 696 MB | 819 KB | 770 ms, 1.6 MB |
+| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 1.61 s | 1.98 s, 1.23 s, 1.61 s | 6.7 MB | 492 MB | 1.2 MB | 881 ms, 1.6 MB |
+| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 12.9, highest 18.4, on 64 cores) | 2.38 s | 2.84 s, 2.38 s, 1.96 s | 13 MB | 578 MB | 1.3 MB | 1.07 s, 1.6 MB |
 <!-- samples:end -->
 
 Tracked changes on the server routes: Docxodus is asked for them
@@ -192,8 +195,8 @@ Known gaps, stated rather than hidden:
 - Docxodus paginates by measuring laid-out text (its `PaginationEngine`; its `export-browser` package lays out in a
   frame). Deno has no layout engine, so the server does the conversion and the page runs Docxodus's `paginateHtml`
   once (`x-paginated-in: browser`; `Server-Timing` does not include it, ~65 ms in Chrome on the sample). That
-  bundle is large: it is loaded from jsDelivr at a pinned commit of this repo, SRI-checked, and
-  the page's CSP allows only that script and this site's own (`scripts/build-dx-paginate.sh` rebuilds it).
+  bundle is large: it is loaded from this site, and
+  the page's CSP allows only this site's own scripts (`scripts/build-dx-paginate.sh` rebuilds it).
 - The page images of WordCraft, OpenDoc (PNG) and BetterOffice (SVG) are not in the page: the page is each page's size plus one image URL per page
   (`loading="lazy"`; the only script is this site's own `client/wc-retry.js`, which asks again for a page image that failed), and a page is rasterised (WordCraft: about 0.2 s, about 200 KB; 330 KB for a dense screen)
   when the browser asks for it. Microsoft's and Google's viewers send their pages the same way. Its figures
@@ -216,16 +219,35 @@ A public hostname that resolves to a private address (`127.0.0.1.nip.io`) is ref
 Not covered: DNS rebinding between that check and the connection (fetch has no connect-time IP check), and
 CPU/memory limits per render beyond the Worker's own (a hostile .docx, e.g. a zip bomb, can stop that engine's Worker; the other engines' are separate).
 
+### Samples rendered in advance
+
+The three samples do not change, so their server renders are made once, on a computer without a Worker's 128 MB
+limit, and served from R2 (`server/in-advance.ts`). All twelve engines are there for all three, the 500 pages
+included, which docx-editor.dev, BetterOffice and SuperDoc cannot render live. The page says "rendered in advance"
+and links to the live render. The code is the live routes' own; only the images' addresses and that label differ.
+
+- Rendered live instead: any other document, `&live=1`, and every measurement here (they add a never-seen `?n=`, or
+  `live=1` for PageSpeed), so the published figures are of live renders.
+- `results/prerendered.json` records when and where the set was made, with each engine's start-up and render time.
+  The live `Server-Timing` has neither: a Worker's clock stands still while code runs, so both would read 0.
+- The archive is a public dataset:
+  [`arthrod/open-docs-renders`](https://huggingface.co/datasets/arthrod/open-docs-renders).
+- After a change to an engine or a sample: `pnpm run prerender`, `pnpm run publish:prerendered`, then deploy. A test
+  fails while the set is older than `deno.lock` or the samples; a change to our own code in `server/` is not
+  noticed, so run it after those too.
+
 **One render at a time.** A server process that runs out of memory ends, and takes every request it was answering
 with it. Two guards (2026-11-16):
 - Renders take turns within a process (`server/queue.ts`); the wait is reported as `queue` in `Server-Timing`, and
   with six already waiting the answer is `503` with `Retry-After`. A render that has not ended after two minutes
-  gives its turn back (`503`), so one that waits on something that never answers cannot hold the rest for ever.
+  gives its turn back (`503`), while its document still occupies one of two slots until the engine settles.
+  A single hung render leaves one slot available. A request that waits two minutes for a slot gets a retryable
+  `503`; if both slots are held by hung renders, this isolate cannot take more documents until one settles or it restarts.
   Before the queue, 24 simultaneous `curl` requests for the 500-page sample got five `"socket hang up"` answers
   and five folio pages cut off at 4 MB of 30 (seen once, by hand; that output was not kept). After it, 32
   simultaneous requests all got whole pages (`results/raw/2026-11-16-burst-32-after-queue.txt`). What the queue
-  bounds is the work of one isolate: Cloudflare runs as many as it needs. Each turn includes the document
-  download (up to 25 MB) and the render. Page images (WordCraft, OpenDoc, BetterOffice) draw from a kept
+  bounds is the work of one isolate: Cloudflare runs as many as it needs. Each turn waits for a document slot before starting the download
+  (up to 25 MB) and render. Page images (WordCraft, OpenDoc, BetterOffice) draw from a kept
   layout without a turn. On a cache miss, requests for the same document share one download and layout turn.
 - Each engine's Worker has 128 MB. Measured there on 2026-12-25 with documents of plain paragraphs
   (open-docs' `scripts/make_lorem.py`): docx-editor.dev and BetterOffice render 100 pages and run out of memory at
@@ -263,64 +285,64 @@ machine: see "Where" under Measuring). Each row below says what was found and wh
 ### What the browser pays for a server render
 
 <!-- server-client:start -->
-Measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores. Loaded = navigation start to the end of the load event (server render and download included).
+Measured 2026-12-31: Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores. Loaded = navigation start to the end of the load event (server render and download included).
 
 **Rich sample (`showcase.docx`)**
 
 | Engine (`/r/`) | Loaded | Each run | First paint | JS heap | Renderer memory | DOM nodes | Downloaded |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Docxodus (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 1.32 s | 1.03 s, 1.43 s, 1.32 s | 1.18 s | 1.6 MB | 365 MB | 927 | 60 KB |
-| folio (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 591 ms | 591 ms, 707 ms, 490 ms | 532 ms | 956 KB | 360 MB | 480 | 156 KB |
-| docx-editor.dev (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 988 ms | 807 ms, 1.03 s, 988 ms | 1.08 s | 1.0 MB | 375 MB | 1,048 | 1.3 MB |
-| Plate (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 388 ms | 310 ms, 388 ms, 575 ms | 444 ms | 1022 KB | 343 MB | 462 | 14 KB |
-| docen (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 388 ms | 418 ms, 381 ms, 388 ms | 340 ms | 948 KB | 372 MB | 303 | 1.1 MB |
-| WordCraft (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 598 ms | 710 ms, 598 ms, 586 ms | 280 ms | 957 KB | 358 MB | 40 | 175 KB |
-| SuperDoc (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 839 ms | 675 ms, 839 ms, 904 ms | 884 ms | 1016 KB | 343 MB | 233 | 3 KB |
-| OpenDoc | 442 ms | 442 ms, 439 ms, 461 ms | 280 ms | 959 KB | 284 MB | 40 | 378 KB |
-| BetterOffice | 541 ms | 765 ms, 541 ms, 534 ms | 436 ms | 959 KB | 296 MB | 5,068 | 76 KB |
-| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 216 ms | 177 ms, 216 ms, 219 ms | 248 ms | 1016 KB | 341 MB | 175 | 4 KB |
-| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 197 ms | 197 ms, 197 ms, 275 ms | 240 ms | 1022 KB | 343 MB | 182 | 11 KB |
-| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 265 ms | 247 ms, 310 ms, 265 ms | 300 ms | 1023 KB | 344 MB | 228 | 11 KB |
-| Microsoft Word viewer (measured 2026-12-28: Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 16.2, highest 105.3, on 3 cores) (rendered on Microsoft's servers; `/v/` frame load) | 581 ms | 587 ms, 581 ms, 573 ms | n/a | n/a | 750 MB | n/a | 1.5 MB |
-| Google Docs viewer (measured 2026-12-28: Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 16.2, highest 105.3, on 3 cores) (rendered on Google's servers; `/v/` frame load) | 1.56 s | 1.56 s, 1.11 s, 21.7 s | n/a | n/a | 454 MB | n/a | 1.1 MB |
+| Docxodus | 3.48 s | 3.48 s, 3.28 s, 3.77 s | 3.62 s | 1.7 MB | 296 MB | 928 | 85 KB |
+| folio | 1.34 s | 2.29 s, 1.34 s, 662 ms | 1.34 s | 1.1 MB | 285 MB | 481 | 157 KB |
+| docx-editor.dev | 2.27 s | 2.27 s, 3.78 s, 2.14 s | 2.44 s | 1.2 MB | 307 MB | 1,049 | 1.1 MB |
+| Plate | 1.01 s | 1.41 s, 1.01 s, 913 ms | 1.21 s | 1.1 MB | 274 MB | 463 | 30 KB |
+| docen | 1.73 s | 1.48 s, 2.59 s, 1.73 s | 1.86 s | 1.1 MB | 301 MB | 304 | 1.0 MB |
+| WordCraft | 1.49 s | 1.49 s, 1.70 s, 1.19 s | 1.02 s | 1.1 MB | 275 MB | 41 | 191 KB |
+| SuperDoc | 1.40 s | 2.23 s, 1.39 s, 1.40 s | 1.60 s | 1.1 MB | 273 MB | 234 | 19 KB |
+| OpenDoc | 1.10 s | 1.10 s, 1.52 s, 458 ms | 584 ms | 1.1 MB | 278 MB | 41 | 394 KB |
+| BetterOffice | 2.31 s | 2.31 s, 630 ms, 2.72 s | 592 ms | 1.1 MB | 286 MB | 5,073 | 93 KB |
+| office-open | 700 ms | 567 ms, 978 ms, 700 ms | 964 ms | 1.1 MB | 275 MB | 176 | 20 KB |
+| Fidus Writer | 553 ms | 870 ms, 303 ms, 553 ms | 792 ms | 1.1 MB | 274 MB | 183 | 28 KB |
+| docs.plus | 620 ms | 620 ms, 560 ms, 768 ms | 980 ms | 1.1 MB | 283 MB | 229 | 27 KB |
+| Microsoft Word viewer (measured 2026-12-28: from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 16.2, highest 105.3, on 3 cores) (rendered on Microsoft's servers; `/v/` frame load) | 581 ms | 587 ms, 581 ms, 573 ms | n/a | n/a | 750 MB | n/a | 1.5 MB |
+| Google Docs viewer (measured 2026-12-28: from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 16.2, highest 105.3, on 3 cores) (rendered on Google's servers; `/v/` frame load) | 1.56 s | 1.56 s, 1.11 s, 21.7 s | n/a | n/a | 454 MB | n/a | 1.1 MB |
 
 **Redline (`redline.docx`)**
 
 | Engine (`/r/`) | Loaded | Each run | First paint | JS heap | Renderer memory | DOM nodes | Downloaded |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Docxodus (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 945 ms | 1.09 s, 857 ms, 945 ms | 620 ms | 1.6 MB | 365 MB | 1,237 | 61 KB |
-| folio (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 523 ms | 437 ms, 566 ms, 523 ms | 532 ms | 956 KB | 362 MB | 663 | 159 KB |
-| docx-editor.dev (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 871 ms | 798 ms, 871 ms, 898 ms | 944 ms | 1.0 MB | 376 MB | 1,266 | 1.3 MB |
-| Plate (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 363 ms | 326 ms, 434 ms, 363 ms | 412 ms | 1022 KB | 343 MB | 722 | 14 KB |
-| docen (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 430 ms | 430 ms, 479 ms, 309 ms | 284 ms | 948 KB | 371 MB | 449 | 1.1 MB |
-| WordCraft (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 641 ms | 641 ms, 666 ms, 608 ms | 296 ms | 957 KB | 354 MB | 40 | 210 KB |
-| SuperDoc (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 913 ms | 913 ms, 1.04 s, 835 ms | 956 ms | 1016 KB | 342 MB | 351 | 4 KB |
-| OpenDoc | 423 ms | 306 ms, 472 ms, 423 ms | 308 ms | 959 KB | 284 MB | 40 | 404 KB |
-| BetterOffice | 513 ms | 513 ms, 457 ms, 570 ms | 380 ms | 959 KB | 300 MB | 6,661 | 86 KB |
-| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 206 ms | 206 ms, 203 ms, 219 ms | 240 ms | 1016 KB | 341 MB | 179 | 4 KB |
-| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 249 ms | 293 ms, 211 ms, 249 ms | 284 ms | 1022 KB | 344 MB | 193 | 11 KB |
-| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 236 ms | 236 ms, 302 ms, 216 ms | 272 ms | 1023 KB | 344 MB | 235 | 11 KB |
-| Microsoft Word viewer (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 51.7, highest 102.0, on 64 cores) (rendered on Microsoft's servers; `/v/` frame load) | 582 ms | 547 ms, 582 ms, 620 ms | n/a | n/a | 963 MB | n/a | 1.6 MB |
-| Google Docs viewer (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 51.7, highest 102.0, on 64 cores) (rendered on Google's servers; `/v/` frame load) | 1.15 s | 1.38 s, 1.09 s, 1.15 s | n/a | n/a | 585 MB | n/a | 1.1 MB |
+| Docxodus | 2.04 s | 2.04 s, 2.30 s, 1.92 s | 2.18 s | 1.7 MB | 298 MB | 1,238 | 86 KB |
+| folio | 965 ms | 864 ms, 1.31 s, 965 ms | 1.15 s | 1.1 MB | 287 MB | 664 | 160 KB |
+| docx-editor.dev | 2.28 s | 2.17 s, 2.28 s, 2.45 s | 2.37 s | 1.2 MB | 307 MB | 1,267 | 1.1 MB |
+| Plate | 1.32 s | 1.32 s, 1.31 s, 1.48 s | 1.55 s | 1.1 MB | 275 MB | 723 | 30 KB |
+| docen | 1.55 s | 1.44 s, 2.01 s, 1.55 s | 1.72 s | 1.1 MB | 304 MB | 450 | 1.0 MB |
+| WordCraft | 1.02 s | 1.24 s, 1.02 s, 589 ms | 536 ms | 1.1 MB | 278 MB | 41 | 226 KB |
+| SuperDoc | 1.48 s | 1.68 s, 1.48 s, 1.14 s | 1.68 s | 1.1 MB | 274 MB | 352 | 20 KB |
+| OpenDoc | 505 ms | 505 ms, 996 ms, 452 ms | 648 ms | 1.1 MB | 278 MB | 41 | 420 KB |
+| BetterOffice | 2.36 s | 2.30 s, 3.01 s, 2.36 s | 1.33 s | 1.1 MB | 291 MB | 6,666 | 104 KB |
+| office-open | 614 ms | 578 ms, 614 ms, 651 ms | 836 ms | 1.1 MB | 275 MB | 180 | 20 KB |
+| Fidus Writer | 550 ms | 550 ms, 479 ms, 564 ms | 776 ms | 1.1 MB | 274 MB | 194 | 27 KB |
+| docs.plus | 637 ms | 613 ms, 805 ms, 637 ms | 828 ms | 1.1 MB | 283 MB | 236 | 27 KB |
+| Microsoft Word viewer (measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 51.7, highest 102.0, on 64 cores) (rendered on Microsoft's servers; `/v/` frame load) | 582 ms | 547 ms, 582 ms, 620 ms | n/a | n/a | 963 MB | n/a | 1.6 MB |
+| Google Docs viewer (measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 51.7, highest 102.0, on 64 cores) (rendered on Google's servers; `/v/` frame load) | 1.15 s | 1.38 s, 1.09 s, 1.15 s | n/a | n/a | 585 MB | n/a | 1.1 MB |
 
 **500 pages (`lorem-500.docx`)**
 
 | Engine (`/r/`) | Loaded | Each run | First paint | JS heap | Renderer memory | DOM nodes | Downloaded |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
-| Docxodus (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 16.4 s | 16.4 s, 15.5 s, 17.7 s | 3.32 s | 2.6 MB | 847 MB | 32,490 | 575 KB |
-| folio (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 8.48 s | 8.48 s, 7.77 s, 8.54 s | 5.08 s | 961 KB | 604 MB | 93,499 | 1.7 MB |
-| docx-editor.dev (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | **failed**: HTTP 422 | failed, failed, failed | | | | | |
-| Plate (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 1.49 s | 1.43 s, 1.49 s, 1.64 s | 1.19 s | 1017 KB | 404 MB | 15,417 | 508 KB |
-| docen (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 7.25 s | 7.37 s, 6.72 s, 7.25 s | 2.03 s | 965 KB | 1779 MB | 36,968 | 1.1 MB |
-| WordCraft (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 2.08 s | 2.25 s, 2.01 s, 2.08 s | 1.62 s | 972 KB | 360 MB | 1,134 | 388 KB |
-| SuperDoc (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores) | 5.99 s | 5.99 s, 6.11 s, 5.57 s | 5.78 s | 1016 KB | 400 MB | 6,527 | 446 KB |
-| OpenDoc | 1.87 s | 1.83 s, 1.93 s, 1.87 s | 1.62 s | 959 KB | 291 MB | 1,034 | 1.1 MB |
-| BetterOffice | 4.32 s | 4.32 s, 4.02 s, 4.57 s | 4.02 s | 959 KB | 328 MB | 18,509 | 66 KB |
-| office-open (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 522 ms | 397 ms, 522 ms, 591 ms | 404 ms | 1012 KB | 404 MB | 6,194 | 450 KB |
-| Fidus Writer (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 614 ms | 382 ms, 736 ms, 614 ms | 468 ms | 1016 KB | 400 MB | 6,181 | 449 KB |
-| docs.plus (measured 2026-11-22: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores) | 740 ms | 751 ms, 740 ms, 693 ms | 552 ms | 1017 KB | 400 MB | 6,177 | 445 KB |
-| Microsoft Word viewer (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 47.3, highest 100.0, on 64 cores) (rendered on Microsoft's servers; `/v/` frame load) | 1.65 s | 1.42 s, 1.86 s, 1.65 s | n/a | n/a | 687 MB | n/a | 1.1 MB |
-| Google Docs viewer (measured 2026-11-21: from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 47.3, highest 100.0, on 64 cores) (rendered on Google's servers; `/v/` frame load) | 4.83 s | failed, 8.36 s, 1.30 s | n/a | n/a | 605 MB | n/a | 1.1 MB |
+| Docxodus | 13.6 s | 13.6 s, 12.8 s, 14.8 s | 6.40 s | 2.6 MB | 1027 MB | 28,443 | 567 KB |
+| folio | 10.1 s | 11.2 s, 10.1 s, 9.97 s | 8.73 s | 1.1 MB | 539 MB | 93,500 | 1.6 MB |
+| docx-editor.dev | **failed**: HTTP 422 | failed, failed, failed | | | | | |
+| Plate | 2.00 s | 2.00 s, 3.62 s, 1.73 s | 1.86 s | 1.1 MB | 347 MB | 15,418 | 486 KB |
+| docen | 8.95 s | 9.86 s, 8.95 s, 8.88 s | 7.13 s | 1.1 MB | 1436 MB | 36,969 | 1.1 MB |
+| WordCraft | 4.75 s | 5.08 s, 4.75 s, 2.20 s | 2.52 s | 1.1 MB | 286 MB | 1,135 | 405 KB |
+| SuperDoc | **failed**: HTTP 422 | failed, failed, failed | | | | | |
+| OpenDoc | 6.92 s | 6.76 s, 13.8 s, 6.92 s | 3.72 s | 1.1 MB | 287 MB | 1,035 | 1.1 MB |
+| BetterOffice | **failed**: HTTP 422 | failed, failed, failed | | | | | |
+| office-open | 830 ms | 1.13 s, 816 ms, 830 ms | 988 ms | 1.1 MB | 339 MB | 6,195 | 433 KB |
+| Fidus Writer | 1.04 s | 1.04 s, 1.19 s, 1.04 s | 1.19 s | 1.1 MB | 333 MB | 6,182 | 431 KB |
+| docs.plus | 1.58 s | 1.58 s, 1.97 s, 1.58 s | 1.98 s | 1.1 MB | 335 MB | 6,178 | 428 KB |
+| Microsoft Word viewer (measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 47.3, highest 100.0, on 64 cores) (rendered on Microsoft's servers; `/v/` frame load) | 1.65 s | 1.42 s, 1.86 s, 1.65 s | n/a | n/a | 687 MB | n/a | 1.1 MB |
+| Google Docs viewer (measured 2026-11-21: Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 47.3, highest 100.0, on 64 cores) (rendered on Google's servers; `/v/` frame load) | 4.83 s | failed, 8.36 s, 1.30 s | n/a | n/a | 605 MB | n/a | 1.1 MB |
 <!-- server-client:end -->
 
 ### Lighthouse
@@ -592,22 +614,22 @@ Measured 2026-12-28: Google Chrome 159.0.8154.59 (installed, headed) via Playwri
 **Server routes (`/r/`) with plain HTTP, rich sample** ([`results/server.json`](results/server.json))
 
 <!-- server:start -->
-Measured 2026-11-21: curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 5 runs, median; from Darwin arm64; machine load (1-minute average) median 6.8, highest 7.0, on 12 cores. Document: showcase.docx (47,871 B).
+Measured 2026-12-30: curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 5 runs, median; from Darwin arm64; machine load (1-minute average) median 3.0, highest 4.1, on 18 cores. Document: showcase.docx (47,871 B).
 
-| Engine (`/r/`) | First request | of which init · render | Warm (median) | of which render | Each warm request | Sent |
-| --- | ---: | ---: | ---: | ---: | --- | ---: |
-| Docxodus (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.73 s | 189 ms · 890 ms | 471 ms | 282 ms | 1.13 s, 494 ms, 443 ms, 463 ms, 479 ms (1 reached a process that had not loaded the engine: not in the median) | 61 KB |
-| folio (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.33 s | 347 ms · 332 ms | 399 ms | 212 ms | 1.31 s, 441 ms, 375 ms, 356 ms, 423 ms (1 reached a process that had not loaded the engine: not in the median) | 204 KB |
-| docx-editor.dev (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.25 s | 119 ms · 866 ms | 710 ms | 503 ms | 739 ms, 1.25 s, 718 ms, 683 ms, 702 ms (1 reached a process that had not loaded the engine: not in the median) | 238 KB |
-| Plate (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 718 ms | 135 ms · 212 ms | 306 ms | 146 ms | 1.10 s, 361 ms, 271 ms, 313 ms, 300 ms (1 reached a process that had not loaded the engine: not in the median) | 32 KB |
-| docen (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 660 ms | 343 ms · 126 ms | 193 ms | 39 ms | 728 ms, 195 ms, 191 ms, 183 ms, 263 ms (1 reached a process that had not loaded the engine: not in the median) | 43 KB |
-| WordCraft (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 476 ms | 187 ms · 126 ms | 221 ms | 23 ms | 171 ms, 191 ms, 375 ms, 221 ms, 256 ms | 3 KB + a page image per page viewed |
-| SuperDoc (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.39 s | 516 ms · 619 ms | 604 ms | 436 ms | 651 ms, 568 ms, 598 ms, 604 ms, 687 ms | 7 KB |
-| OpenDoc | 934 ms | 179 ms · 151 ms | 220 ms | 24 ms | 257 ms, 210 ms, 389 ms, 220 ms, 202 ms | 3 KB + a page image per page viewed |
-| BetterOffice | 914 ms | 319 ms · 446 ms | 279 ms | 85 ms | 368 ms, 261 ms, 230 ms, 318 ms, 297 ms (1 reached a process that had not loaded the engine: not in the median) | 2 KB + a page image per page viewed |
-| office-open (measured 2026-11-21: a MacBook Pro (Apple M4 Pro, 12 cores, 24 GB, with its graphics card); machine load (1-minute average) median 3.2, highest 3.2, on 12 cores) | 425 ms | 127 ms · 154 ms | 257 ms | 66 ms | 300 ms, 283 ms, 237 ms, 254 ms, 257 ms | 9 KB |
-| Fidus Writer (measured 2026-11-21: a MacBook Pro (Apple M4 Pro, 12 cores, 24 GB, with its graphics card); machine load (1-minute average) median 3.2, highest 3.2, on 12 cores) | 608 ms | 301 ms · 114 ms | 260 ms | 70 ms | 270 ms, 260 ms, 298 ms, 202 ms, 247 ms | 28 KB |
-| docs.plus (measured 2026-11-21: a MacBook Pro (Apple M4 Pro, 12 cores, 24 GB, with its graphics card); machine load (1-minute average) median 3.2, highest 3.2, on 12 cores) | 593 ms | 43 ms · 313 ms | 268 ms | 75 ms | 243 ms, 270 ms, 268 ms, 273 ms, 229 ms | 16 KB |
+| Engine (`/r/`) | First request | Warm (median) | Each warm request | Sent |
+| --- | ---: | ---: | --- | ---: |
+| Docxodus | 2.62 s | 1.38 s | 1.38 s, 1.64 s, 877 ms, 3.20 s, 556 ms | 61 KB |
+| folio | 1.55 s | 467 ms | 1.66 s, 467 ms, 455 ms, 1.32 s, 427 ms | 204 KB |
+| docx-editor.dev | 1.67 s | 1.03 s | 1.36 s, 951 ms, 2.82 s, 1.03 s, 873 ms | 238 KB |
+| Plate | 1.12 s | 731 ms | 731 ms, 341 ms, 1.02 s, 594 ms, 793 ms | 32 KB |
+| docen | 1.23 s | 480 ms | 1.51 s, 480 ms, 875 ms, 237 ms, 441 ms | 43 KB |
+| WordCraft | 598 ms | 452 ms | 556 ms, 668 ms, 285 ms, 452 ms, 228 ms | 3 KB + a page image per page viewed |
+| SuperDoc | 1.95 s | 1.48 s | 1.48 s, 1.73 s, 820 ms, 1.91 s, 1.03 s | 7 KB |
+| OpenDoc | 1.05 s | 315 ms | 242 ms, 460 ms, 315 ms, 291 ms, 837 ms | 3 KB + a page image per page viewed |
+| BetterOffice | 867 ms | 846 ms | 995 ms, 386 ms, 1.27 s, 429 ms, 846 ms | 2 KB + a page image per page viewed |
+| office-open | 665 ms | 474 ms | 620 ms, 620 ms, 439 ms, 474 ms, 380 ms | 9 KB |
+| Fidus Writer | 513 ms | 647 ms | 808 ms, 710 ms, 316 ms, 647 ms, 400 ms | 28 KB |
+| docs.plus | 778 ms | 553 ms | 816 ms, 539 ms, 553 ms, 351 ms, 662 ms | 17 KB |
 <!-- server:end -->
 
 How each is measured:
@@ -615,15 +637,14 @@ How each is measured:
 
 - Server routes: `python3 scripts/measure_server.py all 5 --first-warm results/server.json`, run straight after a
   deploy (plain `curl`, a new connection and a never-seen `?n=` per request, `Server-Timing` parsed). The numbers
-  on `/` are the first request to each engine after that deploy, then the median of the 5 warm requests. A route
-  whose first request reports no init time had already been asked: it is marked as not a first request. This one is
+  on `/` are the first request to each engine after that deploy, then the median of the 5 warm requests. Requests
+  start at least 2.2 s apart, because the site takes 30 renders a minute from one address. This one is
   run by hand from the machine that deployed (no workflow can be "straight after a deploy"), and every total includes
   DNS, TLS and connecting, because each request is a new `curl`. The first-request column is ONE request per engine
-  per deploy, not a median: six deploys on 2026-11-16 and 17 gave Docxodus 3.07 s, 1.47 s, 2.23 s, 1.84 s, 2.78 s and 1.73 s
-  (`git log -p results/server.json`). These figures were taken on Val Town, where the site ran until December 2026 and which ran more than one copy of it, so a "warm" request
-  sometimes lands on a copy that has not loaded the engine yet (its `init` is then 100 ms or more, not 0 to 2):
-  such a request is listed with the others, counted in its row, and left out of the warm medians; every request
-  is in the raw file, except those of the rows dated 2026-11-21 (see above).
+  per deploy, not a median, and moves from one deploy to the next (`git log -p results/server.json`). Cloudflare runs
+  each engine in as many Workers as it needs, so a "warm" request sometimes lands on one that has not loaded the engine
+  yet. A Worker's clock stands still while its code runs, so a route cannot say so, or how its time divides into init
+  and render: such a request is in the median with the others. The figures up to 2026-11-21 are from Val Town, which could.
 - What a server route costs the browser: `uv run --with playwright python -I scripts/measure_server_client.py all showcase,redline,lorem-500 3 --out results/server-client.json`
   opens each `/r/` route in the installed Chrome (fresh profile per run) and records the load event, first paint,
   JS heap, renderer memory, DOM nodes and bytes. The landing page shows them under the server tables.
@@ -645,8 +666,8 @@ How each is measured:
   and each run in `results/raw/` carries its load. These figures do not continue the
   earlier series, which came from a GitHub-hosted macOS runner (3 cores, 5 runs; the files of 2026-11-16 and
   2026-11-17 in `results/raw/`, and the [Measure workflow](.github/workflows/measure.yml) that still makes
-  them). Read the figures as that machine's; what carries to another machine is the order between engines, not
-  the seconds.
+  them). Read the figures as that machine's: neither the seconds nor the order between engines is certain to be
+  the same on another.
 - The pass of 2026-11-20 (files dated 2026-11-20 in `results/raw/`; it ran past midnight UTC, so two headings say
   2026-11-21): one job, one host, 3 runs per engine and document, every engine. 14 of its 153 browser runs did not
   render (see "Figures to distrust"); the three `/r/` runs of docx-editor.dev on the 500 pages answered HTTP 422,
@@ -670,10 +691,15 @@ How each is measured:
   resident memory of every renderer process of that Chrome (`ps`), which also counts WebAssembly memory, canvases,
   the DOM and cross-origin frames. A server run that fails keeps its HTTP status and the reason.
 - Refreshing the published table: the landing reads [`results/browser.json`](results/browser.json) from GitHub
-  (5-minute cache; the copy bundled with the deploy is the fallback). Re-measure with
+  (5-minute cache; an expired copy is served while the new one is fetched, and the copy bundled with the deploy is the fallback). Re-measure with
   `scripts/remeasure.sh [engines|all] [runs]` (runs `measure.py --results results/browser.json`, commits, pushes) or
   the [Re-measure workflow](.github/workflows/remeasure.yml) (on demand and Mondays 06:17 UTC; headed Chrome on a
   macOS runner, commits the file; the schedule runs only from the default branch). Engines not re-measured keep their previous entry.
+- Environment variables of the measuring scripts: `OD_CHROME_ARGS`, extra Chrome flags (a container run as root needs
+  `--no-sandbox --disable-dev-shm-usage`); `OD_MAX_LOAD`, the load average above which a browser run waits, for
+  `OD_LOAD_WAIT_S` seconds at most (six hours; then what was measured is saved and the exit status is 4);
+  `PSI_REPEAT_PAUSE_S`, the pause before PageSpeed is asked again after a cached answer. The flags are published
+  with the figures: no secrets in them.
 - In the page: every `/v/<engine>` page has **Re-measure now**, which reads JS heap, bytes and files loaded again with
   open-docs' own `lib/metrics.ts`, as the page is at that moment (nothing is stored).
 
@@ -684,6 +710,7 @@ pnpm install
 pnpm dev            # the site, without its server renders
 deno run -A render-server.ts   # the server renders, all twelve, on port 8080
 pnpm run deploy:renderers      # build and deploy the twelve renderers' Workers
+pnpm run prerender             # render the samples in advance (needs Deno), then publish:prerendered
 pnpm run deploy     # type-check and deploy the site (after the renderers, the first time)
 deno cache --allow-import --frozen=false render-server.ts server/*.ts   # after changing an engine's version: updates deno.lock
 pnpm run registry   # after an engine changes in open-docs: refresh server/registry.json
@@ -696,9 +723,6 @@ run: it bundles the packages, ships their WebAssembly as modules compiled at dep
 running), and patches the few places in HarfBuzz and Docxodus's .NET runtime that would. Each patch must match its
 package's code exactly once, or the build stops: expect that when changing those two versions. An engine's version is
 named in its `server/*.ts` file and in `package.json`, and the build checks that they agree.
-
-The Cloudflare Container that ran the renders before (`Renderers` in `worker.ts`) is no longer asked for anything. It
-is kept, at the image it last ran, only as the way back.
 
 Engines' browser code is not copied: shells come from the open-docs Worker and adapters load from
 `editors.benchmarks.law`.

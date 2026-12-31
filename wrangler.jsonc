@@ -23,12 +23,13 @@
 		{ "binding": "RENDER_EIGENPAL", "service": "open-docs-viewer-eigenpal" },
 		{ "binding": "RENDER_PLATE", "service": "open-docs-viewer-plate" },
 	],
-	// Not used any more (worker.ts, Renderers): the image as it last ran, not rebuilt.
-	"containers": [
-		{ "class_name": "Renderers", "image": "registry.cloudflare.com/5651b2fe85f9bbb0fc1b8f4ad2cb4e64/open-docs-viewer-renderers@sha256:c8390b2bdb1c6297050fe9bc69d235e368eaacb903c49650a9c54323bc7a407e", "instance_type": "standard-2", "max_instances": 3 },
+	// The sample documents' server renders, made in advance (scripts/prerender.ts).
+	"r2_buckets": [{ "binding": "RENDERS", "bucket_name": "open-docs-viewer-renders" }],
+	// The renders ran in a Cloudflare Container until December 2026. A migration already applied has to stay listed.
+	"migrations": [
+		{ "tag": "v1", "new_sqlite_classes": ["Renderers"] },
+		{ "tag": "v2", "deleted_classes": ["Renderers"] },
 	],
-	"durable_objects": { "bindings": [{ "name": "RENDERERS", "class_name": "Renderers" }] },
-	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Renderers"] }],
 	// Per client address. namespace_id is account-wide.
 	"ratelimits": [
 		{ "name": "RENDER_RATE_LIMITER", "namespace_id": "4201", "simple": { "limit": 30, "period": 60 } },
