@@ -57,7 +57,7 @@ export type PageRenderer = (q: PageQuery, getBytes: () => Promise<Uint8Array | R
 export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}) {
 const app = new Hono();
 
-// One render at a time in this isolate, and at most six waiting (server/queue.ts).
+// One download and render turn at a time in this isolate, and at most six waiting (server/queue.ts).
 const renderTurn = turns(6);
 /** The answer to a render that got no turn, or held one too long: 503, to be tried again; never cached. */
 const busyAnswer = (err: unknown): Response | null =>
@@ -74,18 +74,22 @@ app.get("/r/:engine", async (c) => {
   if (!render) return c.text("no server renderer for that engine", 404);
   const src = publicUrl(c.req.query("src") ?? DEFAULT_SRC);
   if (!src) return c.text("src must be a public https URL", 400);
-  const t0 = performance.now();
-  const got = await fetchDocx(src);
-  if (got instanceof Response) return got;
-  const fetchMs = Math.round(performance.now() - t0);
-  // Refused before the engine sees it: a render that ends the isolate takes other requests with it.
-  const refused = tooLarge(engine, got);
-  if (refused) return c.text(refused, 422, { "cache-control": "no-store" });
   let rendered: Rendered;
-  let queueMs = 0;
+  let fetchMs: number;
+  let queueMs: number;
   try {
-    const turn = await renderTurn(() => render(got, src));
-    rendered = turn.value;
+    const turn = await renderTurn(async () => {
+      const t0 = performance.now();
+      const got = await fetchDocx(src);
+      if (got instanceof Response) return got;
+      const fetchMs = Math.round(performance.now() - t0);
+      // Refused before the engine sees it: a render that ends the isolate takes other requests with it.
+      const refused = tooLarge(engine, got);
+      if (refused) return c.text(refused, 422, { "cache-control": "no-store" });
+      return { rendered: await render(got, src), fetchMs };
+    });
+    if (turn.value instanceof Response) return turn.value;
+    ({ rendered, fetchMs } = turn.value);
     queueMs = turn.waitedMs;
   } catch (err) {
     const busy = busyAnswer(err);

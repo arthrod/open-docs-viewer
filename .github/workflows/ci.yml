@@ -48,6 +48,11 @@ jobs:
       # Stops when a patched package no longer matches its patch.
       - name: Build the renderers
         run: pnpm run build:renderers
+      - name: Validate renderer Worker packages
+        run: |
+          for config in dist-renderers/*/wrangler.json; do
+            pnpm exec wrangler deploy --dry-run -c "$config" || exit 1
+          done
 
   python:
     runs-on: ubuntu-latest

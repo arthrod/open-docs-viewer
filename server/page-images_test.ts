@@ -88,8 +88,9 @@ Deno.test("an isolate without the layout fetches and lays the document out once 
   const id = urls((await route.html(bytes, SRC)).html)[0].searchParams.get("doc")!;
   await route.forget(); // as a fresh isolate
   seen.opens = 0;
-  let fetches = 0, turnsTaken = 0;
+  let fetches = 0, turnsTaken = 0, admitted = false;
   const get = async () => {
+    assert(admitted, "the download must wait for its render turn");
     fetches++;
     await new Promise((r) => setTimeout(r, 10));
     return bytes;
@@ -97,6 +98,7 @@ Deno.test("an isolate without the layout fetches and lays the document out once 
   const turn = async <T>(job: () => Promise<T>) => {
     turnsTaken++;
     await new Promise((r) => setTimeout(r, 10)); // as if waiting behind another render
+    admitted = true;
     return job();
   };
   const all = await Promise.all(["1", "2", "3"].map((n) => route.page({ doc: id, n, s: "1" }, get, turn)));
@@ -207,13 +209,21 @@ Deno.test("a page request still waiting for its layout when that layout is pushe
 Deno.test("a page request for a layout still being made by a request whose turn ran out is told to try again, not left waiting", async () => {
   const { TookTooLong } = await import("./queue.ts");
   // The engine never finishes laying this document out.
-  const { route } = fake({ waitMs: 30, open: () => new Promise(() => {}) });
+  const opened = Promise.withResolvers<void>();
+  const { route } = fake({
+    waitMs: 30,
+    open: () => {
+      opened.resolve();
+      return new Promise(() => {});
+    },
+  });
   const a = doc(1, 9);
   const id = (await sha256(a)).slice(0, 16);
   // The first request's turn runs out while the layout goes on: the layout stays kept, unfinished.
-  const first = route.page({ doc: id, n: "1", s: "1" }, () => Promise.resolve(a), (job) => {
+  const first = route.page({ doc: id, n: "1", s: "1" }, () => Promise.resolve(a), async (job) => {
     job().catch(() => {}); // the layout goes on by itself; this test never lets it finish
-    return Promise.reject(new TookTooLong(1));
+    await opened.promise;
+    throw new TookTooLong(1);
   });
   let err: unknown;
   await first.catch((e) => (err = e));
