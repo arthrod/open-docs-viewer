@@ -535,6 +535,12 @@ def page_list(pages: str) -> list[str]:
     return list(dict.fromkeys(p.strip() for p in pages.split(",") if p.strip()))
 
 
+def pagespeed_address(base: str, page_path: str, query: str) -> str:
+    """Ask for a live server render so the benchmark never measures a prepared sample."""
+    query = "&".join(q for q in (query, "live=1" if page_path.startswith("r/") else "") if q)
+    return f"{base}/{page_path}" + (f"?{query}" if query else "")
+
+
 def pagespeed_args(argv: list[str]) -> argparse.Namespace:
     """scripts/measure_pagespeed.py's command line."""
     p = argparse.ArgumentParser(description="PageSpeed Insights on pages of one site, several analyses each.")

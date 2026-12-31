@@ -54,10 +54,11 @@ if (mode === "--images") {
 
 /** This script again, as a process of its own. Null when it worked, else why not. */
 async function run(...args: string[]): Promise<string | null> {
-  const signal = AbortSignal.timeout(LIMIT_MS * (args[0] === "--images" ? 4 : 1));
+  const timeoutMs = LIMIT_MS * (args[0] === "--images" ? 4 : 1);
+  const signal = AbortSignal.timeout(timeoutMs);
   const { success, stderr } = await new Deno.Command(Deno.execPath(), { args: ["run", "-A", "scripts/prerender.ts", ...args], stdout: "null", stderr: "piped", signal }).output();
   if (success) return null;
-  if (signal.aborted) return `did not finish within ${LIMIT_MS / 1000} s`;
+  if (signal.aborted) return `did not finish within ${timeoutMs / 1000} s`;
   const said = new TextDecoder().decode(stderr).split("\n").map((l) => l.trim());
   return (said.find((l) => /error|memory/i.test(l)) ?? said.find(Boolean) ?? "stopped").replace(/\x1b\[[0-9;]*m/g, "").slice(0, 200);
 }
@@ -91,9 +92,11 @@ await Promise.all([0, 1, 2].map(async () => {
   }
 }));
 
-// The set is named by what is in it: every page and every image, in a fixed order.
+// Name the set by its pages, images, and the code that turns the raw HTML into the published HTML.
 const renderedAt = new Date().toISOString().slice(0, 10);
 const all = createHash("sha256").update(renderedAt);
+all.update(await Deno.readFile(new URL(import.meta.url)));
+all.update(await Deno.readFile(new URL("../server/navbar.ts", import.meta.url)));
 for (const [id, d] of Object.entries(docs)) {
   for (const e of Object.keys(d.engines)) {
     all.update(await Deno.readFile(`${WORK}/${id}.${e}.html`));

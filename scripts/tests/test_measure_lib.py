@@ -10,6 +10,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import measure_lib as lib
 
 
+@pytest.mark.parametrize(
+    ("page", "query", "suffix"),
+    [
+        ("r/folio", "", "r/folio?live=1"),
+        ("r/folio", "src=https%3A%2F%2Fexample.com%2Fa.docx", "r/folio?src=https%3A%2F%2Fexample.com%2Fa.docx&live=1"),
+        ("v/folio", "", "v/folio"),
+        ("v/folio", "src=https%3A%2F%2Fexample.com%2Fa.docx", "v/folio?src=https%3A%2F%2Fexample.com%2Fa.docx"),
+    ],
+)
+def test_pagespeed_address_only_forces_live_server_renders(page, query, suffix):
+    assert lib.pagespeed_address("https://viewers.benchmarks.law", page, query) == f"https://viewers.benchmarks.law/{suffix}"
+
+
 def test_pkill_pattern_is_delimited_so_it_is_not_read_as_an_option():
     assert lib.pkill_args("/tmp/p")[:3] == ["pkill", "-f", "--"]
     assert subprocess.run(["pkill", "-f", "--user-data-dir=/nonexistent-odv-test"], capture_output=True).returncode == 2
