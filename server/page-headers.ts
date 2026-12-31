@@ -29,3 +29,10 @@ export function pageHeaders({ pages, unpainted, scriptSrc, paginatedIn }: PageFa
 
 /** An SVG opened by its own address is a document: nothing in it may run or load, whatever the .docx held. */
 export const SVG_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+
+/** What is wrong with a page image's address, whichever engine draws it; null when nothing is. */
+export function pageQueryProblem(q: { doc?: string; n?: string }): string | null {
+  if (!q.doc || !/^[0-9a-f]{16}$/.test(q.doc)) return "doc must be 16 hex digits";
+  if (!q.n || !/^[1-9]\d{0,5}$/.test(q.n)) return "n must be a page number, from 1";
+  return null;
+}

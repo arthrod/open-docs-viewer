@@ -193,8 +193,8 @@ Known gaps, stated rather than hidden:
 - Docxodus paginates by measuring laid-out text (its `PaginationEngine`; its `export-browser` package lays out in a
   frame). Deno has no layout engine, so the server does the conversion and the page runs Docxodus's `paginateHtml`
   once (`x-paginated-in: browser`; `Server-Timing` does not include it, ~65 ms in Chrome on the sample). That
-  bundle is large: it is loaded from jsDelivr at a pinned commit of this repo, SRI-checked, and
-  the page's CSP allows only that script and this site's own (`scripts/build-dx-paginate.sh` rebuilds it).
+  bundle is large: it is loaded from this site, and
+  the page's CSP allows only this site's own scripts (`scripts/build-dx-paginate.sh` rebuilds it).
 - The page images of WordCraft, OpenDoc (PNG) and BetterOffice (SVG) are not in the page: the page is each page's size plus one image URL per page
   (`loading="lazy"`; the only script is this site's own `client/wc-retry.js`, which asks again for a page image that failed), and a page is rasterised (WordCraft: about 0.2 s, about 200 KB; 330 KB for a dense screen)
   when the browser asks for it. Microsoft's and Google's viewers send their pages the same way. Its figures

@@ -7,7 +7,6 @@
     "npm:@betteroffice/docx@0.5.1": "0.5.1_@betteroffice+fonts@0.4.2",
     "npm:@betteroffice/fonts@0.4.2": "0.4.2",
     "npm:@casualoffice/opendoc-viewer@0.1.0-alpha.1": "0.1.0-alpha.1",
-    "npm:@cloudflare/containers@0.3.7": "0.3.7",
     "npm:@docen/docx@0.7.0": "0.7.0",
     "npm:@docen/layout@0.7.0": "0.7.0",
     "npm:@docs.plus/extension-hyperlink@2.2.0": "2.2.0_@tiptap+core@3.35.3_@tiptap+pm@3.32.0",
@@ -24,7 +23,7 @@
     "npm:@platejs/list@53.3.13": "53.3.13_platejs@53.5.2_react@18.2.0_react-dom@18.2.0_scheduler@0.23.2",
     "npm:@platejs/media@53.1.4": "53.1.4_platejs@53.5.2_react@18.2.0_react-dom@18.2.0_scheduler@0.23.2",
     "npm:@platejs/table@53.0.9": "53.0.9_platejs@53.5.2_react@18.2.0_react-dom@18.2.0_scheduler@0.23.2",
-    "npm:@stll/folio-core@0.67.0": "0.67.0_prosemirror-model@1.25.4_typescript@7.1.2",
+    "npm:@stll/folio-core@0.67.0": "0.67.0_prosemirror-model@1.25.4",
     "npm:@stll/folio-fonts@0.1.0": "0.1.0",
     "npm:@superdoc/docx-engine@0.28.0": "0.28.0_typescript@7.1.2",
     "npm:@tiptap/core@3.32.0": "3.32.0_@tiptap+pm@3.32.0",
@@ -115,9 +114,6 @@
     },
     "@chenglou/pretext@0.0.8": {
       "integrity": "sha512-yqm2GMxnPI7VHcHwe84P8ZF0JK/2d2DMKPqMN+s95jQhwDMYYXKVFVJUMEaVWckQStdsjdLav/0Vu+d9YbtGxA=="
-    },
-    "@cloudflare/containers@0.3.7": {
-      "integrity": "sha512-DM9dm3FnIBSyiSJ1FLavKwl/lk3oAmTaynCzZQ9pZR0ncRPquSxkxd8Nu2MFILxmDDsPkxKsSNEh9mHHMty4Fw=="
     },
     "@cloudflare/kv-asset-handler@0.5.1": {
       "integrity": "sha512-48OysfSW3MkQY1XjkhkpPkgrEkOvgfoyHzA2eyX5wpzFpijC02uWigv3hkNdJdT3C7ybW/U17yYHXeR68pLeww=="
@@ -953,7 +949,7 @@
         "slimdom"
       ]
     },
-    "@stll/folio-core@0.67.0_prosemirror-model@1.25.4_typescript@7.1.2": {
+    "@stll/folio-core@0.67.0_prosemirror-model@1.25.4": {
       "integrity": "sha512-GZ3PBlL2+CKidplTSuCAHIDRsR2psACWrRpXuSwKu8vHxKzs57Q5BRxq7jzjLBDFdADMBe+c4ejZnI650s+KsQ==",
       "dependencies": [
         "@stll/docx-core",
@@ -3035,7 +3031,6 @@
         "npm:@betteroffice/docx@0.5.1",
         "npm:@betteroffice/fonts@0.4.2",
         "npm:@casualoffice/opendoc-viewer@0.1.0-alpha.1",
-        "npm:@cloudflare/containers@0.3.7",
         "npm:@docen/docx@0.7.0",
         "npm:@docen/layout@0.7.0",
         "npm:@docs.plus/extension-hyperlink@2.2.0",

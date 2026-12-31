@@ -1,15 +1,15 @@
 /**
  * The routes of a server render, for whichever engines it is given: all twelve in the Deno program
- * (render-server.ts, the tests), one in each renderer's Worker (renderers/).
+ * (render-server.ts, the tests), one in each renderer's Worker (scripts/build-renderers.ts).
  */
 import { Hono } from "npm:hono@4";
 import { ENGINES } from "./engines.ts";
 import { serverToggle } from "./navbar.ts";
-import { type PageFacts, pageHeaders } from "./page-headers.ts";
+import { type PageFacts, pageHeaders, pageQueryProblem } from "./page-headers.ts";
 import { publicUrl } from "./net.ts";
 import { DEFAULT_SRC, fetchDocx } from "./fetch-docx.ts";
 import { renderFailure } from "./failure.ts";
-import { Busy, TookTooLong, turns } from "./queue.ts";
+import { Busy, room, TookTooLong, turns } from "./queue.ts";
 import { tooLarge } from "./docx-size.ts";
 
 /**
@@ -47,8 +47,10 @@ export type PageQuery = { doc?: string; n?: string; s?: string };
 export type PageRenderer = (q: PageQuery, getBytes: () => Promise<Uint8Array | Response>, turn: <T>(job: () => Promise<T>) => Promise<T>) => Promise<Response>;
 
 export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}) {
-const app = new Hono();
+const app = new Hono<{ Bindings: { RENDER_RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } } }>();
 
+// Two documents held at once: the one being rendered, and the next one arriving.
+const documentRoom = room(2, 6);
 // One render at a time in this isolate, and at most six waiting (server/queue.ts).
 const renderTurn = turns(6);
 /** The answer to a render that got no turn, or held one too long: 503, to be tried again; never cached. */
@@ -66,25 +68,30 @@ app.get("/r/:engine", async (c) => {
   if (!render) return c.text("no server renderer for that engine", 404);
   const src = publicUrl(c.req.query("src") ?? DEFAULT_SRC);
   if (!src) return c.text("src must be a public https URL", 400);
-  const t0 = performance.now();
-  const got = await fetchDocx(src);
-  if (got instanceof Response) return got;
-  const fetchMs = Math.round(performance.now() - t0);
-  // Refused before the engine sees it: a render that ends the isolate takes other requests with it.
-  const refused = tooLarge(engine, got);
-  if (refused) return c.text(refused, 422, { "cache-control": "no-store" });
   let rendered: Rendered;
-  let queueMs = 0;
+  let queueMs = 0, fetchMs = 0;
+  let leave: (() => void) | undefined;
   try {
+    const asked = performance.now();
+    leave = await documentRoom();
+    const t0 = performance.now();
+    const got = await fetchDocx(src);
+    if (got instanceof Response) return got;
+    fetchMs = Math.round(performance.now() - t0);
+    // Refused before the engine sees it: a render that ends the isolate takes other requests with it.
+    const refused = tooLarge(engine, got);
+    if (refused) return c.text(refused, 422, { "cache-control": "no-store" });
     const turn = await renderTurn(() => render(got, src));
     rendered = turn.value;
-    queueMs = turn.waitedMs;
+    queueMs = turn.waitedMs + Math.round(t0 - asked);
   } catch (err) {
     const busy = busyAnswer(err);
     if (busy) return busy;
     // A zip that is not a .docx, or a document the engine cannot read.
     console.error(`/r/${engine}`, JSON.stringify(src.href), err);
     return renderFailure(ENGINES.find((x) => x.slug === engine)?.name ?? engine, err);
+  } finally {
+    leave?.();
   }
   const { html, initMs, renderMs, pages, unpainted, scriptSrc, paginatedIn } = rendered;
   // queue: the wait for this isolate to finish the renders asked before this one.
@@ -105,21 +112,33 @@ app.get("/r/:engine/page", async (c) => {
   if (!Object.hasOwn(pageRenderers, engine)) return c.text("no page images for that engine", 404);
   const src = publicUrl(c.req.query("src"));
   if (!src) return c.text("src must be a public https URL", 400);
+  const q = { doc: c.req.query("doc"), n: c.req.query("n"), s: c.req.query("s") };
+  const wrong = pageQueryProblem(q); // before the engine is loaded for it
+  if (wrong) return c.text(wrong, 400, { "cache-control": "no-store" });
+  let leave: (() => void) | undefined;
   try {
     const page = await pageRenderers[engine]();
-    // The same refusal as the page itself: a page image's address must not be a way round the size guard.
+    // Called only when this isolate has to lay the document out: that is a render, and counts as one. The same refusal
+    // as the page itself, too: a page image's address must not be a way round the size guard.
     const guarded = async () => {
+      const limiter = c.env?.RENDER_RATE_LIMITER;
+      if (limiter && !(await limiter.limit({ key: c.req.header("x-visitor") ?? "unknown" })).success) {
+        return new Response("too many renders from your address: try again in a minute", { status: 429, headers: { "retry-after": "60", "cache-control": "no-store" } });
+      }
+      leave = await documentRoom();
       const got = await fetchDocx(src);
       if (got instanceof Response) return got;
       const refused = tooLarge(engine, got);
       return refused ? new Response(refused, { status: 422, headers: { "cache-control": "no-store" } }) : got;
     };
-    return await page({ doc: c.req.query("doc"), n: c.req.query("n"), s: c.req.query("s") }, guarded, (job) => renderTurn(job).then((t) => t.value));
+    return await page(q, guarded, (job) => renderTurn(job).then((t) => t.value));
   } catch (err) {
     const busy = busyAnswer(err);
     if (busy) return busy;
     console.error(`/r/${engine}/page`, JSON.stringify(src.href), err);
     return renderFailure(ENGINES.find((x) => x.slug === engine)?.name ?? engine, err);
+  } finally {
+    leave?.();
   }
 });
 

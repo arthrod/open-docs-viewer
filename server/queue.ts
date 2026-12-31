@@ -60,3 +60,28 @@ export function turns(limit: number, turnMs = 120_000) {
     }
   };
 }
+
+/**
+ * Room for `n` documents at once, from before one is downloaded until its render ends: a download is up to 25 MB
+ * and the queue above bounds only the renders. `take()` resolves with the function that gives the room back; with
+ * `limit` already waiting it rejects with `Busy`.
+ */
+export function room(n: number, limit: number) {
+  let free = n;
+  const waiting: (() => void)[] = [];
+  return async function take(): Promise<() => void> {
+    if (free > 0) free--;
+    else {
+      if (waiting.length >= limit) throw new Busy(waiting.length);
+      await new Promise<void>((go) => waiting.push(go)); // the room is handed over, never put back in between
+    }
+    let given = false;
+    return () => {
+      if (given) return;
+      given = true;
+      const next = waiting.shift();
+      if (next) next();
+      else free++;
+    };
+  };
+}

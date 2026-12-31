@@ -98,7 +98,7 @@ function trampoline(sig: string) {
   return Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0, 1, type.length, ...type, 2, 7, 1, 1, 101, 1, 102, 0, 0, 7, 5, 1, 1, 102, 0, 0);
 }
 
-function workers(engine: string, dir: string): Plugin {
+function workers(engine: string, dir: string, patched: Set<string>): Plugin {
   const emitted = new Set<string>();
   /** Put a file beside the bundle, and name it as the bundle imports it. */
   const emit = (name: string, bytes: Uint8Array) => {
@@ -164,6 +164,7 @@ function workers(engine: string, dir: string): Plugin {
           return id;
         });
         if (/@docx-editor\.dev\/core\/dist\/dist-PKZR6RSH\.js$/.test(a.path)) {
+          patched.add("HarfBuzz");
           const sigs = [...new Set([...code.matchAll(/addFunction\([\s\S]*?,"([vipjfd]+)"\)/g)].map((m) => m[1]))];
           sigs.forEach((s, i) => head.push(`import __sig${i} from "${emit(`hb-${s}.wasm`, trampoline(s))}";`));
           head.push(`import __hb from "${emitWasm(join(dirname(a.path), "harfbuzz.wasm"))}";`);
@@ -172,7 +173,10 @@ function workers(engine: string, dir: string): Plugin {
           code = once(code, "A=new WebAssembly.Module(y)", "A=__sigs[h]", "HarfBuzz adapters");
           code = once(code, "var A=await r_(B,q,y)", "var A={instance:new WebAssembly.Instance(__hb,y)}", "HarfBuzz module");
         }
-        if (/\/docxodus\/dist\//.test(a.path)) code = docxodus(a.path, code, head, emit);
+        if (/\/docxodus\/dist\//.test(a.path)) {
+          code = docxodus(a.path, code, head, emit);
+          patched.add(basename(a.path));
+        }
         if (code.includes("import.meta.url")) code = code.replaceAll("import.meta.url", JSON.stringify(cdnUrl(a.path)));
         if (code === before && !head.length) return undefined;
         return { contents: head.join("\n") + "\n" + code, loader: "js" as Loader, resolveDir: dirname(a.path) };
@@ -180,6 +184,11 @@ function workers(engine: string, dir: string): Plugin {
     },
   };
 }
+
+/** How many times each of .NET's scripts asks whether it runs in Node. */
+const NODE_CHECKS: Record<string, number> = { "dotnet.js": 2, "dotnet.runtime.js": 2, "dotnet.native.js": 1 };
+/** The patched files each engine must turn out to load: one under another name would be bundled as it is. */
+const PATCHED: Record<string, string[]> = { eigenpal: ["HarfBuzz"], docxodus: ["core.js", ...Object.keys(NODE_CHECKS)] };
 
 /** Docxodus is a .NET program: its runtime's three scripts are bundled, and its assemblies shipped as data. */
 function docxodus(path: string, code: string, head: string[], emit: (name: string, bytes: Uint8Array) => string) {
@@ -204,7 +213,12 @@ function docxodus(path: string, code: string, head: string[], emit: (name: strin
     code = once(code, /if\(Pe\.loadBootResource\)\{const o=ge\(e\);/, `const __f=e.name;if(__assemblies[__f]||__f==="dotnet.native.wasm")return Promise.resolve(new Response(__assemblies[__f]??new Uint8Array()));if(Pe.loadBootResource){const o=ge(e);`, ".NET's downloads");
   }
   // nodejs_compat makes the runtime look like Node, whose files and modules .NET would then read.
-  if (/^dotnet(\.runtime|\.native)?\.js$/.test(file)) code = code.replace(/(["']object["']==typeof process|typeof process == ["']object["'])/g, "false");
+  const checks = NODE_CHECKS[file];
+  if (checks) {
+    let n = 0;
+    code = code.replace(/(["']object["']==typeof process|typeof process == ["']object["'])/g, () => (n++, "false"));
+    if (n !== checks) throw new Error(`${file}: ${n} Node checks, expected ${checks}`);
+  }
   return code;
 }
 
@@ -218,11 +232,12 @@ await Promise.all(Object.entries(ENGINES).filter(([slug]) => !asked.length || as
   const entry = `import { lazy, renderApp } from "./server/render-routes.ts";
 const engine = () => import("engine");
 const app = renderApp({ ${JSON.stringify(slug)}: lazy(async () => (await engine()).render) }, ${e.page ? `{ ${JSON.stringify(slug)}: async () => (await engine()).page }` : "{}"});
-export default { fetch: (request) => app.fetch(request) };`;
+export default { fetch: (request, env) => app.fetch(request, env) };`;
   const engine = `import { bundled } from "./server/bundled.ts";
 bundled.layouts = 1;
 ${e.prelude ?? ""}
 export { ${fn} as render${e.page ? `, ${e.page} as page` : ""} } from "./server/${file}";`;
+  const patched = new Set<string>();
   const result = await build({
     stdin: { contents: entry, resolveDir: ROOT, sourcefile: `renderer-${slug}.ts`, loader: "ts" },
     outfile: join(dir, "index.js"),
@@ -235,9 +250,11 @@ export { ${fn} as render${e.page ? `, ${e.page} as page` : ""} } from "./server/
         b.onResolve({ filter: /^engine$/ }, () => ({ path: "engine", namespace: "engine" }));
         b.onLoad({ filter: /.*/, namespace: "engine" }, () => ({ contents: engine, resolveDir: ROOT, loader: "ts" }));
       } },
-      workers(slug, dir),
+      workers(slug, dir, patched),
     ],
   });
+  const skipped = (PATCHED[slug] ?? []).filter((f) => !patched.has(f));
+  if (skipped.length) throw new Error(`${slug}: ${skipped.join(", ")} was not loaded, so its patch was not made`);
   writeFileSync(join(dir, "wrangler.json"), JSON.stringify({
     name: `open-docs-viewer-${slug}`,
     main: "index.js",
@@ -248,6 +265,8 @@ export { ${fn} as render${e.page ? `, ${e.page} as page` : ""} } from "./server/
     // A visitor names the document's address: it is fetched as anyone on the internet would, never past a site's front door.
     compatibility_flags: ["nodejs_compat", "global_fetch_strictly_public"],
     limits: { cpu_ms: 60000 },
+    // The viewer's own count (the same namespace_id): a page image that makes this Worker lay a document out is a render.
+    ...(e.page ? { ratelimits: [{ name: "RENDER_RATE_LIMITER", namespace_id: "4201", simple: { limit: 30, period: 60 } }] } : {}),
     // Reached only through the viewer's service bindings.
     workers_dev: process.env.RENDERERS_PUBLIC === "1",
     preview_urls: false,

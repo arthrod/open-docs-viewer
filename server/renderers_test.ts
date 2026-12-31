@@ -17,7 +17,7 @@ Deno.test("a document that stops the Worker twice is answered in words, and not 
   const r = stopped(9);
   const res = await askRenderer(r, URL_);
   assertEquals([res.status, res.headers.get("cache-control"), r.asked()], [503, "no-store", 2]);
-  assertEquals((await res.text()).includes("ran out of memory"), true);
+  assertEquals((await res.text()).includes("stopped twice"), true);
 });
 
 Deno.test("the renderer's own refusal is passed on, once", async () => {
