@@ -23,6 +23,8 @@ browser page, each for a reason [given below](#no-server-route-and-why).
 | `GET /r/<engine>?src=<url>` | **server-rendered**: the engine runs here, or for the three samples [ran in advance](#samples-rendered-in-advance) (`&live=1` runs it now); time to fetch the document and to wait for a turn in `Server-Timing` (`fetch`, `queue`), page count in `x-pages`, anything laid out but not painted in `x-unpainted` |
 | `GET /p/<build>/...` | one page image of a render made in advance |
 | `GET /api/doc?src=<url>` | this server fetches the document (https only, no private hosts, every redirect re-checked, ≤ 25 MB read in chunks, 20 s deadline, must be a zip); refusals are 4xx with the reason as text |
+| `GET /r/<engine>/page?...` | one page image of WordCraft, OpenDoc (PNG) or BetterOffice (SVG); the address comes from that engine's `/r/` page |
+| `GET /eo1/vendor/<path>` | engine files that must come from this origin, passed through from the editors site |
 | `GET /results.json` | the browser-side measurements |
 
 `src` defaults to the rich sample on Hugging Face:
@@ -665,8 +667,8 @@ How each is measured:
   and each run in `results/raw/` carries its load. These figures do not continue the
   earlier series, which came from a GitHub-hosted macOS runner (3 cores, 5 runs; the files of 2026-11-16 and
   2026-11-17 in `results/raw/`, and the [Measure workflow](.github/workflows/measure.yml) that still makes
-  them). Read the figures as that machine's; what carries to another machine is the order between engines, not
-  the seconds.
+  them). Read the figures as that machine's: neither the seconds nor the order between engines is certain to be
+  the same on another.
 - The pass of 2026-11-20 (files dated 2026-11-20 in `results/raw/`; it ran past midnight UTC, so two headings say
   2026-11-21): one job, one host, 3 runs per engine and document, every engine. 14 of its 153 browser runs did not
   render (see "Figures to distrust"); the three `/r/` runs of docx-editor.dev on the 500 pages answered HTTP 422,
@@ -690,10 +692,15 @@ How each is measured:
   resident memory of every renderer process of that Chrome (`ps`), which also counts WebAssembly memory, canvases,
   the DOM and cross-origin frames. A server run that fails keeps its HTTP status and the reason.
 - Refreshing the published table: the landing reads [`results/browser.json`](results/browser.json) from GitHub
-  (5-minute cache; the copy bundled with the deploy is the fallback). Re-measure with
+  (5-minute cache; an expired copy is served while the new one is fetched, and the copy bundled with the deploy is the fallback). Re-measure with
   `scripts/remeasure.sh [engines|all] [runs]` (runs `measure.py --results results/browser.json`, commits, pushes) or
   the [Re-measure workflow](.github/workflows/remeasure.yml) (on demand and Mondays 06:17 UTC; headed Chrome on a
   macOS runner, commits the file; the schedule runs only from the default branch). Engines not re-measured keep their previous entry.
+- Environment variables of the measuring scripts: `OD_CHROME_ARGS`, extra Chrome flags (a container run as root needs
+  `--no-sandbox --disable-dev-shm-usage`); `OD_MAX_LOAD`, the load average above which a browser run waits, for
+  `OD_LOAD_WAIT_S` seconds at most (six hours; then what was measured is saved and the exit status is 4);
+  `PSI_REPEAT_PAUSE_S`, the pause before PageSpeed is asked again after a cached answer. The flags are published
+  with the figures: no secrets in them.
 - In the page: every `/v/<engine>` page has **Re-measure now**, which reads JS heap, bytes and files loaded again with
   open-docs' own `lib/metrics.ts`, as the page is at that moment (nothing is stored).
 

@@ -58,7 +58,7 @@ const releaseAfterTimeout = (err: unknown, leave: (() => void) | undefined) => {
   if (!leave || !(err instanceof TookTooLong) || !err.running) return leave;
   void err.running.then(leave, leave);
   return undefined;
-};;
+};
 /** The answer to a render that got no turn, or held one too long: 503, to be tried again; never cached. */
 const busyAnswer = (err: unknown): Response | null =>
   err instanceof Busy
