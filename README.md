@@ -611,22 +611,22 @@ Measured 2026-12-21: Google Chrome 159.0.8154.59 (installed, headed) via Playwri
 **Server routes (`/r/`) with plain HTTP, rich sample** ([`results/server.json`](results/server.json))
 
 <!-- server:start -->
-Measured 2026-11-21: curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 5 runs, median; from Darwin arm64; machine load (1-minute average) median 6.8, highest 7.0, on 12 cores. Document: showcase.docx (47,871 B).
+Measured 2026-12-30: curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 5 runs, median; from Darwin arm64; machine load (1-minute average) median 3.0, highest 4.1, on 18 cores. Document: showcase.docx (47,871 B).
 
-| Engine (`/r/`) | First request | of which init · render | Warm (median) | of which render | Each warm request | Sent |
-| --- | ---: | ---: | ---: | ---: | --- | ---: |
-| Docxodus (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.73 s | 189 ms · 890 ms | 471 ms | 282 ms | 1.13 s, 494 ms, 443 ms, 463 ms, 479 ms (1 reached a process that had not loaded the engine: not in the median) | 61 KB |
-| folio (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.33 s | 347 ms · 332 ms | 399 ms | 212 ms | 1.31 s, 441 ms, 375 ms, 356 ms, 423 ms (1 reached a process that had not loaded the engine: not in the median) | 204 KB |
-| docx-editor.dev (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.25 s | 119 ms · 866 ms | 710 ms | 503 ms | 739 ms, 1.25 s, 718 ms, 683 ms, 702 ms (1 reached a process that had not loaded the engine: not in the median) | 238 KB |
-| Plate (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 718 ms | 135 ms · 212 ms | 306 ms | 146 ms | 1.10 s, 361 ms, 271 ms, 313 ms, 300 ms (1 reached a process that had not loaded the engine: not in the median) | 32 KB |
-| docen (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 660 ms | 343 ms · 126 ms | 193 ms | 39 ms | 728 ms, 195 ms, 191 ms, 183 ms, 263 ms (1 reached a process that had not loaded the engine: not in the median) | 43 KB |
-| WordCraft (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 476 ms | 187 ms · 126 ms | 221 ms | 23 ms | 171 ms, 191 ms, 375 ms, 221 ms, 256 ms | 3 KB + a page image per page viewed |
-| SuperDoc (measured 2026-11-17: from Darwin arm64; machine load (1-minute average) median 5.8, highest 6.1, on 12 cores) | 1.39 s | 516 ms · 619 ms | 604 ms | 436 ms | 651 ms, 568 ms, 598 ms, 604 ms, 687 ms | 7 KB |
-| OpenDoc | 934 ms | 179 ms · 151 ms | 220 ms | 24 ms | 257 ms, 210 ms, 389 ms, 220 ms, 202 ms | 3 KB + a page image per page viewed |
-| BetterOffice | 914 ms | 319 ms · 446 ms | 279 ms | 85 ms | 368 ms, 261 ms, 230 ms, 318 ms, 297 ms (1 reached a process that had not loaded the engine: not in the median) | 2 KB + a page image per page viewed |
-| office-open (measured 2026-11-21: a MacBook Pro (Apple M4 Pro, 12 cores, 24 GB, with its graphics card); machine load (1-minute average) median 3.2, highest 3.2, on 12 cores) | 425 ms | 127 ms · 154 ms | 257 ms | 66 ms | 300 ms, 283 ms, 237 ms, 254 ms, 257 ms | 9 KB |
-| Fidus Writer (measured 2026-11-21: a MacBook Pro (Apple M4 Pro, 12 cores, 24 GB, with its graphics card); machine load (1-minute average) median 3.2, highest 3.2, on 12 cores) | 608 ms | 301 ms · 114 ms | 260 ms | 70 ms | 270 ms, 260 ms, 298 ms, 202 ms, 247 ms | 28 KB |
-| docs.plus (measured 2026-11-21: a MacBook Pro (Apple M4 Pro, 12 cores, 24 GB, with its graphics card); machine load (1-minute average) median 3.2, highest 3.2, on 12 cores) | 593 ms | 43 ms · 313 ms | 268 ms | 75 ms | 243 ms, 270 ms, 268 ms, 273 ms, 229 ms | 16 KB |
+| Engine (`/r/`) | First request | Warm (median) | Each warm request | Sent |
+| --- | ---: | ---: | --- | ---: |
+| Docxodus | 2.62 s | 1.38 s | 1.38 s, 1.64 s, 877 ms, 3.20 s, 556 ms | 61 KB |
+| folio | 1.55 s | 467 ms | 1.66 s, 467 ms, 455 ms, 1.32 s, 427 ms | 204 KB |
+| docx-editor.dev | 1.67 s | 1.03 s | 1.36 s, 951 ms, 2.82 s, 1.03 s, 873 ms | 238 KB |
+| Plate | 1.12 s | 731 ms | 731 ms, 341 ms, 1.02 s, 594 ms, 793 ms | 32 KB |
+| docen | 1.23 s | 480 ms | 1.51 s, 480 ms, 875 ms, 237 ms, 441 ms | 43 KB |
+| WordCraft | 598 ms | 452 ms | 556 ms, 668 ms, 285 ms, 452 ms, 228 ms | 3 KB + a page image per page viewed |
+| SuperDoc | 1.95 s | 1.48 s | 1.48 s, 1.73 s, 820 ms, 1.91 s, 1.03 s | 7 KB |
+| OpenDoc | 1.05 s | 315 ms | 242 ms, 460 ms, 315 ms, 291 ms, 837 ms | 3 KB + a page image per page viewed |
+| BetterOffice | 867 ms | 846 ms | 995 ms, 386 ms, 1.27 s, 429 ms, 846 ms | 2 KB + a page image per page viewed |
+| office-open | 665 ms | 474 ms | 620 ms, 620 ms, 439 ms, 474 ms, 380 ms | 9 KB |
+| Fidus Writer | 513 ms | 647 ms | 808 ms, 710 ms, 316 ms, 647 ms, 400 ms | 28 KB |
+| docs.plus | 778 ms | 553 ms | 816 ms, 539 ms, 553 ms, 351 ms, 662 ms | 17 KB |
 <!-- server:end -->
 
 How each is measured:
