@@ -54,7 +54,7 @@
     "@types/node": "^26.6.12",
     "docxodus": "15.1.0",
     "esbuild": "^0.28.2",
-    "fflate": "0.8.3",
+    "fflate": "0.8.4",
     "jszip": "3.10.1",
     "linkedom": "0.18.12",
     "linkedom-0.18.13": "npm:linkedom@0.18.13",
