@@ -30,7 +30,7 @@
     "@docs.plus/extension-inline-code": "2.2.0",
     "@docx-editor.dev/core": "2.35.0",
     "@docx-editor.dev/fonts": "2.35.0",
-    "@fiduswriter/document": "0.3.40",
+    "@fiduswriter/document": "0.3.47",
     "@office-open/docx": "0.15.3",
     "@platejs/basic-nodes": "53.0.0",
     "@platejs/basic-styles": "53.0.0",
