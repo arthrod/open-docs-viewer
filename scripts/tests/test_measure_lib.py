@@ -227,6 +227,12 @@ def test_a_first_request_that_found_the_engine_loaded_is_not_called_cold_and_fai
     assert bad["error"] == "no answer within 180 s"
 
 
+def test_a_route_that_reports_no_init_time_is_called_neither_cold_nor_warm():
+    run = {"code": 200, "totalMs": 500, "bytes": 1}
+    row = lib.first_warm_entry(run, [run, run])
+    assert (row["firstCold"], row["firstInitMs"], row["warmRenderMs"], row["warmMs"]) == (None, None, None, 500)
+
+
 def test_the_heading_names_the_chrome_version_the_runs_recorded():
     assert lib.chrome_note([{"chrome": "Chrome/157.0.8103.79"}, {"chrome": "Chrome/157.0.8103.79"}, {"engine": "x"}]) == "Google Chrome 157.0.8103.79"
     assert lib.chrome_note([{"chrome": "Chrome/157.0.1.2"}, {"chrome": "Chrome/158.0.0.1"}]) == "Google Chrome 157.0.1.2 and 158.0.0.1"

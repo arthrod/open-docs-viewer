@@ -634,15 +634,14 @@ How each is measured:
 
 - Server routes: `python3 scripts/measure_server.py all 5 --first-warm results/server.json`, run straight after a
   deploy (plain `curl`, a new connection and a never-seen `?n=` per request, `Server-Timing` parsed). The numbers
-  on `/` are the first request to each engine after that deploy, then the median of the 5 warm requests. A route
-  whose first request reports no init time had already been asked: it is marked as not a first request. This one is
+  on `/` are the first request to each engine after that deploy, then the median of the 5 warm requests. Requests
+  start at least 2.2 s apart, because the site takes 30 renders a minute from one address. This one is
   run by hand from the machine that deployed (no workflow can be "straight after a deploy"), and every total includes
   DNS, TLS and connecting, because each request is a new `curl`. The first-request column is ONE request per engine
-  per deploy, not a median: six deploys on 2026-11-16 and 17 gave Docxodus 3.07 s, 1.47 s, 2.23 s, 1.84 s, 2.78 s and 1.73 s
-  (`git log -p results/server.json`). These figures were taken on Val Town, where the site ran until December 2026 and which ran more than one copy of it, so a "warm" request
-  sometimes lands on a copy that has not loaded the engine yet (its `init` is then 100 ms or more, not 0 to 2):
-  such a request is listed with the others, counted in its row, and left out of the warm medians; every request
-  is in the raw file, except those of the rows dated 2026-11-21 (see above).
+  per deploy, not a median, and moves from one deploy to the next (`git log -p results/server.json`). Cloudflare runs
+  each engine in as many Workers as it needs, so a "warm" request sometimes lands on one that has not loaded the engine
+  yet. A Worker's clock stands still while its code runs, so a route cannot say so, or how its time divides into init
+  and render: such a request is in the median with the others. The figures up to 2026-11-21 are from Val Town, which could.
 - What a server route costs the browser: `uv run --with playwright python -I scripts/measure_server_client.py all showcase,redline,lorem-500 3 --out results/server-client.json`
   opens each `/r/` route in the installed Chrome (fresh profile per run) and records the load event, first paint,
   JS heap, renderer memory, DOM nodes and bytes. The landing page shows them under the server tables.

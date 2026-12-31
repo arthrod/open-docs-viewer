@@ -623,7 +623,8 @@ def first_warm_entry(first: dict, warm: list[dict]) -> dict:
 
     `firstCold` is False when the first request found the engine already
     loaded (its init time is 0): then it was not a first request, and the
-    figure is a warm one that must not be read as a cold start.
+    figure is a warm one that must not be read as a cold start. It is None
+    when the route reports no init time (Cloudflare's Workers cannot): not known.
     `warmColdRuns` counts the warm requests left out of the warm medians.
     """
     ok = [x for x in warm if x["code"] == 200]
@@ -642,7 +643,7 @@ def first_warm_entry(first: dict, warm: list[dict]) -> dict:
         "firstMs": first["totalMs"] if good else None,
         "firstInitMs": round(first["init"]) if good and first.get("init") is not None else None,
         "firstRenderMs": round(first["render"]) if good and first.get("render") is not None else None,
-        "firstCold": bool(good and (first.get("init") or 0) >= COLD_INIT_MS),
+        "firstCold": None if good and first.get("init") is None else bool(good and first["init"] >= COLD_INIT_MS),
         "warmMs": med("totalMs"),
         "warmRenderMs": med("render"),
         "bytes": med("bytes", ok),

@@ -1,15 +1,16 @@
-"""Measure /r/<engine> on the viewer val with plain HTTP: total time, bytes, Server-Timing.
+"""Measure /r/<engine> on the viewers site with plain HTTP: total time, bytes, Server-Timing.
 
     python3 scripts/measure_server.py docxodus,folio,eigenpal,plate,docen,wordcraft,superdoc,opendoc,betteroffice 5
     python3 scripts/measure_server.py all 5 --doc lorem-500 --samples results/samples.json
     python3 scripts/measure_server.py all 5 --first-warm results/server.json     (right after a deploy)
 
 --first-warm PATH writes the landing's "Server render" table: the first request
-to each route (run this straight after a deploy, before anything else asks: a
-route whose first request reports init 0 was already loaded, and is marked so),
+to each route (run this straight after a deploy of the renderers, before anything else
+asks: in Cloudflare's Workers the clock stands still while code runs, so a
+route cannot say whether, or for how long, it was loading its engine),
 then RUNS warm requests, their median.
 
---doc showcase|redline|lorem-500 picks the document (default: the val's own
+--doc showcase|redline|lorem-500 picks the document (default: the site's own
 default, the rich sample). With --samples PATH the medians go into that file
 under samples.<doc>.server (server/samples.ts `SampleResults`). A run that
 fails keeps its HTTP status and the first line of the body; a run that never
@@ -21,7 +22,7 @@ recorded as code 0.
 the images are separate requests, made as each page nears the viewport;
 scripts/measure_server_client.py counts what a browser fetches at load.
 """
-import datetime, json, os, platform, random, re, subprocess, sys, tempfile
+import datetime, json, os, platform, random, re, subprocess, sys, tempfile, time
 
 # These scripts are run with `python -I`, which leaves the script's folder off the import path.
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -40,9 +41,15 @@ DOCUMENTS = {
     "lorem-500": "lorem-500.docx (467,814 B): 500 pages in Microsoft Word",
 }
 LIMIT_S = 180
+# The site takes 30 renders a minute from one address: a request starts this long after the one before it.
+PACE_S = 2.2
+last_start = -PACE_S
 
 
 def hit(e):
+    global last_start
+    time.sleep(max(0.0, last_start + PACE_S - time.monotonic()))
+    last_start = time.monotonic()
     n = f"{random.getrandbits(40):x}"
     load = machine_load()
     url = f"{BASE}{e}?n={n}" if not DOC else f"{BASE}{e}?src={FIXTURES}/{DOC}.docx%3Fn%3D{n}"
@@ -70,7 +77,7 @@ def hit(e):
 FIRST = {}
 if ARGS.first_warm:
     if DOC:
-        sys.exit("--first-warm measures the val's default document: leave --doc out")
+        sys.exit("--first-warm measures the site's default document: leave --doc out")
     for e in ENGINES:
         FIRST[e] = hit(e)
         print("first", e, json.dumps(FIRST[e]), file=sys.stderr, flush=True)

@@ -112,9 +112,12 @@ def browser_block(data: dict) -> str:
 
 def server_block(data: dict) -> str:
     """The /r/ routes with plain HTTP: the first request after a deploy, then the warm ones (results/server.json)."""
-    out = [said(data, f" Document: {data.get('document', '')}." if data.get("document") else ""), "",
-           "| Engine (`/r/`) | First request | of which init · render | Warm (median) | of which render | Each warm request | Sent |",
-           "| --- | ---: | ---: | ---: | ---: | --- | ---: |"]
+    # A Worker cannot time its own code, so rows measured on Cloudflare have no init or render times: no columns for them then.
+    timed = any(r.get(k) is not None for r in data["engines"].values() for k in ("firstInitMs", "firstRenderMs", "warmRenderMs"))
+    out = [said(data, f" Document: {data.get('document', '')}." if data.get("document") else ""), ""]
+    out += (["| Engine (`/r/`) | First request | of which init · render | Warm (median) | of which render | Each warm request | Sent |",
+             "| --- | ---: | ---: | ---: | ---: | --- | ---: |"] if timed else
+            ["| Engine (`/r/`) | First request | Warm (median) | Each warm request | Sent |", "| --- | ---: | ---: | --- | ---: |"])
     for e in SERVER:
         r = data["engines"].get(e)
         if not r:
@@ -124,8 +127,9 @@ def server_block(data: dict) -> str:
         sent = mb(r.get("bytes")) + (" + a page image per page viewed" if e in IMAGES else "")
         cold = r.get("warmColdRuns") or 0
         runs = (each(r.get("warmRuns")) if r.get("warmRuns") else "n/a") + (f" ({cold} reached a process that had not loaded the engine: not in the median)" if cold else "")
-        out.append(f"| {dated(NAMES[e], r, data)}{note} | {first} | {ms(r.get('firstInitMs'))} · {ms(r.get('firstRenderMs'))} | {ms(r.get('warmMs'))} | "
-                   f"{ms(r.get('warmRenderMs'))} | {runs} | {sent} |")
+        split = f" {ms(r.get('firstInitMs'))} · {ms(r.get('firstRenderMs'))} |" if timed else ""
+        render = f" {ms(r.get('warmRenderMs'))} |" if timed else ""
+        out.append(f"| {dated(NAMES[e], r, data)}{note} | {first} |{split} {ms(r.get('warmMs'))} |{render} {runs} | {sent} |")
     return "\n".join(out)
 
 
@@ -145,7 +149,7 @@ def server_cell(e: str, x: dict | None) -> str:
     what = "laying out" if e in IMAGES else "rendering"
     sent = mb(x.get("bytes")) + (" + a page image per page viewed" if e in IMAGES else "")
     failed = sum(1 for t in x.get("runs") or [] if t is None)
-    return (f"{ms(x['totalMs'])} ({ms(x.get('renderMs'))} {what}), {sent}" + (f", {x['pages']} pages" if x.get("pages") else "")
+    return (f"{ms(x['totalMs'])}" + (f" ({ms(x['renderMs'])} {what})" if x.get("renderMs") is not None else "") + f", {sent}" + (f", {x['pages']} pages" if x.get("pages") else "")
             + (f"; {failed} of {len(x['runs'])} runs failed: {cell(x.get('error', ''))}" if failed else ""))
 
 
