@@ -125,12 +125,13 @@ app.get("/r/*", async (c) => {
       return new Response(page.body, { headers });
     }
   }
-  // The page images of a render already made are not counted.
+  // A page image is counted by the renderer, and only when it has to lay the document out again (server/render-routes.ts).
+  const visitor = c.req.header("cf-connecting-ip") ?? "unknown";
   if (!c.req.path.endsWith("/page")) {
-    const { success } = await c.env.RENDER_RATE_LIMITER.limit({ key: c.req.header("cf-connecting-ip") ?? "unknown" });
+    const { success } = await c.env.RENDER_RATE_LIMITER.limit({ key: visitor });
     if (!success) return c.text("too many renders from your address: try again in a minute", 429, { "retry-after": "60", "cache-control": "no-store" });
   }
-  return askRenderer(renderer, c.req.url);
+  return askRenderer(renderer, c.req.url, visitor);
 });
 
 app.get("/p/*", async (c) => {
@@ -138,9 +139,9 @@ app.get("/p/*", async (c) => {
   return (await kept(c, path, () => preparedImage(c.env.RENDERS, path))) ?? c.text("not found", 404, { "cache-control": "no-store" });
 });
 
-app.get("/results.json", async (c) => c.json(await currentResults()));
+app.get("/results.json", async (c) => c.json(await currentResults((p) => c.executionCtx.waitUntil(p))));
 
-app.get("/", async (c) => c.html(landingPage(ENGINES, await currentResults(), DEFAULT_SRC)));
+app.get("/", async (c) => c.html(landingPage(ENGINES, await currentResults((p) => c.executionCtx.waitUntil(p)), DEFAULT_SRC)));
 
 /** The landing's form without its script (`action="/go"`): to the engine's page, or back to the landing. */
 app.get("/go", (c) => c.redirect(goTarget(c.req.query("engine"), c.req.query("src"), ENGINES) ?? "/", 303));

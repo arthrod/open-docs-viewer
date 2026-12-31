@@ -659,3 +659,9 @@ def chrome_note(raw: list[dict]) -> str:
     """The browser the runs were made in, with its version when the runs recorded it."""
     versions = sorted({str(r["chrome"]).replace("HeadlessChrome/", "headless ").replace("Chrome/", "") for r in raw if r.get("chrome")})
     return "Google Chrome " + " and ".join(versions) if versions else "Google Chrome"
+
+
+def live_address(base: str, page_path: str, query: str) -> str:
+    """The page to analyse. A server render is asked for live: the samples are otherwise answered from renders made in advance."""
+    asked = "&".join(q for q in (query, "live=1" if page_path.startswith("r/") else "") if q)
+    return f"{base}/{page_path}" + (f"?{asked}" if asked else "")

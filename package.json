@@ -7,12 +7,13 @@
     "build": "node scripts/build.ts",
     "dev": "wrangler dev",
     "types": "wrangler types",
-    "registry": "curl -fsS https://editors.benchmarks.law/api/registry.json | python3 -m json.tool --no-ensure-ascii > server/registry.json",
+    "registry": "(curl -fsS https://editors.benchmarks.law/api/registry.json | python3 -m json.tool --no-ensure-ascii > server/registry.json.new && mv server/registry.json.new server/registry.json) || (rm -f server/registry.json.new; exit 1)",
     "typecheck": "tsc --noEmit",
     "deploy": "pnpm run typecheck && wrangler deploy",
     "build:renderers": "node scripts/build-renderers.ts",
     "prerender": "deno run -A scripts/prerender.ts",
     "publish:prerendered": "node scripts/publish-prerendered.ts",
+    "check:renderers": "pnpm run build:renderers && for d in dist-renderers/*/; do wrangler deploy --dry-run -c \"$d/wrangler.json\" || exit 1; done",
     "deploy:renderers": "pnpm run build:renderers && for d in dist-renderers/*/; do wrangler deploy -c \"$d/wrangler.json\" || exit 1; done"
   },
   "dependencies": {

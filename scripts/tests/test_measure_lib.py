@@ -630,3 +630,16 @@ def test_a_run_without_a_heap_reading_does_not_hide_the_uncollected_one():
 
 def test_a_page_named_twice_is_analysed_once_per_round():
     assert lib.page_list("e/plate,e/folio,e/plate, ,e/folio") == ["e/plate", "e/folio"]
+
+
+@pytest.mark.parametrize(
+    ("page", "query", "asked"),
+    [
+        ("r/folio", "", "https://x.test/r/folio?live=1"),
+        ("r/folio", "src=a", "https://x.test/r/folio?src=a&live=1"),
+        ("v/folio", "", "https://x.test/v/folio"),
+        ("v/folio", "src=a", "https://x.test/v/folio?src=a"),
+    ],
+)
+def test_a_server_render_is_analysed_live_and_a_browser_page_as_it_is(page, query, asked):
+    assert lib.live_address("https://x.test", page, query) == asked

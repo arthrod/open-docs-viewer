@@ -28,7 +28,7 @@ from playwright.async_api import async_playwright
 
 # These scripts are run with `python -I`, which leaves the script's folder off the import path.
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
-from measure_lib import chrome_args, merge_pagespeed, page_entry, page_list, pagespeed_args, remember_analyses, repeated_analysis, still_repeated, summarize, psi_refusal, with_kept
+from measure_lib import chrome_args, live_address, merge_pagespeed, page_entry, page_list, pagespeed_args, remember_analyses, repeated_analysis, still_repeated, summarize, psi_refusal, with_kept
 
 # Parsed before any browser starts.
 ARGS = pagespeed_args(sys.argv[1:])
@@ -73,12 +73,6 @@ def reports(text: str) -> list[dict]:
     return found
 
 
-def address(page_path: str) -> str:
-    """The page to analyse. A server render is asked for live: the samples are otherwise answered from renders made in advance."""
-    query = "&".join(q for q in (QUERY, "live=1" if page_path.startswith("r/") else "") if q)
-    return f"{BASE}/{page_path}" + (f"?{query}" if query else "")
-
-
 async def one(browser, page_path: str) -> dict:
     out: dict = {"page": page_path}
     got: dict[str, dict] = {}
@@ -99,7 +93,7 @@ async def one(browser, page_path: str) -> dict:
         ctx = await browser.new_context(viewport={"width": 1300, "height": 900}, locale="en-US")
         page = await ctx.new_page()
         page.on("response", lambda r: asyncio.ensure_future(body(r)))
-        await page.goto("https://pagespeed.web.dev/analysis?url=" + urllib.parse.quote(address(page_path), safe=""), timeout=60000)
+        await page.goto("https://pagespeed.web.dev/analysis?url=" + urllib.parse.quote(live_address(BASE, page_path, QUERY), safe=""), timeout=60000)
         refused = seen = None
         for i in range(LIMIT_S):
             await page.wait_for_timeout(1000)

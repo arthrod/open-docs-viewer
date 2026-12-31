@@ -1,3 +1,4 @@
+import { engineLock } from "../scripts/engine-lock.ts";
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import { createHash } from "node:crypto";
 import { fetchDocx } from "./fetch-docx.ts";
@@ -56,7 +57,7 @@ Deno.test("a page made in advance says so and links to a live render", () => {
 
 Deno.test("the prepared set was made from today's samples and today's engine versions (else: pnpm run prerender)", async () => {
   const sha = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
-  assertEquals(PREPARED.lock, sha(await Deno.readFile("deno.lock")), "deno.lock changed since");
+  assertEquals(PREPARED.lock, engineLock(), "an engine's package changed since");
   for (const s of SAMPLES) {
     const got = await fetchDocx(new URL(sampleUrl(s)));
     assertEquals(PREPARED.docs[s.id].sha256, sha(got as Uint8Array), `${s.file} changed since`);

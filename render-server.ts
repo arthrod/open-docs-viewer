@@ -1,6 +1,6 @@
 /**
  * The server renders (`/r/<engine>`) as one Deno program: what the tests run, and a way to run them all locally
- * (`deno run -A render-server.ts`). In production each engine is a Worker of its own (renderers/).
+ * (`deno run -A render-server.ts`). In production each engine is a Worker of its own (scripts/build-renderers.ts).
  *
  *   GET /r/<engine>?src=<url>   docxodus, folio, eigenpal, plate, docen, wordcraft, superdoc,
  *                               opendoc, betteroffice, office-open, fidus-writer, docs-plus

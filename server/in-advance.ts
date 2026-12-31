@@ -21,7 +21,7 @@ export interface PreparedManifest {
   build: string;
   renderedAt: string;
   environment: string;
-  /** SHA-256 of deno.lock: which engine versions made it. */
+  /** Which engine versions made it (scripts/engine-lock.ts). */
   lock: string;
   docs: Record<string, { sha256: string; engines: Record<string, Prepared>; failed: Record<string, string> }>;
 }

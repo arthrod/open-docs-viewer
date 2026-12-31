@@ -2,7 +2,7 @@
  "build": "e320e6c739de",
  "renderedAt": "2026-12-27",
  "environment": "Deno 2.9.10 in Docker (Linux arm64) on an Apple silicon Mac; one render at a time, median of 3",
- "lock": "1a3888e8d3c84017fe8f91fa658df3f4d5c4e4ce705f0c2b4e00e7d80bbfa0a9",
+ "lock": "f2cd51405c66745b168041bcf6e5c27c8d23596759716a29d22dd8d4a55d3a4d",
  "docs": {
   "showcase": {
    "sha256": "10477024211901e4b8350e20471dd9fbd4c7c8c15b05b137bbf40299fc93ed5e",

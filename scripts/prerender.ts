@@ -15,6 +15,7 @@ import { fetchDocx } from "../server/fetch-docx.ts";
 import type { Prepared, PreparedManifest } from "../server/in-advance.ts";
 import { serverToggle } from "../server/navbar.ts";
 import { SAMPLES, sampleUrl } from "../server/samples.ts";
+import { engineLock } from "./engine-lock.ts";
 
 const OUT = "prerendered", WORK = `${OUT}/work`, RUNS = 3, LIMIT_MS = 180_000;
 const sha256 = (b: Uint8Array | string) => createHash("sha256").update(b).digest("hex");
@@ -54,10 +55,11 @@ if (mode === "--images") {
 
 /** This script again, as a process of its own. Null when it worked, else why not. */
 async function run(...args: string[]): Promise<string | null> {
-  const signal = AbortSignal.timeout(LIMIT_MS * (args[0] === "--images" ? 4 : 1));
+  const limitMs = LIMIT_MS * (args[0] === "--images" ? 4 : 1);
+  const signal = AbortSignal.timeout(limitMs);
   const { success, stderr } = await new Deno.Command(Deno.execPath(), { args: ["run", "-A", "scripts/prerender.ts", ...args], stdout: "null", stderr: "piped", signal }).output();
   if (success) return null;
-  if (signal.aborted) return `did not finish within ${LIMIT_MS / 1000} s`;
+  if (signal.aborted) return `did not finish within ${limitMs / 1000} s`;
   const said = new TextDecoder().decode(stderr).split("\n").map((l) => l.trim());
   return (said.find((l) => /error|memory/i.test(l)) ?? said.find(Boolean) ?? "stopped").replace(/\x1b\[[0-9;]*m/g, "").slice(0, 200);
 }
@@ -91,8 +93,15 @@ await Promise.all([0, 1, 2].map(async () => {
   }
 }));
 
-// The set is named by what is in it: every page and every image, in a fixed order.
+// The set is named by what is in it: every page as it is served (but for the name itself) and every image, in a fixed order.
 const renderedAt = new Date().toISOString().slice(0, 10);
+for (const [id, d] of Object.entries(docs)) {
+  const src = new URL(sampleUrl(SAMPLES.find((s) => s.id === id)!));
+  for (const e of Object.keys(d.engines)) {
+    const file = `${WORK}/${id}.${e}.html`;
+    await Deno.writeTextFile(file, serverToggle(await Deno.readTextFile(file), e, src, renderedAt));
+  }
+}
 const all = createHash("sha256").update(renderedAt);
 for (const [id, d] of Object.entries(docs)) {
   for (const e of Object.keys(d.engines)) {
@@ -113,7 +122,6 @@ for (const [id, d] of Object.entries(docs)) {
       if (html.includes("/page?")) throw new Error(`${id} ${e}: a page image's address was not rewritten`);
       await Deno.rename(`${WORK}/${id}/${e}`, `${OUT}/${build}/${id}/${e}`);
     }
-    html = serverToggle(html, e, new URL(sampleUrl(SAMPLES.find((s) => s.id === id)!)), renderedAt);
     d.engines[e].bytes = new TextEncoder().encode(html).length;
     await Deno.writeTextFile(`${OUT}/${build}/${id}/${e}.html`, html);
   }
@@ -122,7 +130,7 @@ const manifest: PreparedManifest = {
   build,
   renderedAt,
   environment: Deno.env.get("PRERENDER_WHERE") ?? `Deno ${Deno.version.deno}, ${Deno.build.os} ${Deno.build.arch}`,
-  lock: sha256(await Deno.readFile("deno.lock")),
+  lock: engineLock(),
   docs,
 };
 await Deno.writeTextFile("results/prerendered.json", JSON.stringify(manifest, null, 1) + "\n");

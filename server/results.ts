@@ -50,8 +50,8 @@ const RESULTS_TTL_MS = 5 * 60 * 1000;
 let cached: { at: number; results: Results } | undefined;
 let pending: Promise<Results> | undefined;
 
-/** The published results: GitHub's copy when it can be had and has the shape the page renders, else the bundled one. */
-export function currentResults(): Promise<Results> {
+/** The published results: GitHub's copy when it can be had and has the shape the page renders, else the bundled one. `keepAlive` holds a Worker open until a refresh ends. */
+export function currentResults(keepAlive?: (refresh: Promise<unknown>) => void): Promise<Results> {
   if (cached && Date.now() - cached.at < RESULTS_TTL_MS) return Promise.resolve(cached.results);
   // Requests that arrive together share one fetch, and none of them waits for it: the page is
   // answered with what is held (the last fetched file, or the bundled one, itself a real
@@ -59,6 +59,7 @@ export function currentResults(): Promise<Results> {
   // four seconds whenever GitHub was slow.
   pending ??= fetchResults().finally(() => (pending = undefined));
   pending.catch(() => {});
+  keepAlive?.(pending);
   return Promise.resolve(cached?.results ?? RESULTS);
 }
 

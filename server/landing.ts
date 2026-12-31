@@ -324,7 +324,7 @@ ${landingNavBar()}
   <h1>Every .docx renderer, the same document, the same harness.</h1>
   <p class="lede">${engines.length} engines, each on a page that takes one input: a public .docx URL; ${engines.length - engines.filter((e) => e.editable).length} of them in a <strong>view-only</strong> mode, and ${engines.filter((e) => e.editable).length} (${engines.filter((e) => e.editable).map((e) => esc(e.name)).join(", ")}) still editable, because they have none. Microsoft's and Google's
   viewers fetch it and render on their own servers (nothing of theirs renders in your browser: the page here is a frame); for the ${open.length} open-source engines and Apryse and Nutrient,
-  this val's Deno server fetches it and the browser renders it, in the engine's own read-only mode where it has one. Every page is
+  this site's server fetches it and the browser renders it, in the engine's own read-only mode where it has one. Every page is
   measured cold by the same script. The editable versions live at <a href="https://editors.benchmarks.law">open-docs</a>.</p>
   <form class="odv-form" action="/go" method="get" onsubmit="event.preventDefault(); const f=new FormData(this); location.href='/v/'+f.get('engine')+'?src='+encodeURIComponent(f.get('src'));">
     <div class="fld"><label for="odv-src">Public .docx URL</label><input id="odv-src" name="src" type="url" required value="${esc(defaultSrc)}" /></div>
@@ -334,7 +334,7 @@ ${landingNavBar()}
   <p class="odv-samples"><span>Samples</span>${
     SAMPLES.map((s) => `<button type="button" class="btn btn-ghost" data-src="${esc(sampleUrl(s))}" title="${esc(s.note)}" onclick="document.getElementById('odv-src').value=this.dataset.src">${esc(s.label)}</button>`).join("")
   }</p>
-  <p class="fine">The URL goes to the engine you pick: to Microsoft or Google for theirs, to this val's server otherwise. Use only documents you are happy to publish.</p>
+  <p class="fine">The URL goes to the engine you pick: to Microsoft or Google for theirs, to this site's server otherwise. Use only documents you are happy to publish.</p>
 </header>
 
 ${stats}
