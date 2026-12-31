@@ -24,10 +24,10 @@ import * as M from "npm:@platejs/media@53.1.4";
 import { strFromU8, unzipSync } from "npm:fflate@0.8.3";
 import { parseHTML } from "npm:linkedom@0.18.12";
 // Shared with the open-docs browser adapter (tested there), pinned to one version.
-import { imageNode, type Picture, pictureLayout } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/pictures.ts";
-import { safeUrl } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/safe-url.ts";
+import { imageNode, type Picture, pictureLayout } from "https://raw.githubusercontent.com/arthrod/open-docs/d6b0cdede6e345de70a154dc2c244db7ea398ed1/editors/plate/pictures.ts";
+import { safeUrl } from "https://raw.githubusercontent.com/arthrod/open-docs/d6b0cdede6e345de70a154dc2c244db7ea398ed1/editors/plate/safe-url.ts";
 // Tracked changes as underline / strikethrough before mammoth sees them, as the editor adapter does.
-import { revisionsAsFormatting } from "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/lib/revisions.ts";
+import { revisionsAsFormatting } from "https://raw.githubusercontent.com/arthrod/open-docs/d6b0cdede6e345de70a154dc2c244db7ea398ed1/lib/revisions.ts";
 export { safeUrl };
 
 // deno-lint-ignore no-explicit-any

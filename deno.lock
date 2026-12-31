@@ -3001,6 +3001,8 @@
     "https://esm.sh/dingbat-to-unicode@^1.0.1?target=es2022": "f3a9bb5d4f295a6b9a7262bb2297494ffd9fc5c56e2f8c8d956ac9b0f4c06409",
     "https://esm.sh/fflate@0.8.2/es2022/fflate.mjs": "84afaa7491d754b566dd8608dcc784e7fdd4f0342e2c5b0bd1442e77782ec1a2",
     "https://esm.sh/fflate@0.8.2?target=es2022": "c127de9122b64d0866c6988baf5d7b21d6a1aca3989e8828f9c7f27029081b0c",
+    "https://esm.sh/fflate@0.8.3/es2022/fflate.mjs": "330a814a526278d122d2497fc00eac493507e5bb1050c539ead601c250538e00",
+    "https://esm.sh/fflate@0.8.3?target=es2022": "b9df0eeb1aa00da57244381e3221d27becadf3927004ff4a5acdc6485e5a263a",
     "https://esm.sh/jszip@3.10.2/es2022/jszip.mjs": "4ec3769d335495eb37e6b11ddae43f80c95ca47e12c6ba346e91a566fa232c13",
     "https://esm.sh/jszip@^3.7.1?target=es2022": "98d1cd45bbc67d5f8c66e1f30d157087057cf2f073214eb1d88a62f77acb9a1f",
     "https://esm.sh/lop@0.4.2/es2022/lop.mjs": "481dc41a8a5f1492c1ca836596ce58283a9c2276d5d0d20fefce14eff29e753d",
@@ -3020,7 +3022,10 @@
     "https://esm.sh/xmlbuilder@^10.0.0?target=es2022": "e6c7bda48cd2746e2813333f0a355f6ea0679ac0fbcad4176523cc31260a0ae0",
     "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/pictures.ts": "c8ad13eda462bbe3b5fa70832309ed5637e679f3451523441e0e2f23e8f4acb4",
     "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/editors/plate/safe-url.ts": "6785f09e818eb7cd32011d6f958e55fac1fd8cb80eeebaffbd1dc3c3b37caa3f",
-    "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/lib/revisions.ts": "a6b21c1b24c43e0d039399d132c8476e43c6c27623c95697fbb73663c91427d5"
+    "https://raw.githubusercontent.com/arthrod/open-docs/851f05ff9ac6206e2e81bc0a1ea91eca1193bf16/lib/revisions.ts": "a6b21c1b24c43e0d039399d132c8476e43c6c27623c95697fbb73663c91427d5",
+    "https://raw.githubusercontent.com/arthrod/open-docs/d6b0cdede6e345de70a154dc2c244db7ea398ed1/editors/plate/pictures.ts": "c8ad13eda462bbe3b5fa70832309ed5637e679f3451523441e0e2f23e8f4acb4",
+    "https://raw.githubusercontent.com/arthrod/open-docs/d6b0cdede6e345de70a154dc2c244db7ea398ed1/editors/plate/safe-url.ts": "6785f09e818eb7cd32011d6f958e55fac1fd8cb80eeebaffbd1dc3c3b37caa3f",
+    "https://raw.githubusercontent.com/arthrod/open-docs/d6b0cdede6e345de70a154dc2c244db7ea398ed1/lib/revisions.ts": "a3883cbb11aa87e533fa426bb7e4404aa226896fa71bad2581c0230ecc764ca6"
   },
   "workspace": {
     "packageJson": {
