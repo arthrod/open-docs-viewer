@@ -6,7 +6,7 @@
  *   GET /v/<engine>?src=<url>   view-only page for one engine
  *   GET /api/doc?src=<url>      this server fetches the document (the way
  *                               Microsoft's and Google's servers fetch theirs)
- *   GET /r/<engine>?src=<url>   server-rendered, in a Container (render-server.ts)
+ *   GET /r/<engine>?src=<url>   server-rendered, in that engine's own Worker (server/render-routes.ts)
  *   GET /results.json           the measurements shown on /
  *
  * Apples to apples: Microsoft's and Google's viewers fetch a public URL on
@@ -19,9 +19,9 @@
  * Worker (a service binding), and the browser loads each adapter straight from
  * editors.benchmarks.law (served with CORS). /client/* is static (scripts/build.ts).
  */
-import { Container, getContainer } from "@cloudflare/containers";
+import { Container } from "@cloudflare/containers";
 import { Hono } from "hono";
-import { askAgain } from "./container-retry.ts";
+import { askRenderer, type Renderer } from "./renderers.ts";
 import { absolutize } from "./server/absolutize.ts";
 import { ENGINES, OPEN_DOCS } from "./server/engines.ts";
 import { DEFAULT_SRC, fetchDocx } from "./server/fetch-docx.ts";
@@ -32,22 +32,30 @@ import { passedThrough, passThroughHeaders, passThroughUrl, VENDOR_ROOT } from "
 import { viewPage } from "./server/render.ts";
 import { currentResults } from "./server/results.ts";
 
-/** One container of renderers. It sleeps when nobody has asked for a render for a while. */
+/**
+ * Not used any more: the renders moved to Workers of their own (scripts/build-renderers.ts). Kept, with
+ * its entries in wrangler.jsonc, so that going back is one deploy; it costs nothing while it sleeps.
+ */
 export class Renderers extends Container {
   override defaultPort = 8080;
   override sleepAfter = "5m";
 }
 
-/** How many of them may run; `max_instances` in wrangler.jsonc is the same number. */
-const RENDERER_COUNT = 3;
-
-/** The container for an engine and a document: always the same one, because it holds that layout for the page images. */
-export function rendererFor(engine: string, src: string): string {
-  const key = `${engine} ${src}`;
-  let hash = 0;
-  for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-  return `renderers-${hash % RENDERER_COUNT}`;
-}
+/** The Worker each engine's server render runs in. */
+const renderers = (env: Env): Record<string, Renderer> => ({
+  docxodus: env.RENDER_DOCXODUS,
+  folio: env.RENDER_FOLIO,
+  wordcraft: env.RENDER_WORDCRAFT,
+  opendoc: env.RENDER_OPENDOC,
+  betteroffice: env.RENDER_BETTEROFFICE,
+  docen: env.RENDER_DOCEN,
+  "office-open": env.RENDER_OFFICE_OPEN,
+  "fidus-writer": env.RENDER_FIDUS_WRITER,
+  "docs-plus": env.RENDER_DOCS_PLUS,
+  superdoc: env.RENDER_SUPERDOC,
+  eigenpal: env.RENDER_EIGENPAL,
+  plate: env.RENDER_PLATE,
+});
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -77,6 +85,10 @@ app.get("/v/:slug", async (c) => {
 });
 
 app.get("/r/*", async (c) => {
+  const all = renderers(c.env), slug = c.req.path.split("/")[2];
+  // An own key only: "constructor" and the like are on every object and are not engines.
+  const renderer = Object.hasOwn(all, slug) ? all[slug] : undefined;
+  if (!renderer) return c.text("no server renderer for that engine", 404);
   const src = publicUrl(c.req.query("src") ?? DEFAULT_SRC);
   if (!src) return c.text("src must be a public https URL", 400);
   // The page images of a render already made are not counted.
@@ -84,8 +96,7 @@ app.get("/r/*", async (c) => {
     const { success } = await c.env.RENDER_RATE_LIMITER.limit({ key: c.req.header("cf-connecting-ip") ?? "unknown" });
     if (!success) return c.text("too many renders from your address: try again in a minute", 429, { "retry-after": "60", "cache-control": "no-store" });
   }
-  const renderer = getContainer(c.env.RENDERERS, rendererFor(c.req.path.split("/")[2], src.href));
-  return askAgain(() => renderer.fetch(new Request(c.req.url)));
+  return askRenderer(renderer, c.req.url);
 });
 
 app.get("/results.json", async (c) => c.json(await currentResults()));

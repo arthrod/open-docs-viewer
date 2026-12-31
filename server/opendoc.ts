@@ -26,6 +26,7 @@
  * second time with it, through the package's own font hook.
  */
 import { openDocument } from "npm:@casualoffice/opendoc-viewer@0.1.0-alpha.1";
+import { bundled } from "./bundled.ts";
 import { type LaidDocument, pageImages, sha256 } from "./page-images.ts";
 
 const VERSION = "0.1.0-alpha.1";
@@ -65,8 +66,12 @@ function family(name: string): Promise<Uint8Array<ArrayBuffer>[]> {
   return got;
 }
 
-let wasm: ArrayBuffer | undefined;
+let wasm: ArrayBuffer | WebAssembly.Module | undefined;
 async function load() {
+  if (bundled.opendoc) {
+    wasm = bundled.opendoc;
+    return void (await Promise.all(PRELOADED.map(family)));
+  }
   const [res] = await Promise.all([fetch(WASM, { signal: AbortSignal.timeout(30_000) }), ...PRELOADED.map(family)]);
   if (!res.ok) throw new Error(`OpenDoc wasm: HTTP ${res.status}`);
   const bytes = await res.arrayBuffer();

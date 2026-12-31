@@ -7,10 +7,25 @@
 	"build": { "command": "node scripts/build.ts" },
 	"assets": { "directory": "./dist" },
 	// The editors site: page markup and the engine files passed through from it.
-	"services": [{ "binding": "OPEN_DOCS", "service": "open-docs" }],
-	// The server renders. max_instances is RENDERER_COUNT in worker.ts.
+	"services": [
+		{ "binding": "OPEN_DOCS", "service": "open-docs" },
+		// The server renders, one Worker per engine: `pnpm run deploy:renderers` before the first deploy of this one.
+		{ "binding": "RENDER_DOCXODUS", "service": "open-docs-viewer-docxodus" },
+		{ "binding": "RENDER_FOLIO", "service": "open-docs-viewer-folio" },
+		{ "binding": "RENDER_WORDCRAFT", "service": "open-docs-viewer-wordcraft" },
+		{ "binding": "RENDER_OPENDOC", "service": "open-docs-viewer-opendoc" },
+		{ "binding": "RENDER_BETTEROFFICE", "service": "open-docs-viewer-betteroffice" },
+		{ "binding": "RENDER_DOCEN", "service": "open-docs-viewer-docen" },
+		{ "binding": "RENDER_OFFICE_OPEN", "service": "open-docs-viewer-office-open" },
+		{ "binding": "RENDER_FIDUS_WRITER", "service": "open-docs-viewer-fidus-writer" },
+		{ "binding": "RENDER_DOCS_PLUS", "service": "open-docs-viewer-docs-plus" },
+		{ "binding": "RENDER_SUPERDOC", "service": "open-docs-viewer-superdoc" },
+		{ "binding": "RENDER_EIGENPAL", "service": "open-docs-viewer-eigenpal" },
+		{ "binding": "RENDER_PLATE", "service": "open-docs-viewer-plate" },
+	],
+	// Not used any more (worker.ts, Renderers): the image as it last ran, not rebuilt.
 	"containers": [
-		{ "class_name": "Renderers", "image": "./Dockerfile", "instance_type": "standard-2", "max_instances": 3 },
+		{ "class_name": "Renderers", "image": "registry.cloudflare.com/5651b2fe85f9bbb0fc1b8f4ad2cb4e64/open-docs-viewer-renderers@sha256:c8390b2bdb1c6297050fe9bc69d235e368eaacb903c49650a9c54323bc7a407e", "instance_type": "standard-2", "max_instances": 3 },
 	],
 	"durable_objects": { "bindings": [{ "name": "RENDERERS", "class_name": "Renderers" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Renderers"] }],

@@ -13,12 +13,14 @@ export const DX_PAGINATE_URL =
   "https://cdn.jsdelivr.net/gh/arthrod/open-docs-viewer@e94b27d479e1547371b4ddf091e72a789b44035f/client/dx-paginate.js";
 const DX_PAGINATE_SRI = "sha384-cmn0uJ/FPb43+fQ/t0y+Nn5VfllCoYsrqqksCs9jxnjk9gDcDrXpkfwSG0r8HpFP";
 
+import { bundled } from "./bundled.ts";
+
 // deno-lint-ignore no-explicit-any
 let dx: Promise<any> | undefined;
 
 export async function docxodusHtml(bytes: Uint8Array) {
   const t0 = performance.now();
-  dx ??= import("npm:docxodus@15.1.0/core").then(async (m) => (await m.initialize(), m)).catch((e) => {
+  dx ??= (bundled.docxodus ? Promise.resolve(bundled.docxodus) : import("npm:docxodus@15.1.0/core")).then(async (m) => (await m.initialize(), m)).catch((e) => {
     dx = undefined; // a failed init is retried on the next request
     throw e;
   });

@@ -22,6 +22,7 @@
  * repo at a pinned commit and checked against its pinned SHA-256 before it is
  * instantiated. The glue (wc_render.js) is that build's wasm-bindgen output.
  */
+import { bundled } from "./bundled.ts";
 import init, { Doc } from "./wc_render.js";
 
 const COMMIT = "dec24e9e9c2c36d625144b5fed1695b1e599b947";
@@ -46,6 +47,7 @@ const sha256 = async (b: Uint8Array) => hex(await crypto.subtle.digest("SHA-256"
 let ready: Promise<void> | undefined;
 function load() {
   ready ??= (async () => {
+    if (bundled.wordcraft) return void (await init({ module_or_path: bundled.wordcraft }));
     const res = await fetch(WASM_GZ, { signal: AbortSignal.timeout(30_000) }); // a download that hangs would hold every request for this module
     if (!res.ok) throw new Error(`WordCraft wasm: HTTP ${res.status}`);
     const gz = await res.arrayBuffer();
@@ -93,9 +95,18 @@ function layOut(id: string, bytes: Uint8Array, anew = false): Promise<Laid> {
   laid.delete(id); // set again below, which also makes it the most recently used
   if (anew && kept) evict(kept); // laid out anew: the one it replaces is released
   if (!hit) {
+    // Room is made before the new layout, not after: two long documents at once are more than a Worker's memory.
+    const room: Promise<Laid>[] = [];
+    for (const [old, p] of laid) {
+      if (laid.size < (bundled.layouts ?? MAX_KEPT_LAYOUTS)) break;
+      laid.delete(old);
+      evict(p);
+      room.push(p);
+    }
     hit = (async () => {
       const t0 = performance.now();
       await load();
+      await Promise.allSettled(room);
       const t1 = performance.now();
       const doc = new Doc(bytes);
       return { doc, sizes: doc.page_sizes(), initMs: Math.round(t1 - t0), layoutMs: Math.round(performance.now() - t1), users: 0, evicted: false };
@@ -103,11 +114,6 @@ function layOut(id: string, bytes: Uint8Array, anew = false): Promise<Laid> {
     hit.catch(() => laid.get(id) === hit && laid.delete(id));
   }
   laid.set(id, hit);
-  for (const [old, p] of laid) {
-    if (laid.size <= MAX_KEPT_LAYOUTS) break;
-    laid.delete(old);
-    evict(p);
-  }
   return hit;
 }
 
@@ -129,15 +135,11 @@ export const layoutStats = () => ({ kept: laid.size, released });
 export async function forgetLayouts() {
   const all = [...laid.values()];
   laid.clear();
-  fetching.clear();
   laying.clear();
   all.forEach(evict);
   await Promise.allSettled(all);
   released = 0;
 }
-
-/** Document fetches in flight, by document id: pages asked for together share one. */
-const fetching = new Map<string, Promise<Uint8Array | Response>>();
 
 /** Text for a double-quoted HTML attribute. */
 const attr = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -168,8 +170,8 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
   return { html, pages: count, initMs, renderMs: layoutMs, scriptSrc: "'self'" };
 }
 
-/** Layouts waiting for, or holding, their turn of the render queue for the page route, by document id. */
-const laying = new Map<string, Promise<Laid>>();
+/** Shared download and layout turns for the page route, by document id. */
+const laying = new Map<string, Promise<{ layout: Laid; fetchMs: number } | Response>>();
 
 /** A refusal in plain text, never cached. */
 const refuse = (status: number, msg: string) => new Response(msg, { status, headers: { "cache-control": "no-store" } });
@@ -200,30 +202,28 @@ export async function wordcraftPage(
   let hit = laid.get(id);
   let fetchMs = 0;
   if (!hit) {
-    // The eager pages and the first lazy ones arrive together: one fetch (up to 25 MB) serves them all.
-    let pending = fetching.get(id);
-    if (!pending) {
-      pending = getBytes().finally(() => fetching.delete(id));
-      fetching.set(id, pending);
-    }
-    const bytes = await pending;
-    if (bytes instanceof Response) return bytes.bodyUsed ? refuse(bytes.status, "fetching the document failed") : bytes.clone();
-    fetchMs = Math.round(performance.now() - t0);
-    if ((await sha256(bytes)).slice(0, 16) !== id) {
-      return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
-    }
     let queued = laying.get(id);
     if (!queued) {
-      // layOut is called when the turn comes, not before: a layout waiting for its turn is not
-      // in `laid`, so a render that holds the turn never waits on one queued behind itself.
-      queued = turn(() => layOut(id, bytes)).finally(() => laying.delete(id));
+      // The eager and first lazy pages share one download and layout turn.
+      queued = turn(async () => {
+        const started = performance.now();
+        const bytes = await getBytes();
+        if (bytes instanceof Response) return bytes;
+        const fetchMs = Math.round(performance.now() - started);
+        if ((await sha256(bytes)).slice(0, 16) !== id) {
+          return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
+        }
+        return { layout: await layOut(id, bytes), fetchMs };
+      }).finally(() => laying.delete(id));
       laying.set(id, queued);
     }
-    hit = queued;
+    const result = await queued;
+    if (result instanceof Response) return result.clone();
+    fetchMs = result.fetchMs;
+    hit = Promise.resolve(result.layout);
   } else hit = layOut(id, new Uint8Array()); // already laid out: only moves it to most recently used
-  const t1 = performance.now();
   const n = Number(q.n);
-  let t2 = t1;
+  let t2 = t0;
   const png = await using(hit, ({ doc, sizes }) => {
     t2 = performance.now();
     // Pixels per point: 96/72 is one pixel per CSS pixel.
@@ -233,7 +233,7 @@ export async function wordcraftPage(
   return new Response(png as Uint8Array<ArrayBuffer>, {
     headers: {
       "content-type": "image/png",
-      "server-timing": `fetch;dur=${fetchMs}, layout;dur=${Math.round(t2 - t1)}, render;dur=${Math.round(performance.now() - t2)}`,
+      "server-timing": `fetch;dur=${fetchMs}, layout;dur=${Math.max(0, Math.round(t2 - t0) - fetchMs)}, render;dur=${Math.round(performance.now() - t2)}`,
       // The URL names the document by its hash, so the image does not change under it; an hour, so a new engine build shows up.
       "cache-control": "public, max-age=3600",
       "x-content-type-options": "nosniff",

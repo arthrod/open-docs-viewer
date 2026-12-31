@@ -45,6 +45,7 @@ export interface PageImageEngine {
 /** Pages above the fold load with the page; the rest wait until they are near the viewport. */
 const EAGER_PAGES = 2;
 
+import { bundled } from "./bundled.ts";
 import { TookTooLong } from "./queue.ts";
 
 const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -58,15 +59,13 @@ const refuse = (status: number, msg: string) => new Response(msg, { status, head
 type Laid = { id: string; doc: LaidDocument; initMs: number; layoutMs: number; evicted: boolean };
 type Query = { doc?: string; n?: string; s?: string };
 type Turn = <T>(job: () => Promise<T>) => Promise<T>;
-/** A layout waiting for its turn: `made` once the turn came, and until then how many requests share it. */
-type Queued = { promise: Promise<Laid>; made?: Promise<Laid>; sharers: number };
+/** A shared download and layout turn. Pin the layout for its sharers as soon as it exists. */
+type Queued = { promise: Promise<Laid | Response>; made?: Promise<Laid>; sharers: number; fetchMs: number };
 
 export function pageImages(engine: PageImageEngine) {
-  const keep = engine.keep ?? 3;
+  const keeps = () => bundled.layouts ?? engine.keep ?? 3;
   /** By document id (16 hex digits of its SHA-256), most recently used last. */
   const laid = new Map<string, Promise<Laid>>();
-  /** Document fetches in flight, by document id: pages asked for together share one. */
-  const fetching = new Map<string, Promise<Uint8Array | Response>>();
   /** Layouts waiting for, or holding, their turn of the render queue for the page route, by document id. */
   const laying = new Map<string, Queued>();
   let released = 0;
@@ -117,7 +116,7 @@ export function pageImages(engine: PageImageEngine) {
     if (anew && kept !== undefined) evict(kept);
     if (hit === undefined) {
       // Room is made before the new layout, not after: the engine never holds more than `keep` (unless a page is being drawn from one).
-      const room = [...laid].slice(0, Math.max(0, laid.size - (keep - 1)));
+      const room = [...laid].slice(0, Math.max(0, laid.size - (keeps() - 1)));
       for (const [old] of room) laid.delete(old);
       hit = (async () => {
         const t0 = performance.now();
@@ -206,24 +205,18 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
     let key: () => Promise<Laid> | undefined;
     let fetchMs = 0;
     if (hit === undefined) {
-      let pending = fetching.get(id);
-      if (!pending) {
-        pending = getBytes().finally(() => fetching.delete(id));
-        fetching.set(id, pending);
-      }
-      const bytes = await pending;
-      if (bytes instanceof Response) return bytes.bodyUsed ? refuse(bytes.status, "fetching the document failed") : bytes.clone();
-      fetchMs = Math.round(performance.now() - t0);
-      if ((await sha256(bytes)).slice(0, 16) !== id) {
-        return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
-      }
       let queued = laying.get(id);
       if (queued === undefined) {
-        // layOut is called when the turn comes, not before: a layout waiting for its turn is not
-        // in `laid`, so a render that holds the turn never waits on one queued behind itself.
-        const q: Queued = queued = { sharers: 0, promise: undefined as unknown as Promise<Laid> };
-        q.promise = turn(() => {
-          // Every request already waiting takes hold of the layout the moment it exists.
+        const q: Queued = queued = { sharers: 0, fetchMs: 0, promise: undefined as unknown as Queued["promise"] };
+        q.promise = turn(async () => {
+          const started = performance.now();
+          const bytes = await getBytes();
+          if (bytes instanceof Response) return bytes;
+          q.fetchMs = Math.round(performance.now() - started);
+          if ((await sha256(bytes)).slice(0, 16) !== id) {
+            return refuse(409, "the document at that URL is no longer the one this page was made from: reload the page");
+          }
+          // Only publish the layout once its turn has started, so no earlier render waits on it.
           pin(q.made = layOut(id, bytes), q.sharers);
           return q.made;
         }).finally(() => {
@@ -234,8 +227,15 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
       const q = queued;
       if (q.made !== undefined) pin(q.made);
       else q.sharers++;
-      hit = q.promise;
-      key = () => q.made;
+      hit = q.promise.then((result) => {
+        if (result instanceof Response) throw result;
+        fetchMs = q.fetchMs;
+        return result;
+      });
+      key = () => {
+        if (q.made === undefined) q.sharers--;
+        return q.made;
+      };
     } else {
       // Already laid out, or still being laid out by a request whose turn may have run out: this one
       // takes no turn, so it has a limit of its own and is told to try again instead of waiting for ever.
@@ -246,18 +246,23 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
       let timer: ReturnType<typeof setTimeout> | undefined;
       hit = Promise.race([kept, new Promise<never>((_, no) => (timer = setTimeout(() => no(new TookTooLong(limit)), limit)))]).finally(() => clearTimeout(timer));
     }
-    const t1 = performance.now();
     const n = Number(q.n);
-    let t2 = t1;
-    const image = await using(hit, key, ({ doc }) => {
-      t2 = performance.now();
-      const count = doc.sizes.length / 2;
-      return n > count ? count : doc.page(n - 1, Number(q.s));
-    });
+    let t2 = t0;
+    let image: Uint8Array | number;
+    try {
+      image = await using(hit, key, ({ doc }) => {
+        t2 = performance.now();
+        const count = doc.sizes.length / 2;
+        return n > count ? count : doc.page(n - 1, Number(q.s));
+      });
+    } catch (err) {
+      if (err instanceof Response) return err.clone();
+      throw err;
+    }
     if (typeof image === "number") return refuse(404, `the document has ${image} pages`);
     const headers: Record<string, string> = {
       "content-type": engine.contentType,
-      "server-timing": `fetch;dur=${fetchMs}, layout;dur=${Math.round(t2 - t1)}, render;dur=${Math.round(performance.now() - t2)}`,
+      "server-timing": `fetch;dur=${fetchMs}, layout;dur=${Math.max(0, Math.round(t2 - t0) - fetchMs)}, render;dur=${Math.round(performance.now() - t2)}`,
       // The URL names the document by its hash, so the image does not change under it; an hour, so a new engine build shows up.
       "cache-control": "public, max-age=3600",
       "x-content-type-options": "nosniff",
@@ -276,7 +281,6 @@ img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0
     async forget() {
       const all = [...laid.values()];
       laid.clear();
-      fetching.clear();
       laying.clear();
       all.forEach(evict);
       await Promise.allSettled(all);

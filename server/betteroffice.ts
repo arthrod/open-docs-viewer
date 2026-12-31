@@ -43,6 +43,7 @@
  * Known limits. A picture that is not a raster image (EMF, WMF, SVG) is not
  * drawn. Fonts embedded in the document are not read.
  */
+import { bundled } from "./bundled.ts";
 import { type LaidDocument, pageImages, sha256 } from "./page-images.ts";
 import opentype from "npm:opentype.js@1.3.4";
 import { type CanvasFont, imageSize, type OutlinedGlyph, SvgCanvas, type SvgImage, SvgPath } from "./svg-canvas.ts";
@@ -68,7 +69,7 @@ let bo: {
   bundled: Any;
 } | undefined;
 
-async function load() {
+async function download() {
   // By address, and not as literals: the type-check does not download the engine's sixty files.
   const at = (path: string) => import(DOCX + path);
   const [yrs, editor, layout, render, fonts, wasmEdit, wasm] = await Promise.all([
@@ -85,8 +86,13 @@ async function load() {
   ]);
   const got = await sha256(wasm);
   if (got !== WASM_SHA256) throw new Error(`BetterOffice wasm: SHA-256 ${got}, expected ${WASM_SHA256}`);
+  return { yrs, editor, layout, render, fonts, wasmEdit, wasm: await WebAssembly.compile(wasm) };
+}
+
+async function load() {
+  const { yrs, editor, layout, render, fonts, wasmEdit, wasm } = bundled.betteroffice ?? (await download());
   // Handed to the package's own loader, which would otherwise fetch the same file unchecked.
-  await wasmEdit.preloadEditWasmFrom(WebAssembly.compile(wasm));
+  await wasmEdit.preloadEditWasmFrom(Promise.resolve(wasm));
   bo = {
     createYrsSession: yrs.createYrsSession,
     buildResidentRegionLayoutRequest: editor.buildResidentRegionLayoutRequest,
