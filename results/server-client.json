@@ -1,479 +1,479 @@
 {
- "measuredAt": "2026-11-21",
- "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores",
+ "measuredAt": "2026-12-31",
+ "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores",
  "docs": {
   "showcase": {
    "docxodus": {
-    "loadMs": 1325,
-    "paintMs": 1180,
-    "heapBytes": 1641044,
-    "rendererRss": 382492672,
-    "domNodes": 927,
-    "bytes": 61208,
+    "loadMs": 3483,
+    "paintMs": 3616,
+    "heapBytes": 1791044,
+    "rendererRss": 310476800,
+    "domNodes": 928,
+    "bytes": 86689,
+    "requests": 5,
+    "heapNotCollected": 0,
+    "runs": [
+     3483,
+     3277,
+     3773
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "folio": {
+    "loadMs": 1338,
+    "paintMs": 1336,
+    "heapBytes": 1135248,
+    "rendererRss": 299024384,
+    "domNodes": 481,
+    "bytes": 161033,
+    "requests": 9,
+    "heapNotCollected": 0,
+    "runs": [
+     2285,
+     1338,
+     662
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "eigenpal": {
+    "loadMs": 2269,
+    "paintMs": 2436,
+    "heapBytes": 1206572,
+    "rendererRss": 321634304,
+    "domNodes": 1049,
+    "bytes": 1115056,
+    "requests": 9,
+    "heapNotCollected": 0,
+    "runs": [
+     2269,
+     3781,
+     2141
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "plate": {
+    "loadMs": 1012,
+    "paintMs": 1212,
+    "heapBytes": 1201620,
+    "rendererRss": 287768576,
+    "domNodes": 463,
+    "bytes": 30225,
     "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     1030,
-     1427,
-     1325
+     1414,
+     1012,
+     913
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "folio": {
-    "loadMs": 591,
-    "paintMs": 532,
-    "heapBytes": 978640,
-    "rendererRss": 377364480,
-    "domNodes": 480,
-    "bytes": 160051,
-    "requests": 8,
-    "heapNotCollected": 0,
-    "runs": [
-     591,
-     707,
-     490
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "eigenpal": {
-    "loadMs": 988,
-    "paintMs": 1076,
-    "heapBytes": 1049192,
-    "rendererRss": 393588736,
-    "domNodes": 1048,
-    "bytes": 1334064,
-    "requests": 8,
-    "heapNotCollected": 0,
-    "runs": [
-     807,
-     1029,
-     988
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "plate": {
-    "loadMs": 388,
-    "paintMs": 444,
-    "heapBytes": 1046972,
-    "rendererRss": 359997440,
-    "domNodes": 462,
-    "bytes": 13854,
-    "requests": 1,
-    "heapNotCollected": 0,
-    "runs": [
-     310,
-     388,
-     575
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "docen": {
-    "loadMs": 388,
-    "paintMs": 340,
-    "heapBytes": 970956,
-    "rendererRss": 389779456,
-    "domNodes": 303,
-    "bytes": 1103886,
+    "loadMs": 1730,
+    "paintMs": 1860,
+    "heapBytes": 1128812,
+    "rendererRss": 315637760,
+    "domNodes": 304,
+    "bytes": 1084972,
+    "requests": 8,
+    "heapNotCollected": 0,
+    "runs": [
+     1481,
+     2591,
+     1730
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "wordcraft": {
+    "loadMs": 1488,
+    "paintMs": 1024,
+    "heapBytes": 1147072,
+    "rendererRss": 287997952,
+    "domNodes": 41,
+    "bytes": 195957,
     "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     418,
-     381,
-     388
+     1488,
+     1700,
+     1192
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "wordcraft": {
-    "loadMs": 598,
-    "paintMs": 280,
-    "heapBytes": 979616,
-    "rendererRss": 374996992,
-    "domNodes": 40,
-    "bytes": 179703,
-    "requests": 4,
-    "heapNotCollected": 0,
-    "runs": [
-     710,
-     598,
-     586
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "superdoc": {
-    "loadMs": 839,
-    "paintMs": 884,
-    "heapBytes": 1040548,
-    "rendererRss": 359170048,
-    "domNodes": 233,
-    "bytes": 3498,
-    "requests": 1,
+    "loadMs": 1396,
+    "paintMs": 1600,
+    "heapBytes": 1196452,
+    "rendererRss": 286638080,
+    "domNodes": 234,
+    "bytes": 19641,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     675,
-     839,
-     904
+     2228,
+     1387,
+     1396
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "opendoc": {
-    "loadMs": 442,
-    "paintMs": 280,
-    "heapBytes": 981520,
-    "rendererRss": 297877504,
-    "domNodes": 40,
-    "bytes": 386916,
-    "requests": 4,
+    "loadMs": 1096,
+    "paintMs": 584,
+    "heapBytes": 1143832,
+    "rendererRss": 291373056,
+    "domNodes": 41,
+    "bytes": 403072,
+    "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     442,
-     439,
-     461
+     1096,
+     1516,
+     458
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "betteroffice": {
-    "loadMs": 541,
-    "paintMs": 436,
-    "heapBytes": 981528,
-    "rendererRss": 309952512,
-    "domNodes": 5068,
-    "bytes": 77318,
-    "requests": 4,
+    "loadMs": 2313,
+    "paintMs": 592,
+    "heapBytes": 1144056,
+    "rendererRss": 299827200,
+    "domNodes": 5073,
+    "bytes": 95487,
+    "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     765,
-     541,
-     534
+     2313,
+     630,
+     2719
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "office-open": {
-    "loadMs": 216,
-    "paintMs": 248,
-    "heapBytes": 1040116,
-    "rendererRss": 357199872,
-    "domNodes": 175,
-    "bytes": 4226,
-    "requests": 1,
+    "loadMs": 700,
+    "paintMs": 964,
+    "heapBytes": 1198768,
+    "rendererRss": 288079872,
+    "domNodes": 176,
+    "bytes": 20483,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     177,
-     216,
-     219
+     567,
+     978,
+     700
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "fidus-writer": {
-    "loadMs": 197,
-    "paintMs": 240,
-    "heapBytes": 1046940,
-    "rendererRss": 360177664,
-    "domNodes": 182,
-    "bytes": 11422,
-    "requests": 1,
+    "loadMs": 553,
+    "paintMs": 792,
+    "heapBytes": 1204336,
+    "rendererRss": 286982144,
+    "domNodes": 183,
+    "bytes": 28591,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     197,
-     197,
-     275
+     870,
+     303,
+     553
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "docs-plus": {
-    "loadMs": 265,
-    "paintMs": 300,
-    "heapBytes": 1047444,
-    "rendererRss": 360341504,
-    "domNodes": 228,
-    "bytes": 11386,
-    "requests": 1,
+    "loadMs": 620,
+    "paintMs": 980,
+    "heapBytes": 1202092,
+    "rendererRss": 296468480,
+    "domNodes": 229,
+    "bytes": 27808,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     247,
-     310,
-     265
+     620,
+     560,
+     768
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    }
   },
   "redline": {
    "docxodus": {
-    "loadMs": 945,
-    "paintMs": 620,
-    "heapBytes": 1646664,
-    "rendererRss": 383029248,
-    "domNodes": 1237,
-    "bytes": 62334,
+    "loadMs": 2040,
+    "paintMs": 2176,
+    "heapBytes": 1791536,
+    "rendererRss": 312033280,
+    "domNodes": 1238,
+    "bytes": 87924,
+    "requests": 5,
+    "heapNotCollected": 0,
+    "runs": [
+     2040,
+     2296,
+     1923
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "folio": {
+    "loadMs": 965,
+    "paintMs": 1148,
+    "heapBytes": 1135248,
+    "rendererRss": 300793856,
+    "domNodes": 664,
+    "bytes": 164269,
+    "requests": 9,
+    "heapNotCollected": 0,
+    "runs": [
+     864,
+     1306,
+     965
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "eigenpal": {
+    "loadMs": 2277,
+    "paintMs": 2372,
+    "heapBytes": 1206692,
+    "rendererRss": 321945600,
+    "domNodes": 1267,
+    "bytes": 1118684,
+    "requests": 9,
+    "heapNotCollected": 0,
+    "runs": [
+     2173,
+     2277,
+     2450
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "plate": {
+    "loadMs": 1320,
+    "paintMs": 1552,
+    "heapBytes": 1201684,
+    "rendererRss": 288178176,
+    "domNodes": 723,
+    "bytes": 30946,
     "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     1095,
-     857,
-     945
+     1320,
+     1310,
+     1480
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "folio": {
-    "loadMs": 523,
-    "paintMs": 532,
-    "heapBytes": 978640,
-    "rendererRss": 380035072,
-    "domNodes": 663,
-    "bytes": 163164,
-    "requests": 8,
-    "heapNotCollected": 0,
-    "runs": [
-     437,
-     566,
-     523
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "eigenpal": {
-    "loadMs": 871,
-    "paintMs": 944,
-    "heapBytes": 1049192,
-    "rendererRss": 394506240,
-    "domNodes": 1266,
-    "bytes": 1337844,
-    "requests": 8,
-    "heapNotCollected": 0,
-    "runs": [
-     798,
-     871,
-     898
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "plate": {
-    "loadMs": 363,
-    "paintMs": 412,
-    "heapBytes": 1047036,
-    "rendererRss": 360009728,
-    "domNodes": 722,
-    "bytes": 14528,
-    "requests": 1,
-    "heapNotCollected": 0,
-    "runs": [
-     326,
-     434,
-     363
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "docen": {
-    "loadMs": 430,
-    "paintMs": 284,
-    "heapBytes": 970956,
-    "rendererRss": 389259264,
-    "domNodes": 449,
-    "bytes": 1105372,
+    "loadMs": 1550,
+    "paintMs": 1724,
+    "heapBytes": 1128812,
+    "rendererRss": 318603264,
+    "domNodes": 450,
+    "bytes": 1086725,
+    "requests": 8,
+    "heapNotCollected": 0,
+    "runs": [
+     1439,
+     2006,
+     1550
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "wordcraft": {
+    "loadMs": 1019,
+    "paintMs": 536,
+    "heapBytes": 1143832,
+    "rendererRss": 291110912,
+    "domNodes": 41,
+    "bytes": 231467,
     "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     430,
-     479,
-     309
+     1242,
+     1019,
+     589
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "wordcraft": {
-    "loadMs": 641,
-    "paintMs": 296,
-    "heapBytes": 979616,
-    "rendererRss": 371601408,
-    "domNodes": 40,
-    "bytes": 215247,
-    "requests": 4,
-    "heapNotCollected": 0,
-    "runs": [
-     641,
-     666,
-     608
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "superdoc": {
-    "loadMs": 913,
-    "paintMs": 956,
-    "heapBytes": 1040612,
-    "rendererRss": 358719488,
-    "domNodes": 351,
-    "bytes": 4504,
-    "requests": 1,
+    "loadMs": 1481,
+    "paintMs": 1680,
+    "heapBytes": 1196516,
+    "rendererRss": 287408128,
+    "domNodes": 352,
+    "bytes": 20778,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     913,
-     1039,
-     835
+     1678,
+     1481,
+     1138
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "opendoc": {
-    "loadMs": 423,
-    "paintMs": 308,
-    "heapBytes": 981520,
-    "rendererRss": 297631744,
-    "domNodes": 40,
-    "bytes": 413869,
-    "requests": 4,
+    "loadMs": 505,
+    "paintMs": 648,
+    "heapBytes": 1135692,
+    "rendererRss": 291061760,
+    "domNodes": 41,
+    "bytes": 429958,
+    "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     306,
-     472,
-     423
+     505,
+     996,
+     452
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "betteroffice": {
-    "loadMs": 513,
-    "paintMs": 380,
-    "heapBytes": 981528,
-    "rendererRss": 314261504,
-    "domNodes": 6661,
-    "bytes": 88050,
-    "requests": 4,
+    "loadMs": 2362,
+    "paintMs": 1332,
+    "heapBytes": 1148092,
+    "rendererRss": 304939008,
+    "domNodes": 6666,
+    "bytes": 106616,
+    "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     513,
-     457,
-     570
+     2296,
+     3008,
+     2362
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "office-open": {
-    "loadMs": 206,
-    "paintMs": 240,
-    "heapBytes": 1040244,
-    "rendererRss": 357687296,
-    "domNodes": 179,
-    "bytes": 4195,
-    "requests": 1,
+    "loadMs": 614,
+    "paintMs": 836,
+    "heapBytes": 1198896,
+    "rendererRss": 288227328,
+    "domNodes": 180,
+    "bytes": 20440,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     206,
-     203,
-     219
+     578,
+     614,
+     651
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "fidus-writer": {
-    "loadMs": 249,
-    "paintMs": 284,
-    "heapBytes": 1047036,
-    "rendererRss": 360783872,
-    "domNodes": 193,
-    "bytes": 11520,
-    "requests": 1,
+    "loadMs": 550,
+    "paintMs": 776,
+    "heapBytes": 1201684,
+    "rendererRss": 286834688,
+    "domNodes": 194,
+    "bytes": 27707,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     293,
-     211,
-     249
+     550,
+     479,
+     564
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "docs-plus": {
-    "loadMs": 236,
-    "paintMs": 272,
-    "heapBytes": 1047508,
-    "rendererRss": 360800256,
-    "domNodes": 235,
-    "bytes": 11518,
-    "requests": 1,
+    "loadMs": 637,
+    "paintMs": 828,
+    "heapBytes": 1202156,
+    "rendererRss": 297238528,
+    "domNodes": 236,
+    "bytes": 27937,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     236,
-     302,
-     216
+     613,
+     805,
+     637
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    }
   },
   "lorem-500": {
    "docxodus": {
-    "loadMs": 16370,
-    "paintMs": 3320,
-    "heapBytes": 2688384,
-    "rendererRss": 887693312,
-    "domNodes": 32490,
-    "bytes": 588719,
-    "requests": 3,
+    "loadMs": 13610,
+    "paintMs": 6396,
+    "heapBytes": 2737224,
+    "rendererRss": 1077100544,
+    "domNodes": 28443,
+    "bytes": 581108,
+    "requests": 5,
     "heapNotCollected": 0,
     "runs": [
-     16370,
-     15503,
-     17721
+     13610,
+     12819,
+     14781
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "folio": {
-    "loadMs": 8478,
-    "paintMs": 5080,
-    "heapBytes": 984340,
-    "rendererRss": 633647104,
-    "domNodes": 93499,
-    "bytes": 1795119,
-    "requests": 3,
+    "loadMs": 10098,
+    "paintMs": 8732,
+    "heapBytes": 1141180,
+    "rendererRss": 564690944,
+    "domNodes": 93500,
+    "bytes": 1646996,
+    "requests": 5,
     "heapNotCollected": 0,
     "runs": [
-     8478,
-     7769,
-     8537
+     11233,
+     10098,
+     9968
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "eigenpal": {
     "loadMs": null,
@@ -490,170 +490,170 @@
      null
     ],
     "error": "HTTP 422",
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "plate": {
-    "loadMs": 1489,
-    "paintMs": 1192,
-    "heapBytes": 1041000,
-    "rendererRss": 423464960,
-    "domNodes": 15417,
-    "bytes": 520509,
-    "requests": 1,
-    "heapNotCollected": 0,
-    "runs": [
-     1427,
-     1489,
-     1635
-    ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
-   },
-   "docen": {
-    "loadMs": 7254,
-    "paintMs": 2032,
-    "heapBytes": 987820,
-    "rendererRss": 1865334784,
-    "domNodes": 36968,
-    "bytes": 1183972,
+    "loadMs": 2001,
+    "paintMs": 1860,
+    "heapBytes": 1199524,
+    "rendererRss": 363347968,
+    "domNodes": 15418,
+    "bytes": 497592,
     "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     7368,
-     6717,
-     7254
+     2001,
+     3615,
+     1727
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
+   },
+   "docen": {
+    "loadMs": 8952,
+    "paintMs": 7132,
+    "heapBytes": 1129368,
+    "rendererRss": 1505378304,
+    "domNodes": 36969,
+    "bytes": 1137091,
+    "requests": 5,
+    "heapNotCollected": 0,
+    "runs": [
+     9859,
+     8952,
+     8882
+    ],
+    "error": null,
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "wordcraft": {
-    "loadMs": 2081,
-    "paintMs": 1616,
-    "heapBytes": 995036,
-    "rendererRss": 377425920,
-    "domNodes": 1134,
-    "bytes": 397794,
-    "requests": 4,
+    "loadMs": 4754,
+    "paintMs": 2520,
+    "heapBytes": 1143976,
+    "rendererRss": 300187648,
+    "domNodes": 1135,
+    "bytes": 414605,
+    "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     2255,
-     2009,
-     2081
+     5083,
+     4754,
+     2199
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "superdoc": {
-    "loadMs": 5985,
-    "paintMs": 5780,
-    "heapBytes": 1040880,
-    "rendererRss": 419721216,
-    "domNodes": 6527,
-    "bytes": 456500,
-    "requests": 1,
+    "loadMs": null,
+    "paintMs": null,
+    "heapBytes": null,
+    "rendererRss": null,
+    "domNodes": null,
+    "bytes": null,
+    "requests": null,
     "heapNotCollected": 0,
     "runs": [
-     5985,
-     6108,
-     5573
+     null,
+     null,
+     null
     ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 41.2, highest 46.5, on 64 cores"
+    "error": "HTTP 422",
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "opendoc": {
-    "loadMs": 1868,
-    "paintMs": 1620,
-    "heapBytes": 981688,
-    "rendererRss": 305545216,
-    "domNodes": 1034,
-    "bytes": 1105132,
-    "requests": 4,
+    "loadMs": 6925,
+    "paintMs": 3724,
+    "heapBytes": 1143976,
+    "rendererRss": 300777472,
+    "domNodes": 1035,
+    "bytes": 1121404,
+    "requests": 6,
     "heapNotCollected": 0,
     "runs": [
-     1826,
-     1927,
-     1868
+     6763,
+     13819,
+     6925
     ],
     "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "betteroffice": {
-    "loadMs": 4319,
-    "paintMs": 4024,
-    "heapBytes": 982080,
-    "rendererRss": 344113152,
-    "domNodes": 18509,
-    "bytes": 67338,
-    "requests": 4,
+    "loadMs": null,
+    "paintMs": null,
+    "heapBytes": null,
+    "rendererRss": null,
+    "domNodes": null,
+    "bytes": null,
+    "requests": null,
     "heapNotCollected": 0,
     "runs": [
-     4319,
-     4018,
-     4572
+     null,
+     null,
+     null
     ],
-    "error": null,
-    "measuredAt": "2026-11-21",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from Darwin arm64; machine load (1-minute average) median 9.1, highest 11.0, on 12 cores"
+    "error": "HTTP 422",
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "office-open": {
-    "loadMs": 522,
-    "paintMs": 404,
-    "heapBytes": 1036056,
-    "rendererRss": 424116224,
-    "domNodes": 6194,
-    "bytes": 460652,
-    "requests": 1,
+    "loadMs": 830,
+    "paintMs": 988,
+    "heapBytes": 1197320,
+    "rendererRss": 355024896,
+    "domNodes": 6195,
+    "bytes": 443498,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     397,
-     522,
-     591
+     1133,
+     816,
+     830
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "fidus-writer": {
-    "loadMs": 614,
-    "paintMs": 468,
-    "heapBytes": 1040880,
-    "rendererRss": 419078144,
-    "domNodes": 6181,
-    "bytes": 459354,
-    "requests": 1,
+    "loadMs": 1042,
+    "paintMs": 1192,
+    "heapBytes": 1199500,
+    "rendererRss": 348848128,
+    "domNodes": 6182,
+    "bytes": 441610,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     382,
-     736,
-     614
+     1042,
+     1191,
+     1040
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    },
    "docs-plus": {
-    "loadMs": 740,
-    "paintMs": 552,
-    "heapBytes": 1041000,
-    "rendererRss": 419192832,
-    "domNodes": 6177,
-    "bytes": 455751,
-    "requests": 1,
+    "loadMs": 1584,
+    "paintMs": 1980,
+    "heapBytes": 1199516,
+    "rendererRss": 351567872,
+    "domNodes": 6178,
+    "bytes": 438560,
+    "requests": 3,
     "heapNotCollected": 0,
     "runs": [
-     751,
-     740,
-     693
+     1583,
+     1965,
+     1584
     ],
     "error": null,
-    "measuredAt": "2026-11-22",
-    "environment": "Google Chrome 158.0.8127.36 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64, no GPU: Chrome draws in software; the load average and core count recorded with each run are the shared host's), Chrome under Xvfb with --no-sandbox --disable-dev-shm-usage; machine load (1-minute average) median 18.0, highest 21.0, on 64 cores"
+    "measuredAt": "2026-12-31",
+    "environment": "Google Chrome 159.0.8154.59 (installed, headed) via Playwright, fresh profile per run (cold cache), 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 5.5, highest 8.3, on 3 cores"
    }
   }
  }

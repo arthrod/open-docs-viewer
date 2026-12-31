@@ -386,171 +386,171 @@
    "server": {
     "docxodus": {
      "code": 200,
-     "totalMs": 604,
-     "renderMs": 373,
-     "bytes": 75010,
+     "totalMs": 1974,
+     "renderMs": null,
+     "bytes": 74957,
      "pages": null,
      "runs": [
-      1760,
-      552,
-      604
+      1537,
+      4725,
+      1974
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "folio": {
      "code": 200,
-     "totalMs": 446,
-     "renderMs": 208,
-     "bytes": 257232,
+     "totalMs": 1278,
+     "renderMs": null,
+     "bytes": 257380,
      "pages": 3,
      "runs": [
-      2039,
-      446,
-      429
+      1278,
+      2530,
+      1126
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "eigenpal": {
      "code": 200,
-     "totalMs": 828,
-     "renderMs": 591,
-     "bytes": 334898,
+     "totalMs": 2604,
+     "renderMs": null,
+     "bytes": 335046,
      "pages": 3,
      "runs": [
-      1404,
-      828,
-      739
+      2604,
+      4907,
+      2603
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "plate": {
      "code": 200,
-     "totalMs": 428,
-     "renderMs": 195,
-     "bytes": 39070,
+     "totalMs": 886,
+     "renderMs": null,
+     "bytes": 39218,
      "pages": null,
      "runs": [
-      951,
-      428,
-      343
+      886,
+      964,
+      675
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "docen": {
      "code": 200,
-     "totalMs": 238,
-     "renderMs": 41,
-     "bytes": 57648,
+     "totalMs": 1652,
+     "renderMs": null,
+     "bytes": 57796,
      "pages": 4,
      "runs": [
-      960,
-      238,
-      225
+      1965,
+      1652,
+      1473
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "wordcraft": {
      "code": 200,
-     "totalMs": 243,
-     "renderMs": 31,
-     "bytes": 3565,
+     "totalMs": 651,
+     "renderMs": null,
+     "bytes": 3713,
      "pages": 3,
      "runs": [
-      905,
-      218,
-      243
+      651,
+      514,
+      870
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "superdoc": {
      "code": 200,
-     "totalMs": 892,
-     "renderMs": 697,
-     "bytes": 18917,
+     "totalMs": 2148,
+     "renderMs": null,
+     "bytes": 19065,
      "pages": null,
      "runs": [
-      1558,
-      892,
-      666
+      2153,
+      1263,
+      2148
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 59.7, highest 64.6, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "opendoc": {
      "code": 200,
-     "totalMs": 204,
-     "renderMs": 22,
-     "bytes": 3543,
+     "totalMs": 462,
+     "renderMs": null,
+     "bytes": 3691,
      "pages": 3,
      "runs": [
-      204,
-      197,
-      213
+      1035,
+      441,
+      462
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from Darwin arm64; machine load (1-minute average) median 6.4, highest 6.4, on 12 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "betteroffice": {
      "code": 200,
-     "totalMs": 275,
-     "renderMs": 91,
-     "bytes": 2422,
+     "totalMs": 1144,
+     "renderMs": null,
+     "bytes": 2570,
      "pages": 3,
      "runs": [
-      420,
-      269,
-      275
+      1564,
+      1070,
+      1144
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from Darwin arm64; machine load (1-minute average) median 6.4, highest 6.4, on 12 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "office-open": {
      "code": 200,
-     "totalMs": 252,
-     "renderMs": 73,
-     "bytes": 8925,
+     "totalMs": 565,
+     "renderMs": null,
+     "bytes": 9262,
      "pages": null,
      "runs": [
-      480,
-      252,
-      238
+      787,
+      425,
+      565
      ],
-     "measuredAt": "2026-11-22",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 14.9, highest 14.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "fidus-writer": {
      "code": 200,
-     "totalMs": 334,
-     "renderMs": 98,
-     "bytes": 28794,
+     "totalMs": 573,
+     "renderMs": null,
+     "bytes": 28940,
      "pages": null,
      "runs": [
-      672,
-      334,
-      257
+      1004,
+      498,
+      573
      ],
-     "measuredAt": "2026-11-22",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 14.9, highest 14.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     },
     "docs-plus": {
      "code": 200,
-     "totalMs": 292,
-     "renderMs": 89,
-     "bytes": 17118,
+     "totalMs": 578,
+     "renderMs": null,
+     "bytes": 17266,
      "pages": null,
      "runs": [
-      519,
-      292,
-      253
+      578,
+      776,
+      565
      ],
-     "measuredAt": "2026-11-22",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 14.9, highest 14.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 3.2, highest 5.4, on 3 cores"
     }
    },
    "document": "redline.docx (80,450 B): 23 tracked changes, 6 comments with a never-seen ?n= per run"
@@ -939,31 +939,31 @@
    "server": {
     "docxodus": {
      "code": 200,
-     "totalMs": 3190,
-     "renderMs": 2858,
-     "bytes": 2232032,
+     "totalMs": 6210,
+     "renderMs": null,
+     "bytes": 2231979,
      "pages": null,
      "runs": [
-      3456,
-      3190,
-      2970
+      5895,
+      6210,
+      6316
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "folio": {
      "code": 200,
-     "totalMs": 3798,
-     "renderMs": 3029,
-     "bytes": 30027275,
+     "totalMs": 10436,
+     "renderMs": null,
+     "bytes": 30027423,
      "pages": 500,
      "runs": [
-      5394,
-      3776,
-      3798
+      9719,
+      10436,
+      12014
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "eigenpal": {
      "code": 422,
@@ -976,135 +976,137 @@
       null,
       null
      ],
-     "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.0 MB): larger ones end the server process. Open it in the browser render instead.",
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend",
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "plate": {
      "code": 200,
-     "totalMs": 963,
-     "renderMs": 646,
-     "bytes": 2056823,
+     "totalMs": 1327,
+     "renderMs": null,
+     "bytes": 2056971,
      "pages": null,
      "runs": [
-      1073,
-      959,
-      963
+      1570,
+      1327,
+      1293
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "docen": {
      "code": 200,
-     "totalMs": 971,
-     "renderMs": 550,
-     "bytes": 5004960,
+     "totalMs": 6463,
+     "renderMs": null,
+     "bytes": 5005108,
      "pages": 623,
      "runs": [
-      1699,
-      971,
-      784
+      6463,
+      12485,
+      5817
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "wordcraft": {
      "code": 200,
-     "totalMs": 923,
-     "renderMs": 671,
-     "bytes": 375684,
+     "totalMs": 2088,
+     "renderMs": null,
+     "bytes": 375832,
      "pages": 550,
      "runs": [
-      1021,
-      923,
-      882
+      2088,
+      2334,
+      1053
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "superdoc": {
-     "code": 200,
-     "totalMs": 6123,
-     "renderMs": 5586,
-     "bytes": 1643769,
+     "code": 422,
+     "totalMs": null,
+     "renderMs": null,
+     "bytes": null,
      "pages": null,
      "runs": [
-      6300,
-      6123,
-      5607
+      null,
+      null,
+      null
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 50.4, highest 57.9, on 64 cores"
+     "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.1 MB): larger ones need more memory than the server has. Open it in the browser rend",
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "opendoc": {
      "code": 200,
-     "totalMs": 1567,
-     "renderMs": 1327,
-     "bytes": 338630,
+     "totalMs": 3211,
+     "renderMs": null,
+     "bytes": 338778,
      "pages": 500,
      "runs": [
-      1853,
-      1559,
-      1567
+      3354,
+      3211,
+      2396
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from Darwin arm64; machine load (1-minute average) median 6.7, highest 8.5, on 12 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "betteroffice": {
-     "code": 200,
-     "totalMs": 3973,
-     "renderMs": 3684,
-     "bytes": 146356,
-     "pages": 500,
+     "code": 422,
+     "totalMs": null,
+     "renderMs": null,
+     "bytes": null,
+     "pages": null,
      "runs": [
-      4118,
-      3973,
-      3920
+      null,
+      null,
+      null
      ],
-     "measuredAt": "2026-11-21",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from Darwin arm64; machine load (1-minute average) median 6.7, highest 8.5, on 12 cores"
+     "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend",
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "office-open": {
      "code": 200,
-     "totalMs": 507,
-     "renderMs": 155,
-     "bytes": 1684265,
+     "totalMs": 770,
+     "renderMs": null,
+     "bytes": 1684602,
      "pages": null,
      "runs": [
-      545,
-      443,
-      507
+      1053,
+      770,
+      501
      ],
-     "measuredAt": "2026-11-22",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 14.9, highest 15.0, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "fidus-writer": {
      "code": 200,
-     "totalMs": 516,
-     "renderMs": 236,
-     "bytes": 1642517,
+     "totalMs": 881,
+     "renderMs": null,
+     "bytes": 1642665,
      "pages": null,
      "runs": [
-      513,
-      573,
-      516
+      1667,
+      881,
+      773
      ],
-     "measuredAt": "2026-11-22",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 14.9, highest 15.0, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     },
     "docs-plus": {
      "code": 200,
-     "totalMs": 622,
-     "renderMs": 333,
-     "bytes": 1637452,
+     "totalMs": 1067,
+     "renderMs": null,
+     "bytes": 1637600,
      "pages": null,
      "runs": [
-      622,
-      667,
-      551
+      1590,
+      1067,
+      934
      ],
-     "measuredAt": "2026-11-22",
-     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a Hugging Face Jobs cpu-xl machine (16 vCPU, 124 GB, Linux x86-64; the load average and core count recorded with each run are the shared host's); machine load (1-minute average) median 14.9, highest 15.0, on 64 cores"
+     "measuredAt": "2026-12-31",
+     "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores"
     }
    },
    "document": "lorem-500.docx (467,814 B): 500 pages in Microsoft Word with a never-seen ?n= per run"

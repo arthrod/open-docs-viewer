@@ -1,0 +1,379 @@
+{
+ "measuredAt": "2026-12-31",
+ "environment": "curl, a new connection (so DNS, TLS and connecting are in every total) and a never-seen ?n= per request, 3 runs, median; from a GitHub Actions macos-latest runner (Apple silicon); machine load (1-minute average) median 2.2, highest 3.0, on 3 cores",
+ "document": "lorem-500.docx (467,814 B): 500 pages in Microsoft Word",
+ "raw": [
+  {
+   "engine": "docxodus",
+   "code": 200,
+   "bytes": 2231979,
+   "totalMs": 5895,
+   "load1": 2.37,
+   "cores": 3,
+   "fetch": 111.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docxodus",
+   "code": 200,
+   "bytes": 2231979,
+   "totalMs": 6210,
+   "load1": 2.15,
+   "cores": 3,
+   "fetch": 80.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docxodus",
+   "code": 200,
+   "bytes": 2231979,
+   "totalMs": 6316,
+   "load1": 2.84,
+   "cores": 3,
+   "fetch": 98.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "folio",
+   "code": 200,
+   "bytes": 30027423,
+   "totalMs": 9719,
+   "load1": 2.42,
+   "cores": 3,
+   "fetch": 99.0,
+   "queue": 0.0,
+   "pages": 500
+  },
+  {
+   "engine": "folio",
+   "code": 200,
+   "bytes": 30027423,
+   "totalMs": 10436,
+   "load1": 2.14,
+   "cores": 3,
+   "fetch": 105.0,
+   "queue": 0.0,
+   "pages": 500
+  },
+  {
+   "engine": "folio",
+   "code": 200,
+   "bytes": 30027423,
+   "totalMs": 12014,
+   "load1": 2.48,
+   "cores": 3,
+   "fetch": 80.0,
+   "queue": 0.0,
+   "pages": 500
+  },
+  {
+   "engine": "eigenpal",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 148,
+   "load1": 2.56,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "eigenpal",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 155,
+   "load1": 1.81,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "eigenpal",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 134,
+   "load1": 2.26,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "plate",
+   "code": 200,
+   "bytes": 2056971,
+   "totalMs": 1570,
+   "load1": 2.56,
+   "cores": 3,
+   "fetch": 108.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "plate",
+   "code": 200,
+   "bytes": 2056971,
+   "totalMs": 1327,
+   "load1": 1.81,
+   "cores": 3,
+   "fetch": 93.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "plate",
+   "code": 200,
+   "bytes": 2056971,
+   "totalMs": 1293,
+   "load1": 2.24,
+   "cores": 3,
+   "fetch": 78.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docen",
+   "code": 200,
+   "bytes": 5005108,
+   "totalMs": 6463,
+   "load1": 2.44,
+   "cores": 3,
+   "fetch": 76.0,
+   "queue": 0.0,
+   "pages": 623
+  },
+  {
+   "engine": "docen",
+   "code": 200,
+   "bytes": 5005108,
+   "totalMs": 12485,
+   "load1": 1.82,
+   "cores": 3,
+   "fetch": 135.0,
+   "queue": 0.0,
+   "pages": 623
+  },
+  {
+   "engine": "docen",
+   "code": 200,
+   "bytes": 5005108,
+   "totalMs": 5817,
+   "load1": 2.24,
+   "cores": 3,
+   "fetch": 87.0,
+   "queue": 0.0,
+   "pages": 623
+  },
+  {
+   "engine": "wordcraft",
+   "code": 200,
+   "bytes": 375832,
+   "totalMs": 2088,
+   "load1": 2.48,
+   "cores": 3,
+   "fetch": 86.0,
+   "queue": 0.0,
+   "pages": 550
+  },
+  {
+   "engine": "wordcraft",
+   "code": 200,
+   "bytes": 375832,
+   "totalMs": 2334,
+   "load1": 2.13,
+   "cores": 3,
+   "fetch": 136.0,
+   "queue": 0.0,
+   "pages": 550
+  },
+  {
+   "engine": "wordcraft",
+   "code": 200,
+   "bytes": 375832,
+   "totalMs": 1053,
+   "load1": 2.14,
+   "cores": 3,
+   "fetch": 111.0,
+   "queue": 0.0,
+   "pages": 550
+  },
+  {
+   "engine": "superdoc",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 523,
+   "load1": 2.48,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.1 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "superdoc",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 645,
+   "load1": 1.96,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.1 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "superdoc",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 414,
+   "load1": 2.13,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 1.1 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "opendoc",
+   "code": 200,
+   "bytes": 338778,
+   "totalMs": 3354,
+   "load1": 2.44,
+   "cores": 3,
+   "fetch": 107.0,
+   "queue": 0.0,
+   "pages": 500
+  },
+  {
+   "engine": "opendoc",
+   "code": 200,
+   "bytes": 337277,
+   "totalMs": 3211,
+   "load1": 1.96,
+   "cores": 3,
+   "fetch": 89.0,
+   "queue": 0.0,
+   "pages": 500
+  },
+  {
+   "engine": "opendoc",
+   "code": 200,
+   "bytes": 338778,
+   "totalMs": 2396,
+   "load1": 2.13,
+   "cores": 3,
+   "fetch": 78.0,
+   "queue": 0.0,
+   "pages": 500
+  },
+  {
+   "engine": "betteroffice",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 632,
+   "load1": 2.25,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "betteroffice",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 653,
+   "load1": 3.01,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "betteroffice",
+   "code": 422,
+   "bytes": 211,
+   "totalMs": 141,
+   "load1": 2.04,
+   "cores": 3,
+   "httpCode": 422,
+   "error": "this document is too large for this engine's server render (its text and structure unpack to 1.8 MB; the limit is 0.4 MB): larger ones need more memory than the server has. Open it in the browser rend"
+  },
+  {
+   "engine": "office-open",
+   "code": 200,
+   "bytes": 1684602,
+   "totalMs": 1053,
+   "load1": 2.25,
+   "cores": 3,
+   "fetch": 99.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "office-open",
+   "code": 200,
+   "bytes": 1684602,
+   "totalMs": 770,
+   "load1": 3.01,
+   "cores": 3,
+   "fetch": 115.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "office-open",
+   "code": 200,
+   "bytes": 1684602,
+   "totalMs": 501,
+   "load1": 2.04,
+   "cores": 3,
+   "fetch": 102.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "fidus-writer",
+   "code": 200,
+   "bytes": 1642646,
+   "totalMs": 1667,
+   "load1": 2.25,
+   "cores": 3,
+   "fetch": 114.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "fidus-writer",
+   "code": 200,
+   "bytes": 1642665,
+   "totalMs": 881,
+   "load1": 2.84,
+   "cores": 3,
+   "fetch": 91.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "fidus-writer",
+   "code": 200,
+   "bytes": 1642669,
+   "totalMs": 773,
+   "load1": 2.04,
+   "cores": 3,
+   "fetch": 74.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docs-plus",
+   "code": 200,
+   "bytes": 1637600,
+   "totalMs": 1590,
+   "load1": 2.15,
+   "cores": 3,
+   "fetch": 111.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docs-plus",
+   "code": 200,
+   "bytes": 1637600,
+   "totalMs": 1067,
+   "load1": 2.84,
+   "cores": 3,
+   "fetch": 100.0,
+   "queue": 0.0
+  },
+  {
+   "engine": "docs-plus",
+   "code": 200,
+   "bytes": 1637600,
+   "totalMs": 934,
+   "load1": 1.87,
+   "cores": 3,
+   "fetch": 86.0,
+   "queue": 0.0
+  }
+ ]
+}
