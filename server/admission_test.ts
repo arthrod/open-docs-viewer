@@ -36,7 +36,7 @@ Deno.test("room: what is given back goes to whoever waits, once, and a full queu
   (await waits)();
 });
 
-Deno.test("documents are not downloaded all at once: two are held, whatever is asked", async () => {
+Deno.test("documents are downloaded only when their turn starts", async () => {
   let now = 0, most = 0;
   const app = renderApp({ folio: async () => ({ html: "<html><body></body></html>", initMs: 0, renderMs: 0 }) });
   await withDocument(async () => {
@@ -47,7 +47,7 @@ Deno.test("documents are not downloaded all at once: two are held, whatever is a
     await new Promise((r) => setTimeout(r, 10));
     now--;
   });
-  assertEquals(most, 2);
+  assertEquals(most, 1);
 });
 
 Deno.test("a page image that needs the document laid out counts as a render; one that does not is free", async () => {
@@ -102,10 +102,10 @@ Deno.test("timed-out renders keep their document slots until the engine settles"
     folio: () => html.promise,
     docxodus: () => Promise.resolve(rendered),
   }, {
-    opendoc: () => Promise.resolve(async (_q, getBytes, turn) => {
+    opendoc: () => Promise.resolve((_q, getBytes, turn) => turn(async () => {
       const got = await getBytes();
-      return got instanceof Response ? got : turn(() => image.promise);
-    }),
+      return got instanceof Response ? got : image.promise;
+    })),
   }, { turnMs: 20, roomWaitMs: 20 });
   const quick = () => app.request(`/r/docxodus?src=${SRC}`);
   await withDocument(async () => {

@@ -49,16 +49,8 @@ export type PageRenderer = (q: PageQuery, getBytes: () => Promise<Uint8Array | R
 export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}, { turnMs, roomWaitMs }: { turnMs?: number; roomWaitMs?: number } = {}) {
 const app = new Hono<{ Bindings: { RENDER_RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } } }>();
 
-// Two documents held at once: the one being rendered, and the next one arriving.
-const documentRoom = room(2, 6, roomWaitMs);
-// One render at a time in this isolate, and at most six waiting (server/queue.ts).
-const renderTurn = turns(6, turnMs);
-/** The request can end before its engine does. Keep its document slot until that work settles. */
-const releaseAfterTimeout = (err: unknown, leave: (() => void) | undefined) => {
-  if (!leave || !(err instanceof TookTooLong) || !err.running) return leave;
-  void err.running.then(leave, leave);
-  return undefined;
-};
+// One download and render turn at a time in this isolate, and at most six waiting (server/queue.ts).
+const renderTurn = turns(6, turnMs, room(2, 6, roomWaitMs));
 /** The answer to a render that got no turn, or held one too long: 503, to be tried again; never cached. */
 const busyAnswer = (err: unknown): Response | null =>
   err instanceof Busy
@@ -75,30 +67,28 @@ app.get("/r/:engine", async (c) => {
   const src = publicUrl(c.req.query("src") ?? DEFAULT_SRC);
   if (!src) return c.text("src must be a public https URL", 400);
   let rendered: Rendered;
-  let queueMs = 0, fetchMs = 0;
-  let leave: (() => void) | undefined;
+  let fetchMs: number;
+  let queueMs: number;
   try {
-    const asked = performance.now();
-    leave = await documentRoom();
-    const t0 = performance.now();
-    const got = await fetchDocx(src);
-    if (got instanceof Response) return got;
-    fetchMs = Math.round(performance.now() - t0);
-    // Refused before the engine sees it: a render that ends the isolate takes other requests with it.
-    const refused = tooLarge(engine, got);
-    if (refused) return c.text(refused, 422, { "cache-control": "no-store" });
-    const turn = await renderTurn(() => render(got, src));
-    rendered = turn.value;
-    queueMs = turn.waitedMs + Math.round(t0 - asked);
+    const turn = await renderTurn(async () => {
+      const t0 = performance.now();
+      const got = await fetchDocx(src);
+      if (got instanceof Response) return got;
+      const fetchMs = Math.round(performance.now() - t0);
+      // Refused before the engine sees it: a render that ends the isolate takes other requests with it.
+      const refused = tooLarge(engine, got);
+      if (refused) return c.text(refused, 422, { "cache-control": "no-store" });
+      return { rendered: await render(got, src), fetchMs };
+    });
+    if (turn.value instanceof Response) return turn.value;
+    ({ rendered, fetchMs } = turn.value);
+    queueMs = turn.waitedMs;
   } catch (err) {
-    leave = releaseAfterTimeout(err, leave);
     const busy = busyAnswer(err);
     if (busy) return busy;
     // A zip that is not a .docx, or a document the engine cannot read.
     console.error(`/r/${engine}`, JSON.stringify(src.href), err);
     return renderFailure(ENGINES.find((x) => x.slug === engine)?.name ?? engine, err);
-  } finally {
-    leave?.();
   }
   const { html, initMs, renderMs, pages, unpainted, scriptSrc, paginatedIn } = rendered;
   // queue: the wait for this isolate to finish the renders asked before this one.
@@ -122,7 +112,6 @@ app.get("/r/:engine/page", async (c) => {
   const q = { doc: c.req.query("doc"), n: c.req.query("n"), s: c.req.query("s") };
   const wrong = pageQueryProblem(q); // before the engine is loaded for it
   if (wrong) return c.text(wrong, 400, { "cache-control": "no-store" });
-  let leave: (() => void) | undefined;
   try {
     const page = await pageRenderers[engine]();
     // Called only when this isolate has to lay the document out: that is a render, and counts as one. The same refusal
@@ -132,7 +121,6 @@ app.get("/r/:engine/page", async (c) => {
       if (limiter && !(await limiter.limit({ key: c.req.header("x-visitor") ?? "unknown" })).success) {
         return new Response("too many renders from your address: try again in a minute", { status: 429, headers: { "retry-after": "60", "cache-control": "no-store" } });
       }
-      leave = await documentRoom();
       const got = await fetchDocx(src);
       if (got instanceof Response) return got;
       const refused = tooLarge(engine, got);
@@ -140,13 +128,10 @@ app.get("/r/:engine/page", async (c) => {
     };
     return await page(q, guarded, (job) => renderTurn(job).then((t) => t.value));
   } catch (err) {
-    leave = releaseAfterTimeout(err, leave);
     const busy = busyAnswer(err);
     if (busy) return busy;
     console.error(`/r/${engine}/page`, JSON.stringify(src.href), err);
     return renderFailure(ENGINES.find((x) => x.slug === engine)?.name ?? engine, err);
-  } finally {
-    leave?.();
   }
 });
 
