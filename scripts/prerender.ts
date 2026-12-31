@@ -23,7 +23,9 @@ const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.len
 const [mode, engine, sample] = Deno.args;
 
 if (mode === "--one") {
-  const doc = SAMPLES.find((s) => s.id === sample)!, src = new URL(sampleUrl(doc));
+  const doc = SAMPLES.find((s) => s.id === sample);
+  if (!doc) throw new Error(`Unknown sample: ${sample}`);
+  const src = new URL(sampleUrl(doc));
   const bytes = await Deno.readFile(`${WORK}/${sample}.docx`);
   const first = await RENDERERS[engine](bytes, src);
   const times = [first.renderMs];
@@ -95,9 +97,9 @@ await Promise.all([0, 1, 2].map(async () => {
 
 // The set is named by what is in it: every page as it is served (but for the name itself) and every image, in a fixed order.
 const renderedAt = new Date().toISOString().slice(0, 10);
-for (const [id, d] of Object.entries(docs)) {
-  const src = new URL(sampleUrl(SAMPLES.find((s) => s.id === id)!));
-  for (const e of Object.keys(d.engines)) {
+for (const sample of SAMPLES) {
+  const { id } = sample, src = new URL(sampleUrl(sample));
+  for (const e of Object.keys(docs[id].engines)) {
     const file = `${WORK}/${id}.${e}.html`;
     await Deno.writeTextFile(file, serverToggle(await Deno.readTextFile(file), e, src, renderedAt));
   }

@@ -18,7 +18,7 @@ export class Busy extends Error {
 
 /** Thrown when a render held its turn longer than the queue allows. */
 export class TookTooLong extends Error {
-  constructor(public limitMs: number) {
+  constructor(public limitMs: number, public running?: Promise<unknown>) {
     super(`the render did not finish within ${Math.round(limitMs / 1000)} s`);
   }
 }
@@ -48,9 +48,10 @@ export function turns(limit: number, turnMs = 120_000) {
       await before;
       const waitedMs = Math.round(performance.now() - asked);
       let timer: ReturnType<typeof setTimeout> | undefined;
-      const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new TookTooLong(turnMs)), turnMs)));
+      const running = Promise.resolve().then(job);
+      const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new TookTooLong(turnMs, running)), turnMs)));
       try {
-        return { value: await Promise.race([job(), late]), waitedMs };
+        return { value: await Promise.race([running, late]), waitedMs };
       } finally {
         clearTimeout(timer);
       }
@@ -64,16 +65,26 @@ export function turns(limit: number, turnMs = 120_000) {
 /**
  * Room for `n` documents at once, from before one is downloaded until its render ends: a download is up to 25 MB
  * and the queue above bounds only the renders. `take()` resolves with the function that gives the room back; with
- * `limit` already waiting it rejects with `Busy`.
+ * `limit` already waiting, or after `waitMs` without a place, it rejects with `Busy`.
  */
-export function room(n: number, limit: number) {
+export function room(n: number, limit: number, waitMs = 120_000) {
   let free = n;
   const waiting: (() => void)[] = [];
   return async function take(): Promise<() => void> {
     if (free > 0) free--;
     else {
       if (waiting.length >= limit) throw new Busy(waiting.length);
-      await new Promise<void>((go) => waiting.push(go)); // the room is handed over, never put back in between
+      await new Promise<void>((resolve, reject) => {
+        const go = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+        const timer = setTimeout(() => {
+          waiting.splice(waiting.indexOf(go), 1);
+          reject(new Busy(waiting.length));
+        }, waitMs);
+        waiting.push(go); // the room is handed over, never put back in between
+      });
     }
     let given = false;
     return () => {

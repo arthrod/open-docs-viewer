@@ -46,13 +46,19 @@ export function lazy(load: () => Promise<Renderer>): Renderer {
 export type PageQuery = { doc?: string; n?: string; s?: string };
 export type PageRenderer = (q: PageQuery, getBytes: () => Promise<Uint8Array | Response>, turn: <T>(job: () => Promise<T>) => Promise<T>) => Promise<Response>;
 
-export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}) {
+export function renderApp(renderers: Record<string, Renderer>, pageRenderers: Record<string, () => Promise<PageRenderer>> = {}, { turnMs, roomWaitMs }: { turnMs?: number; roomWaitMs?: number } = {}) {
 const app = new Hono<{ Bindings: { RENDER_RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } } }>();
 
 // Two documents held at once: the one being rendered, and the next one arriving.
-const documentRoom = room(2, 6);
+const documentRoom = room(2, 6, roomWaitMs);
 // One render at a time in this isolate, and at most six waiting (server/queue.ts).
-const renderTurn = turns(6);
+const renderTurn = turns(6, turnMs);
+/** The request can end before its engine does. Keep its document slot until that work settles. */
+const releaseAfterTimeout = (err: unknown, leave: (() => void) | undefined) => {
+  if (!leave || !(err instanceof TookTooLong) || !err.running) return leave;
+  void err.running.then(leave, leave);
+  return undefined;
+};;
 /** The answer to a render that got no turn, or held one too long: 503, to be tried again; never cached. */
 const busyAnswer = (err: unknown): Response | null =>
   err instanceof Busy
@@ -85,6 +91,7 @@ app.get("/r/:engine", async (c) => {
     rendered = turn.value;
     queueMs = turn.waitedMs + Math.round(t0 - asked);
   } catch (err) {
+    leave = releaseAfterTimeout(err, leave);
     const busy = busyAnswer(err);
     if (busy) return busy;
     // A zip that is not a .docx, or a document the engine cannot read.
@@ -133,6 +140,7 @@ app.get("/r/:engine/page", async (c) => {
     };
     return await page(q, guarded, (job) => renderTurn(job).then((t) => t.value));
   } catch (err) {
+    leave = releaseAfterTimeout(err, leave);
     const busy = busyAnswer(err);
     if (busy) return busy;
     console.error(`/r/${engine}/page`, JSON.stringify(src.href), err);

@@ -92,3 +92,39 @@ Deno.test("results: a refresh is handed over to be kept alive, and only when the
     forgetResults();
   }
 });
+
+Deno.test("timed-out renders keep their document slots until the engine settles", async () => {
+  const rendered = { html: "<body></body>", initMs: 0, renderMs: 0 };
+  const html = Promise.withResolvers<typeof rendered>();
+  const image = Promise.withResolvers<Response>();
+  let downloads = 0;
+  const app = renderApp({
+    folio: () => html.promise,
+    docxodus: () => Promise.resolve(rendered),
+  }, {
+    opendoc: () => Promise.resolve(async (_q, getBytes, turn) => {
+      const got = await getBytes();
+      return got instanceof Response ? got : turn(() => image.promise);
+    }),
+  }, { turnMs: 20, roomWaitMs: 20 });
+  const quick = () => app.request(`/r/docxodus?src=${SRC}`);
+  await withDocument(async () => {
+    try {
+      const timedOut = await app.request(`/r/folio?src=${SRC}`);
+      assertEquals(timedOut.status, 503);
+      assertEquals((await quick()).status, 200); // one hung render leaves one slot free
+      const page = await app.request(`/r/opendoc/page?src=${SRC}&doc=${DOC}&n=1&s=1`);
+      assertEquals(page.status, 503);
+      assertEquals(downloads, 3);
+      const full = await quick();
+      assertEquals([full.status, full.headers.get("retry-after"), downloads], [503, "10", 3]);
+
+      image.reject(new Error("layout failed after the response"));
+      assertEquals((await quick()).status, 200); // a late rejection also returns the slot
+      assertEquals(downloads, 4);
+    } finally {
+      html.resolve(rendered);
+      image.resolve(new Response());
+    }
+  }, () => (downloads++, Promise.resolve()));
+});

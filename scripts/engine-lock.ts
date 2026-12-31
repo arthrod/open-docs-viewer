@@ -8,9 +8,14 @@ import { readFileSync } from "node:fs";
 type Lock = { specifiers: Record<string, string>; npm: Record<string, { integrity: string; dependencies?: string[] }>; remote?: Record<string, string> };
 /** Not part of any page. A package not listed here counts. */
 const TOOLS = new Set(["@cloudflare/containers", "@types/node", "esbuild", "hono", "typescript", "wrangler"]);
-const nameOf = (key: string) => key.match(/^(@?[^@]+)/)![1];
+function lockPart(key: string, pattern: RegExp): string {
+  const part = pattern.exec(key)?.[1];
+  if (!part) throw new Error(`deno.lock has an invalid package key: ${key}`);
+  return part;
+}
+const nameOf = (key: string) => lockPart(key, /^(@?[^@]+)/);
 /** `name@1.2.3_peer@4` → `name@1.2.3`: a peer is listed for itself. */
-const plain = (key: string) => key.match(/^(@?[^@]+@[^_]+)/)![1];
+const plain = (key: string) => lockPart(key, /^(@?[^@]+@[^_]+)/);
 
 export function engineLock(text = readFileSync("deno.lock", "utf8")): string {
   const lock: Lock = JSON.parse(text);

@@ -238,12 +238,14 @@ and links to the live render. The code is the live routes' own; only the images'
 with it. Two guards (2026-11-16):
 - Renders take turns within a process (`server/queue.ts`); the wait is reported as `queue` in `Server-Timing`, and
   with six already waiting the answer is `503` with `Retry-After`. A render that has not ended after two minutes
-  gives its turn back (`503`), so one that waits on something that never answers cannot hold the rest for ever.
+  gives its turn back (`503`), while its document still occupies one of two slots until the engine settles.
+  A single hung render leaves one slot available. A request that waits two minutes for a slot gets a retryable
+  `503`; if both slots are held by hung renders, this isolate cannot take more documents until one settles or it restarts.
   Before the queue, 24 simultaneous `curl` requests for the 500-page sample got five `"socket hang up"` answers
   and five folio pages cut off at 4 MB of 30 (seen once, by hand; that output was not kept). After it, 32
   simultaneous requests all got whole pages (`results/raw/2026-11-16-burst-32-after-queue.txt`). What the queue
   bounds is the renders of one isolate: Cloudflare runs as many as it needs, and the document is fetched (up to
-  25 MB each) before a request asks for its turn, so simultaneous fetches are not bounded by it.
+  25 MB each) before a request asks for its turn. The two document slots also cover these downloads.
   Page images (WordCraft, OpenDoc, BetterOffice) draw from a layout that is already kept without a turn; a layout that is not kept is
   made in a turn, one per document however many of its pages are asked for together.
 - Each engine's Worker has 128 MB. Measured there on 2026-12-25 with documents of plain paragraphs
