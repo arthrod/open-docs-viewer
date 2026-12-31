@@ -1,6 +1,7 @@
 import { assertEquals, assertStringIncludes } from "jsr:@std/assert@1.0.13";
 import { ENGINES } from "./engines.ts";
 import { viewPage } from "./render.ts";
+import { OPEN_DOCS } from "./engines.ts";
 import { passedThrough, passThroughHeaders, passThroughPath, passThroughUrl, VENDOR_ROOT } from "./pass-through.ts";
 
 const src = new URL("https://huggingface.co/datasets/arthrod/open-docs-fixtures/resolve/main/showcase.docx");
@@ -9,13 +10,13 @@ const e = ENGINES[0]!;
 const base = { body: "<div></div>", entry: "/editors/x/main.ts", importMap: { "pkg": "/vendor/npm/pkg@1/index.js", "react": "https://esm.sh/react@18.2.0" } };
 
 Deno.test("view page: an engine's files are linked from the editors site by default", () => {
-  assertEquals(map(viewPage(e, base, src, (h) => h)).pkg, "https://editors.benchmarks.law/vendor/npm/pkg@1/index.js");
+  assertEquals(map(viewPage(e, base, src, (h) => h)).pkg, `${OPEN_DOCS}/vendor/npm/pkg@1/index.js`);
 });
 
 Deno.test("view page: an engine that needs same-origin files gets them from this origin", () => {
   const html = viewPage(e, { ...base, sameOrigin: true }, src, (h) => h);
   assertEquals(map(html), { "pkg": "/eo1/vendor/npm/pkg@1/index.js", "react": "https://esm.sh/react@18.2.0" });
-  assertStringIncludes(html, "https://editors.benchmarks.law/lib/boot.ts"); // the site's own modules still load directly
+  assertStringIncludes(html, `${OPEN_DOCS}/lib/boot.ts`); // the site's own modules still load directly
 });
 
 Deno.test("pass-through: the editors site is asked for gzip only, and sent nothing of the visitor's", () => {

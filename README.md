@@ -1,6 +1,6 @@
 # open-docs viewer
 
-[![Val Town](https://img.shields.io/badge/Val%20Town-open--docs--viewer-334155)](https://www.val.town/x/arthrod/open-docs-viewer)
+[![Cloudflare Workers](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-334155)](wrangler.jsonc)
 [![Live](https://img.shields.io/badge/live-viewers.benchmarks.law-2557d6)](https://viewers.benchmarks.law)
 [![GitHub](https://img.shields.io/badge/github-arthrod%2Fopen--docs--viewer-181717)](https://github.com/arthrod/open-docs-viewer)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -10,7 +10,7 @@ Every `.docx` renderer from the [open-docs](https://github.com/arthrod/open-docs
 Univer, GenOffice, Fidus Writer and docs.plus), fed the same public document URL, and measured the same way. Twenty-one engines (twenty-two rows on the landing page: cite-check is an application on canvas-editor, not an engine of its own): nineteen render in the browser (ten from the start, five added on
 2026-11-18, four on 2026-11-21). The other two, Microsoft's and Google's viewers, render on the vendor's own
 servers and are shown here in a frame: nothing of theirs renders client-side. Twelve of the nineteen also
-render **on this Val's server**, the way those two do: the server fetches the document,
+render **on this site's server**, the way those two do: the server fetches the document,
 lays it out, paints it, and the browser receives finished pages. The other seven have only the
 browser page, each for a reason [given below](#no-server-route-and-why).
 
@@ -156,7 +156,7 @@ count of the measuring script is expected to be non-zero.
 
 ### No server route, and why
 
-A server route runs the engine inside this Val: Deno, with WebAssembly and JavaScript, and no DOM, no canvas, no
+A server route runs the engine in a Deno program, with WebAssembly and JavaScript, and no DOM, no canvas, no
 native binaries and no subprocesses. Seven engines have only the browser page (eight rows below: cite-check is an
 application on canvas-editor). For each of them a route would mean
 faking a browser or running native code. OpenDoc and BetterOffice were on this list as "possible, not built"
@@ -171,11 +171,11 @@ short ([`server/no-server.json`](server/no-server.json) is the one source).
 | --- | --- | --- |
 | canvas-editor | needs a browser | canvas-editor measures every character with a canvas 2D context and paints each page on a `<canvas>` it creates in the DOM. The package has no headless entry, so running it here would mean faking a browser. |
 | cite-check | needs a browser | cite-check is an application built on canvas-editor, and draws through it: the same reason as canvas-editor. |
-| Apryse WebViewer | needs native code | WebViewer is Apryse's browser product. Its server rendering is a native SDK and a Docker service (WebViewer Server); a Val runs neither native binaries nor subprocesses. |
-| Nutrient Web SDK | needs native code | The Web SDK converts the .docx in the browser with a .NET engine in WebAssembly that it fetches from its own workers. Nutrient's server rendering is Document Engine, a Docker service; a Val runs neither native binaries nor subprocesses. |
+| Apryse WebViewer | needs native code | WebViewer is Apryse's browser product. Its server rendering is a native SDK and a Docker service (WebViewer Server); the renderers here are JavaScript and WebAssembly only. |
+| Nutrient Web SDK | needs native code | The Web SDK converts the .docx in the browser with a .NET engine in WebAssembly that it fetches from its own workers. Nutrient's server rendering is Document Engine, a Docker service; the renderers here are JavaScript and WebAssembly only. |
 | react-docx | needs a browser | `@extend-ai/react-docx@0.15.0` exports browser entries only (`.`, `./vanilla`, `./internal`). Its Rust parser in WebAssembly needs no DOM, but pagination measures text with a canvas `measureText` and with laid-out elements (`getBoundingClientRect`), and its page-image renderer throws "DOCX thumbnails require a browser environment". A route could send the parsed text, but the page breaks would be ours, not its. |
 | Univer | needs a browser | Univer's open-source packages cannot read a .docx (import and export are in its separately licensed Server SDK), so even in the browser this site hands it text and headings. Its layout (`@univerjs/engine-render@1.5.2`) takes text measurements from a canvas 2D context and has none without `document` or `OffscreenCanvas`. |
-| OnlyOffice (CryptPad build) | needs a browser | CryptPad compiles x2t to WebAssembly with OnlyOffice's `doctrenderer` replaced by an empty stub, so it converts between formats but cannot lay out or draw: x2t sends PDF and HTML output through that renderer. Pages are drawn by the editor's JavaScript (sdkjs) on a browser canvas. OnlyOffice's own server rendering is the native Document Server or Document Builder, which a Val cannot run. |
+| OnlyOffice (CryptPad build) | needs a browser | CryptPad compiles x2t to WebAssembly with OnlyOffice's `doctrenderer` replaced by an empty stub, so it converts between formats but cannot lay out or draw: x2t sends PDF and HTML output through that renderer. Pages are drawn by the editor's JavaScript (sdkjs) on a browser canvas. OnlyOffice's own server rendering is the native Document Server or Document Builder, which is not JavaScript or WebAssembly. |
 | GenOffice | needs a browser | GenOffice's Docs application is an Electron renderer: a React application that lays out its pages in the DOM, shown on editors.benchmarks.law with a stand-in for the desktop it expects. It has no headless entry, so running it here would mean faking a browser. |
 <!-- no-server:end -->
 
@@ -192,8 +192,8 @@ Known gaps, stated rather than hidden:
 - Docxodus paginates by measuring laid-out text (its `PaginationEngine`; its `export-browser` package lays out in a
   frame). Deno has no layout engine, so the server does the conversion and the page runs Docxodus's `paginateHtml`
   once (`x-paginated-in: browser`; `Server-Timing` does not include it, ~65 ms in Chrome on the sample). That
-  bundle is too large for a Val file: it is loaded from jsDelivr at a pinned commit of this repo, SRI-checked, and
-  the page's CSP allows only that script and this Val's own (`scripts/build-dx-paginate.sh` rebuilds it).
+  bundle is large: it is loaded from jsDelivr at a pinned commit of this repo, SRI-checked, and
+  the page's CSP allows only that script and this site's own (`scripts/build-dx-paginate.sh` rebuilds it).
 - The page images of WordCraft, OpenDoc (PNG) and BetterOffice (SVG) are not in the page: the page is each page's size plus one image URL per page
   (`loading="lazy"`; the only script is this site's own `client/wc-retry.js`, which asks again for a page image that failed), and a page is rasterised (WordCraft: about 0.2 s, about 200 KB; 330 KB for a dense screen)
   when the browser asks for it. Microsoft's and Google's viewers send their pages the same way. Its figures
@@ -209,11 +209,11 @@ Known gaps, stated rather than hidden:
   uses its own bundled faces, BetterOffice its own font package, and OpenDoc's route loads Carlito, Liberation Serif
   and Liberation Mono before the first layout.
 
-Hardening: `/r` pages carry a CSP with `script-src 'none'` (Docxodus: only its pinned paginator and this Val's boot script) (a `javascript:` link in a .docx cannot run), Plate keeps
+Hardening: `/r` pages carry a CSP with `script-src 'none'` (Docxodus: only its pinned paginator and this site's boot script) (a `javascript:` link in a .docx cannot run), Plate keeps
 only http/https/mailto/`#` links, and a failed engine load is retried on the next request instead of cached.
 A public hostname that resolves to a private address (`127.0.0.1.nip.io`) is refused: a public resolver is asked first
 (`server/net.ts`). A document that cannot be fetched or opened is answered with HTTP 422 and one line of reason, never a stack trace.
-Not covered: DNS rebinding between that check and the connection (no connect-time IP check on Val Town), and
+Not covered: DNS rebinding between that check and the connection (fetch has no connect-time IP check), and
 CPU/memory limits per render (a hostile .docx, e.g. a zip bomb, can exhaust the isolate; there is no worker isolation).
 
 **One render at a time.** A server process that runs out of memory ends, and takes every request it was answering
@@ -224,7 +224,7 @@ with it. Two guards (2026-11-16):
   Before the queue, 24 simultaneous `curl` requests for the 500-page sample got five `"socket hang up"` answers
   and five folio pages cut off at 4 MB of 30 (seen once, by hand; that output was not kept). After it, 32
   simultaneous requests all got whole pages (`results/raw/2026-11-16-burst-32-after-queue.txt`). What the queue
-  bounds is the renders of one process: Val Town runs several processes, and the document is fetched (up to
+  bounds is the renders of one process: up to three containers run, and the document is fetched (up to
   25 MB each) before a request asks for its turn, so simultaneous fetches are not bounded by it.
   Page images (WordCraft, OpenDoc, BetterOffice) draw from a layout that is already kept without a turn; a layout that is not kept is
   made in a turn, one per document however many of its pages are asked for together.
@@ -540,7 +540,8 @@ The 500-page tables: Measured 2026-11-21: Lighthouse 13.6.0 run on a MacBook Pro
 ## Tests
 
 ```sh
-deno check --allow-import main.http.ts
+pnpm run typecheck                          # the Worker
+deno check --allow-import render-server.ts  # the server renders
 deno test -A server/                                   # the WordCraft tests fetch the wasm module and the samples
 uv run --with pytest pytest scripts/tests              # the measurement scripts' logic (scripts/measure_lib.py)
 ```
@@ -618,7 +619,7 @@ How each is measured:
   run by hand from the machine that deployed (no workflow can be "straight after a deploy"), and every total includes
   DNS, TLS and connecting, because each request is a new `curl`. The first-request column is ONE request per engine
   per deploy, not a median: six deploys on 2026-11-16 and 17 gave Docxodus 3.07 s, 1.47 s, 2.23 s, 1.84 s, 2.78 s and 1.73 s
-  (`git log -p results/server.json`). Val Town also runs more than one copy of the val, so a "warm" request
+  (`git log -p results/server.json`). These figures were taken on Val Town, where the site ran until December 2026 and which ran more than one copy of it, so a "warm" request
   sometimes lands on a copy that has not loaded the engine yet (its `init` is then 100 ms or more, not 0 to 2):
   such a request is listed with the others, counted in its row, and left out of the warm medians; every request
   is in the raw file, except those of the rows dated 2026-11-21 (see above).
@@ -678,11 +679,19 @@ How each is measured:
 ## Development
 
 ```sh
-vt clone arthrod/open-docs-viewer && cd open-docs-viewer
-vt watch            # edit locally, deploys on save
+pnpm install
+pnpm dev            # the Worker and its container (Docker must be running)
+pnpm run deploy     # type-check, build the image, deploy
+deno cache --allow-import --frozen=false render-server.ts server/*.ts   # after changing an engine's version: updates deno.lock
+pnpm run registry   # after an engine changes in open-docs: refresh server/registry.json
 ```
 
-Engines' browser code is not copied: shells are imported from the open-docs val and adapters load from
+[`worker.ts`](worker.ts) is a Cloudflare Worker that serves the pages. [`render-server.ts`](render-server.ts) is a
+Deno program in a Cloudflare Container ([`Dockerfile`](Dockerfile)) that serves `/r/*`: at most three run, a document
+always goes to the same one for the same engine, and each sleeps after five minutes without a request, so the first render after that
+also waits for a container to start.
+
+Engines' browser code is not copied: shells come from the open-docs Worker and adapters load from
 `editors.benchmarks.law`.
 
 ## License

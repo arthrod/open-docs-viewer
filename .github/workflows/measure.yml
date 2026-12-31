@@ -49,7 +49,7 @@ jobs:
             awk -v l="$load" -v c="$(sysctl -n hw.ncpu)" 'BEGIN { exit !(l < 2 * c) }' && break
             sleep 10
           done
-      # One after another: two Chromes at once, or two jobs asking the same Val, would time each other.
+      # One after another: two Chromes at once, or two jobs asking the same server, would time each other.
       - name: Browser pages, rich sample
         run: uv run --with playwright python -I scripts/measure.py all 5 --results results/browser.json --raw "results/raw/$(date +%F)-browser-showcase.json" > /dev/null
       - name: Browser pages, redline

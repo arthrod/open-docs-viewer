@@ -39,9 +39,7 @@ Deno.test("a struck-out side of the toggle says why to a screen reader too", () 
 });
 
 Deno.test("the toggle's list of server routes is the router's list", async () => {
-  // The router imports Val Town's std utils, whose client wants a key at import time; none is used here.
-  if (!Deno.env.get("VAL_TOWN_API_KEY")) Deno.env.set("VAL_TOWN_API_KEY", "not-used-by-this-test");
-  const { RENDERERS, PAGE_RENDERERS } = await import("../main.http.ts");
+  const { RENDERERS, PAGE_RENDERERS } = await import("../render-server.ts");
   assertEquals([...SERVER_RENDER_SLUGS].sort((a, b) => a.localeCompare(b)), Object.keys(RENDERERS).sort((a, b) => a.localeCompare(b)));
   // The landing's table of server routes lists the same ones, and says which send their pages as images.
   assertEquals(SERVER_ROUTES.map((r) => r.slug).sort((a, b) => a.localeCompare(b)), Object.keys(RENDERERS).sort((a, b) => a.localeCompare(b)));

@@ -184,7 +184,7 @@ export function pageImages(engine: PageImageEngine) {
 img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0 8px 24px rgba(16,24,40,.06);max-width:calc(100vw - 16px);height:auto}</style>
 </head><body>${pages.join("\n")}
 <script src="/client/wc-retry.js" defer></script></body></html>`;
-    // The page holds no markup from the document, only images of it: this Val's own retry script may run.
+    // The page holds no markup from the document, only images of it: this site's own retry script may run.
     return { html: page, pages: count, initMs, renderMs: layoutMs, scriptSrc: "'self'", ...(engine.unpainted?.length ? { unpainted: engine.unpainted } : {}) };
   }
 

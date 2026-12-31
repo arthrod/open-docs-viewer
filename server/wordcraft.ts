@@ -17,8 +17,8 @@
  * keeps the layout in memory for the pages asked for next.
  *
  * The module (12.6 MB, 5.3 MB gzipped) is built from storytold/wordcraft by
- * open-docs/tools/wordcraft-render (its README has the exact build). Val
- * files are text-only, so it is fetched once per isolate from the open-docs
+ * open-docs/tools/wordcraft-render (its README has the exact build). It
+ * is fetched once per process from the open-docs
  * repo at a pinned commit and checked against its pinned SHA-256 before it is
  * instantiated. The glue (wc_render.js) is that build's wasm-bindgen output.
  */
@@ -164,7 +164,7 @@ export async function wordcraftHtml(bytes: Uint8Array, src: URL) {
 img.page{display:block;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12),0 8px 24px rgba(16,24,40,.06);max-width:calc(100vw - 16px);height:auto}</style>
 </head><body>${pages.join("\n")}
 <script src="/client/wc-retry.js" defer></script></body></html>`;
-  // The page holds no markup from the document, only images of it: this Val's own retry script may run.
+  // The page holds no markup from the document, only images of it: this site's own retry script may run.
   return { html, pages: count, initMs, renderMs: layoutMs, scriptSrc: "'self'" };
 }
 
