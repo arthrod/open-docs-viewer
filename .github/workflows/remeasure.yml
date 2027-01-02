@@ -3,8 +3,8 @@ name: Re-measure
 # Re-runs the cold browser benchmark (scripts/measure.py) in real Google
 # Chrome, headed, on a macOS runner (the machine the other tables are measured
 # on: .github/workflows/measure.yml) and commits results/browser.json; the
-# landing page reads the committed file from GitHub within 5 minutes. No
-# token needed. The schedule only runs from the default branch.
+# landing page reads the committed file from GitHub within 5 minutes. The push
+# uses the built-in workflow token. The schedule only runs from the default branch.
 on:
   workflow_dispatch:
     inputs:
@@ -38,10 +38,12 @@ jobs:
         run: '[ -d "/Applications/Google Chrome.app" ] || uv run --with playwright python -m playwright install chrome'
       - name: Measure
         env:
+          ENGINES: ${{ inputs.engines || 'all' }}
+          RUNS: ${{ inputs.runs || '3' }}
           MEASURE_WHERE: from a GitHub Actions macos-latest runner (Apple silicon)
         run: |
           uv run --with playwright python -I scripts/measure.py \
-            "${{ inputs.engines || 'all' }}" "${{ inputs.runs || '3' }}" \
+            "$ENGINES" "$RUNS" \
             --results results/browser.json --raw "results/raw/$(date -u +%FT%H%M%SZ)-browser-showcase.json" > measure-raw.json
           python3 scripts/readme_tables.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -49,10 +51,15 @@ jobs:
           name: measure-raw
           path: measure-raw.json
       - name: Commit results
+        env:
+          ENGINES: ${{ inputs.engines || 'all' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/browser.json results/raw README.md
           git diff --cached --quiet && exit 0
-          git commit -m "Re-measure: ${{ inputs.engines || 'all' }} ($(date -u +%F), GitHub Actions)"
-          git push
+          git commit -m "Re-measure: $ENGINES ($(date -u +%F), GitHub Actions)"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"
+          GIT_AUTH_HEADER="Authorization: Basic $auth" \
+            git --config-env="http.${GITHUB_SERVER_URL}/.extraheader=GIT_AUTH_HEADER" push

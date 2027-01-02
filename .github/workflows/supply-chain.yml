@@ -42,4 +42,4 @@ jobs:
             pnpm run build
           fi
       - name: publint
-        run: pnpm dlx publint
+        run: pnpm dlx publint@0.3.25
