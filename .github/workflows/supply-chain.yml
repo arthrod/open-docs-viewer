@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Limit publint to publishable packages
+      - name: Check for a named package
         id: package
         run: |
           if [ ! -f package.json ]; then
@@ -40,10 +40,10 @@ jobs:
           node <<'NODE'
           const fs = require("fs");
           const p = require("./package.json");
-          const publishable = Boolean(p.name) && p.private !== true;
+          const publishable = Boolean(p.name);
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `publishable=${publishable}\n`);
           if (!publishable) {
-            console.log("publint skipped: package is private or has no name.");
+            console.log("publint skipped: package has no name.");
           }
           NODE
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
